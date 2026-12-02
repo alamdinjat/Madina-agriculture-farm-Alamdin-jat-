@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="sd" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#14532d" />
-  <title>مدينه ايگريڪلچر فارم علم الدين جت</title>
+  <title>مدينه ايگريڪلچر فارم علم الدين جت</title><link rel="icon" type="image/jpeg" href="./logo.jpg" />
+<link rel="apple-touch-icon" href="./logo.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -14,7 +17,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 0 0 90px 0;
+      padding: 0 0 95px 0;
       font-family: 'Noto Naskh Arabic', Tahoma, sans-serif;
       background: #f0fdf4;
       color: #1e293b;
@@ -106,7 +109,7 @@
       font-weight: 600;
       margin-bottom: 4px;
     }
-    input {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
@@ -115,25 +118,28 @@
       font-size: 14px;
       margin-bottom: 10px;
       background: #fff;
+      color: #1e293b;
     }
+    textarea { min-height: 75px; resize: vertical; }
     .btn {
       background: #15803d;
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 10px 15px;
+      padding: 9px 13px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
     .btn-gold { background: #d97706; color: #fff; }
     .btn-light { background: #fff; color: #14532d; border: 1px solid #15803d; }
     .btn-del { background: #dc2626; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
-    .rate-row {
+    .rate-row, .care-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 10px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
@@ -142,13 +148,35 @@
     }
     .rate-title { font-weight: 700; font-size: 14px; }
     .rate-val { font-weight: 700; color: #14532d; font-size: 13px; }
-    .rate-btns { display: flex; gap: 6px; }
+    .rate-btns { display: flex; gap: 6px; flex-shrink: 0; }
     #map-box {
       width: 100%;
       height: 300px;
       border-radius: 12px;
       border: 2px solid #bbf7d0;
     }
+    .measure-box {
+      background: #ecfdf5;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .measure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+      text-align: center;
+    }
+    .measure-stat {
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid #bbf7d0;
+    }
+    .measure-stat strong { display: block; color: #14532d; font-size: 14px; }
     .poster-card {
       background: linear-gradient(160deg, #14532d, #15803d);
       color: #fff;
@@ -189,21 +217,21 @@
       border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-around;
-      padding: 6px 4px;
+      padding: 6px 2px;
       z-index: 1000;
     }
     .tab-btn {
       background: none;
       border: none;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #64748b;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      padding: 4px 8px;
+      padding: 4px 5px;
       border-radius: 8px;
       cursor: pointer;
     }
@@ -252,13 +280,66 @@
 
     <section id="page-map" class="page-box">
       <div class="card">
-        <div class="card-head">🛰️ فارم جو سيٽلائيٽ نقشو</div>
-        <p style="margin-top:0; font-size:13px; color:#64748b;">ڳوٺ محمد امين جت بجارپوٽو، يو سي ڪوٺي، تعلقو جاتي، ضلعو سجاول</p>
+        <div class="card-head">🛰️ سيٽلائيٽ نقشو ۽ زمين جي ماپ</div>
+        <p style="margin-top:0; font-size:12.5px; color:#64748b;">
+          نقشي تي ٽچ ڪري پلاٽ جا ڪنارا نشان لڳايو (گهٽ ۾ گهٽ 3 نقطا) ته زمين جي ماپ خودڪار حساب ٿيندي.
+        </p>
         <div id="map-box"></div>
-        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-light" onclick="goFarmLocation()">📍 فارم تي وڃو</button>
-          <button type="button" class="btn btn-light" onclick="goMyLocation()">📱 منهنجي لوڪيشن</button>
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-light" onclick="goFarmLocation()">📍 فارم</button>
+          <button type="button" class="btn btn-light" onclick="addCurrentLocationPoint()">📱 لوڪيشن پوائنٽ</button>
+          <button type="button" class="btn btn-light" onclick="undoPoint()">↩️ آخري پوائنٽ</button>
+          <button type="button" class="btn btn-del" onclick="clearPoints()">🧹 ماپ صاف</button>
         </div>
+
+        <div class="measure-box">
+          <div><strong>📐 زمين جي ماپ:</strong> <span id="point-count">0 نقطا</span></div>
+          <div class="measure-grid">
+            <div class="measure-stat">
+              <small>ايڪڙ (Acres)</small>
+              <strong id="area-acres">0.00</strong>
+            </div>
+            <div class="measure-stat">
+              <small>گهنٽا (Guntha)</small>
+              <strong id="area-guntha">0.00</strong>
+            </div>
+            <div class="measure-stat">
+              <small>چورس فوٽ (Sq.Ft)</small>
+              <strong id="area-sqft">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-care" class="page-box">
+      <div class="card">
+        <div class="card-head">🌱 فصل جي سارسنڀال (Crop Care)</div>
+        <label for="care-crop">فصل جو نالو</label>
+        <select id="care-crop">
+          <option value="مرچ (گرين / شهزادي / موٽي)">مرچ (گرين / شهزادي / موٽي)</option>
+          <option value="ڪپهه">ڪپهه</option>
+          <option value="چانور">چانور</option>
+          <option value="پان / باغ">پان / باغ</option>
+        </select>
+
+        <label for="care-task">سارسنڀال جو قسم</label>
+        <select id="care-task">
+          <option value="آبپاشي / پاڻي">آبپاشي / پاڻي</option>
+          <option value="ڀاڻ / کاڌ">ڀاڻ / کاڌ</option>
+          <option value="اسپري / ڪيڙن جو بچاءُ">اسپري / ڪيڙن جو بچاءُ</option>
+          <option value="گوڏي / گاهه صفائي">گوڏي / گاهه صفائي</option>
+        </select>
+
+        <label for="care-note">تفصيل / هدايت</label>
+        <textarea id="care-note" placeholder="مثال: 7 ڏينهن بعد هلڪو پاڻي ۽ ڀاڻ ڏيڻ، پنن جي هيٺئين پاسي چيڪ ڪرڻ..."></textarea>
+
+        <button type="button" class="btn" onclick="addCareRecord()">💾 سارسنڀال محفوظ ڪريو</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">📋 محفوظ ٿيل سارسنڀال رڪارڊ</div>
+        <div id="care-list"></div>
       </div>
     </section>
 
@@ -292,7 +373,7 @@
         <p><strong>ادارو:</strong> مدينه ايگريڪلچر فارم علم الدين جت</p>
         <p><strong>مقام:</strong> ڳوٺ محمد امين جت بجارپوٽو، ديھ وارائي، يونين ڪائونسل ڪوٺي، تعلقو جاتي، ضلعو سجاول، سنڌ</p>
         <p><strong>تعليم:</strong> پرائمري اسڪول عبدالڪريم جت؛ انٽر (2009) هائير سيڪنڊري اسڪول جاتي</p>
-        <p><strong>سرگرميون:</strong> زمينداري، مرچن جي مختلف قسمن جا روزانو ريٽ، سيٽلائيٽ نقشو ۽ پوسٽر تيار ڪرڻ.</p>
+        <p><strong>سرگرميون:</strong> زمينداري، مرچن جي مختلف قسمن جا روزانو ريٽ، سيٽلائيٽ ماپ، فصل جي سارسنڀال ۽ پوسٽر تيار ڪرڻ.</p>
       </div>
     </section>
   </main>
@@ -300,11 +381,15 @@
   <nav class="bottom-bar">
     <button type="button" class="tab-btn active" onclick="openTab('rates', this)">
       <span>🌶️</span>
-      <span>ريٽ ۽ سرچ</span>
+      <span>ريٽ</span>
     </button>
     <button type="button" class="tab-btn" onclick="openTab('map', this)">
       <span>🛰️</span>
-      <span>نقشو</span>
+      <span>نقشو ۽ ماپ</span>
+    </button>
+    <button type="button" class="tab-btn" onclick="openTab('care', this)">
+      <span>🌱</span>
+      <span>سارسنڀال</span>
     </button>
     <button type="button" class="tab-btn" onclick="openTab('poster', this)">
       <span>🖼️</span>
@@ -317,10 +402,15 @@
   </nav>
 
   <script>
-    const RATE_KEY = 'madina_rates_data_v2';
-    const LOGO_KEY = 'madina_logo_data_v2';
+    const RATE_KEY = 'madina_rates_data_v3';
+    const LOGO_KEY = 'madina_logo_data_v3';
+    const CARE_KEY = 'madina_care_data_v3';
     const farmPt = [24.355, 68.275];
+
     let mapObj = null;
+    let polyPoints = [];
+    let markersLayer = null;
+    let polygonLayer = null;
 
     const initialItems = [
       { id: 1, name: 'گرين مرچ (Green Chili)', price: 'موجوده ريٽ لکو' },
@@ -332,14 +422,34 @@
       { id: 7, name: 'شملہ مرچ', price: 'موجوده ريٽ لکو' }
     ];
 
+    const initialCare = [
+      {
+        id: 1,
+        crop: 'مرچ (گرين / شهزادي / موٽي)',
+        task: 'آبپاشي / پاڻي',
+        note: 'زمين جي نمي ڏسي پاڻي ڏيو؛ بيهندڙ پاڻي پاڙن کي خراب ڪري سگهي ٿو.'
+      },
+      {
+        id: 2,
+        crop: 'مرچ (گرين / شهزادي / موٽي)',
+        task: 'اسپري / ڪيڙن جو بچاءُ',
+        note: 'سفيد مکي، تيلو ۽ مڙندڙ پنن لاءِ صبح يا شام جو اسپري ڪريو.'
+      }
+    ];
+
     let items = [];
+    let careList = [];
     try {
-      const raw = localStorage.getItem(RATE_KEY);
-      items = raw ? JSON.parse(raw) : initialItems;
+      const rawRates = localStorage.getItem(RATE_KEY);
+      items = rawRates ? JSON.parse(rawRates) : initialItems;
       if (!Array.isArray(items) || !items.length) items = initialItems;
-    } catch (e) {
-      items = initialItems;
-    }
+    } catch (e) { items = initialItems; }
+
+    try {
+      const rawCare = localStorage.getItem(CARE_KEY);
+      careList = rawCare ? JSON.parse(rawCare) : initialCare;
+      if (!Array.isArray(careList)) careList = initialCare;
+    } catch (e) { careList = initialCare; }
 
     document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB');
 
@@ -368,6 +478,10 @@
 
     function persistItems() {
       try { localStorage.setItem(RATE_KEY, JSON.stringify(items)); } catch (e) {}
+    }
+
+    function persistCare() {
+      try { localStorage.setItem(CARE_KEY, JSON.stringify(careList)); } catch (e) {}
     }
 
     function showRates() {
@@ -461,6 +575,153 @@
       showRates();
     }
 
+    function renderCare() {
+      const listEl = document.getElementById('care-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      if (!careList.length) {
+        const p = document.createElement('p');
+        p.textContent = 'اڃا ڪو سارسنڀال نوٽ محفوظ ناهي.';
+        p.style.textAlign = 'center';
+        p.style.color = '#64748b';
+        listEl.appendChild(p);
+        return;
+      }
+
+      careList.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'care-row';
+
+        const left = document.createElement('div');
+        const h = document.createElement('div');
+        h.className = 'rate-title';
+        h.textContent = c.crop + ' • ' + c.task;
+
+        const n = document.createElement('div');
+        n.style.fontSize = '13px';
+        n.style.color = '#334155';
+        n.textContent = c.note;
+
+        left.appendChild(h);
+        left.appendChild(n);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn-del';
+        del.textContent = '🗑️';
+        del.onclick = function() { deleteCare(c.id); };
+
+        row.appendChild(left);
+        row.appendChild(del);
+        listEl.appendChild(row);
+      });
+    }
+
+    function addCareRecord() {
+      const crop = document.getElementById('care-crop').value;
+      const task = document.getElementById('care-task').value;
+      const noteEl = document.getElementById('care-note');
+      const note = noteEl.value.trim();
+      if (!note) {
+        alert('مهرباني ڪري سارسنڀال جو تفصيل لکو.');
+        return;
+      }
+      careList.unshift({ id: Date.now(), crop: crop, task: task, note: note });
+      persistCare();
+      renderCare();
+      noteEl.value = '';
+    }
+
+    function deleteCare(id) {
+      careList = careList.filter(c => c.id !== id);
+      persistCare();
+      renderCare();
+    }
+
+    function computePolygonSqMeters(pts) {
+      if (pts.length < 3) return 0;
+      const avgLatRad = pts.reduce((sum, p) => sum + p[0], 0) / pts.length * Math.PI / 180;
+      const mPerDegLat = 111132.92 - 559.82 * Math.cos(2 * avgLatRad) + 1.175 * Math.cos(4 * avgLatRad);
+      const mPerDegLng = 111412.84 * Math.cos(avgLatRad) - 93.5 * Math.cos(3 * avgLatRad);
+
+      const xy = pts.map(p => [p[1] * mPerDegLng, p[0] * mPerDegLat]);
+      let area2 = 0;
+      for (let i = 0; i < xy.length; i++) {
+        const j = (i + 1) % xy.length;
+        area2 += xy[i][0] * xy[j][1] - xy[j][0] * xy[i][1];
+      }
+      return Math.abs(area2) / 2;
+    }
+
+    function redrawMeasurement() {
+      if (!mapObj) return;
+      if (markersLayer) mapObj.removeLayer(markersLayer);
+      if (polygonLayer) mapObj.removeLayer(polygonLayer);
+
+      markersLayer = L.layerGroup();
+      polyPoints.forEach((pt, idx) => {
+        L.circleMarker(pt, { radius: 6, color: '#fde047', fillColor: '#16a34a', fillOpacity: 1, weight: 2 })
+          .bindPopup('نقطو #' + (idx + 1))
+          .addTo(markersLayer);
+      });
+      markersLayer.addTo(mapObj);
+
+      if (polyPoints.length >= 3) {
+        polygonLayer = L.polygon(polyPoints, { color: '#facc15', fillColor: '#22c55e', fillOpacity: 0.35, weight: 2 }).addTo(mapObj);
+      }
+
+      const sqMeters = computePolygonSqMeters(polyPoints);
+      const sqFeet = sqMeters * 10.7639104;
+      const acres = sqFeet / 43560;
+      const guntha = acres * 40;
+
+      document.getElementById('point-count').textContent = polyPoints.length + ' نقطا';
+      document.getElementById('area-acres').textContent = acres.toFixed(2);
+      document.getElementById('area-guntha').textContent = guntha.toFixed(2);
+      document.getElementById('area-sqft').textContent = Math.round(sqFeet).toLocaleString();
+    }
+
+    function startMap() {
+      if (mapObj || typeof L === 'undefined') return;
+      mapObj = L.map('map-box').setView(farmPt, 15);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Satellite © Esri',
+        maxZoom: 19
+      }).addTo(mapObj);
+
+      L.marker(farmPt).addTo(mapObj).bindPopup('مدينه ايگريڪلچر فارم علم الدين جت');
+
+      mapObj.on('click', function(e) {
+        polyPoints.push([e.latlng.lat, e.latlng.lng]);
+        redrawMeasurement();
+      });
+    }
+
+    function goFarmLocation() {
+      if (mapObj) mapObj.setView(farmPt, 15);
+    }
+
+    function addCurrentLocationPoint() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(pos => {
+        const pt = [pos.coords.latitude, pos.coords.longitude];
+        if (mapObj) mapObj.setView(pt, 16);
+        polyPoints.push(pt);
+        redrawMeasurement();
+      });
+    }
+
+    function undoPoint() {
+      polyPoints.pop();
+      redrawMeasurement();
+    }
+
+    function clearPoints() {
+      polyPoints = [];
+      redrawMeasurement();
+    }
+
     function drawPoster() {
       document.getElementById('p-sub-view').textContent = document.getElementById('p-sub').value;
       document.getElementById('p-note-view').textContent = document.getElementById('p-note').value;
@@ -495,29 +756,6 @@
       }
     }
 
-    function startMap() {
-      if (mapObj || typeof L === 'undefined') return;
-      mapObj = L.map('map-box').setView(farmPt, 13);
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        attribution: 'Satellite © Esri',
-        maxZoom: 19
-      }).addTo(mapObj);
-      L.marker(farmPt).addTo(mapObj).bindPopup('مدينه ايگريڪلچر فارم علم الدين جت').openPopup();
-    }
-
-    function goFarmLocation() {
-      if (mapObj) mapObj.setView(farmPt, 14);
-    }
-
-    function goMyLocation() {
-      if (!navigator.geolocation || !mapObj) return;
-      navigator.geolocation.getCurrentPosition(pos => {
-        const pt = [pos.coords.latitude, pos.coords.longitude];
-        mapObj.setView(pt, 15);
-        L.marker(pt).addTo(mapObj).bindPopup('منهنجي لوڪيشن').openPopup();
-      });
-    }
-
     function openTab(name, btn) {
       document.querySelectorAll('.page-box').forEach(p => p.classList.remove('show'));
       const target = document.getElementById('page-' + name);
@@ -535,10 +773,14 @@
       if (name === 'poster') {
         drawPoster();
       }
+      if (name === 'care') {
+        renderCare();
+      }
     }
 
     applySavedLogo();
     showRates();
+    renderCare();
   </script>
 </body>
 </html>
