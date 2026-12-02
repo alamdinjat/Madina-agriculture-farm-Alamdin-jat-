@@ -2,313 +2,543 @@
 <html lang="sd" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#14532d" />
   <title>مدينه ايگريڪلچر فارم علم الدين جت</title>
-  <link id="dynamic-favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
-  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
-
-  <!-- Google Fonts for Sindhi -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-
-  <!-- Leaflet CSS & JS for Satellite Map -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
   <style>
-    :root {
-      --primary: #15803d;
-      --primary-dark: #14532d;
-      --accent: #d97706;
-      --bg: #f0fdf4;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #dcfce7;
-      --danger: #dc2626;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 0 0 90px 0;
       font-family: 'Noto Naskh Arabic', Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: #f0fdf4;
+      color: #1e293b;
       line-height: 1.6;
+      overflow-x: hidden;
     }
-
-    /* Header */
     .app-header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      background: linear-gradient(135deg, #14532d, #15803d);
       color: #fff;
       padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
       display: flex;
       align-items: center;
       gap: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
     }
-    .logo-wrapper {
+    .logo-circle {
       position: relative;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      border: 2.5px solid #fde047;
+      border: 2px solid #fde047;
       background: #fff;
-      overflow: hidden;
-      flex-shrink: 0;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      overflow: hidden;
     }
-    .logo-wrapper img {
+    .logo-circle img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: none;
     }
-    .logo-placeholder { font-size: 28px; }
-    .cam-badge {
+    .cam-tag {
       position: absolute;
-      bottom: 0;
-      right: 0;
+      bottom: -2px;
+      right: -2px;
       background: #facc15;
       color: #000;
       font-size: 11px;
-      padding: 1px 4px;
       border-radius: 50%;
+      padding: 1px 4px;
       font-weight: bold;
     }
-    .header-info h1 {
+    .header-text h1 {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      line-height: 1.3;
     }
-    .header-info p {
+    .header-text p {
       margin: 2px 0 0;
       font-size: 12px;
-      color: #bbf7d0;
+      color: #dcfce7;
     }
-
-    /* Container & Cards */
-    .container {
+    .wrap {
       max-width: 680px;
       margin: 0 auto;
       padding: 14px;
     }
-    .tab-section { display: none; }
-    .tab-section.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
+    .page-box { display: none; }
+    .page-box.show { display: block; }
     .card {
-      background: var(--card);
+      background: #fff;
+      border: 1px solid #dcfce7;
       border-radius: 14px;
-      padding: 15px;
+      padding: 14px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.08);
-      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.07);
     }
-    .card-title {
-      font-size: 17px;
+    .card-head {
+      font-size: 16px;
       font-weight: 700;
-      color: var(--primary-dark);
-      margin: 0 0 12px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1.5px solid var(--border);
+      color: #14532d;
       padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #dcfce7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-
-    /* Form Controls */
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 4px;
-      color: #334155;
     }
-    input, select, textarea {
+    input {
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-family: inherit;
       font-size: 14px;
       margin-bottom: 10px;
       background: #fff;
-      color: var(--text);
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
     .btn {
-      background: var(--primary);
+      background: #15803d;
       color: #fff;
       border: none;
-      padding: 10px 16px;
       border-radius: 10px;
+      padding: 10px 15px;
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
-    .btn:hover { background: var(--primary-dark); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 12px; }
-    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--primary); }
-
-    /* Rate List */
-    .rate-item {
+    .btn-gold { background: #d97706; color: #fff; }
+    .btn-light { background: #fff; color: #14532d; border: 1px solid #15803d; }
+    .btn-del { background: #dc2626; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+    .rate-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      border-radius: 10px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
       margin-bottom: 8px;
     }
-    .rate-name { font-weight: 700; font-size: 15px; }
-    .rate-price { font-weight: 700; color: var(--primary-dark); font-size: 15px; }
-    .rate-actions { display: flex; gap: 6px; align-items: center; }
-
-    /* Map */
-    #farm-map {
+    .rate-title { font-weight: 700; font-size: 14px; }
+    .rate-val { font-weight: 700; color: #14532d; font-size: 13px; }
+    .rate-btns { display: flex; gap: 6px; }
+    #map-box {
       width: 100%;
-      height: 320px;
+      height: 300px;
       border-radius: 12px;
       border: 2px solid #bbf7d0;
-      z-index: 1;
     }
-
-    /* Poster Preview */
-    #poster-box {
-      background: linear-gradient(160deg, #14532d 0%, #15803d 60%, #166534 100%);
+    .poster-card {
+      background: linear-gradient(160deg, #14532d, #15803d);
       color: #fff;
-      border-radius: 16px;
-      padding: 18px;
       border: 3px solid #facc15;
+      border-radius: 16px;
+      padding: 16px;
       margin-top: 10px;
     }
-    .poster-header {
+    .poster-top {
       text-align: center;
-      border-bottom: 1.5px dashed #fde047;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      border-bottom: 1px dashed #fde047;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
     }
-    .poster-header h2 { margin: 0; font-size: 20px; color: #fde047; }
-    .poster-header p { margin: 3px 0 0; font-size: 12px; color: #dcfce7; }
-    .poster-row {
+    .poster-top h2 { margin: 0; font-size: 18px; color: #fde047; }
+    .poster-top p { margin: 3px 0 0; font-size: 12px; color: #dcfce7; }
+    .poster-item {
       display: flex;
       justify-content: space-between;
-      padding: 7px 10px;
       background: rgba(255,255,255,0.12);
       border-radius: 8px;
+      padding: 7px 10px;
       margin-bottom: 6px;
-      font-size: 14px;
+      font-size: 13px;
     }
-    .poster-footer {
+    .poster-bot {
       text-align: center;
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 12px;
       color: #fef08a;
     }
-
-    /* Bottom Navigation */
-    .bottom-nav {
+    .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       background: #fff;
-      border-top: 1.5px solid #e2e8f0;
+      border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-around;
       padding: 6px 4px;
       z-index: 1000;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
     }
-    .nav-btn {
+    .tab-btn {
       background: none;
       border: none;
       font-family: inherit;
       font-size: 11px;
       font-weight: 700;
-      color: var(--muted);
+      color: #64748b;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      cursor: pointer;
       padding: 4px 8px;
       border-radius: 8px;
+      cursor: pointer;
     }
-    .nav-btn.active { color: var(--primary-dark); background: #dcfce7; }
-    .nav-icon { font-size: 18px; }
+    .tab-btn.active {
+      background: #dcfce7;
+      color: #14532d;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header class="app-header">
-    <div class="logo-wrapper" onclick="document.getElementById('logo-input').click()" title="لوگو بدلايو">
-      <img id="header-logo-img" src="" alt="Logo" style="display:none;" />
-      <span id="header-logo-placeholder" class="logo-placeholder">🌾</span>
-      <span class="cam-badge">📷</span>
+    <div class="logo-circle" onclick="document.getElementById('logo-file').click()" title="لوگو بدلايو">
+      <img id="logo-img" src="" alt="Logo" />
+      <span id="logo-emoji" style="font-size:26px;">🌾</span>
+      <span class="cam-tag">📷</span>
     </div>
-    <input type="file" id="logo-input" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
-    <div class="header-info">
+    <input type="file" id="logo-file" accept="image/*" style="display:none;" onchange="saveLogoFile(event)" />
+    <div class="header-text">
       <h1>مدينه ايگريڪلچر فارم علم الدين جت</h1>
       <p>ڳوٺ محمد امين جت بجارپوٽو • تعلقو جاتي • ضلعو سجاول</p>
     </div>
   </header>
 
-  <div class="container">
-    <!-- Tab 1: Rates & Search -->
-    <section id="tab-rates" class="tab-section active">
+  <main class="wrap">
+    <section id="page-rates" class="page-box show">
       <div class="card">
-        <div class="card-title">
+        <div class="card-head">
           <span>🌶️ مرچ ريٽ لسٽ ۽ سرچ</span>
-          <span id="rate-date-badge" style="font-size:12px; color:var(--primary);"></span>
+          <span id="today-date" style="font-size:12px; color:#15803d;"></span>
         </div>
-
-        <label for="search-input">🔍 مرچ جي قسم جي ڳولا (Search)</label>
-        <input type="text" id="search-input" placeholder="مثال: گرين، شهزادي، موٽي، شملہ..." oninput="renderRates()" />
-
-        <div id="rates-list"></div>
+        <label for="rate-search">🔍 ڳولا ڪريو</label>
+        <input type="text" id="rate-search" placeholder="مثال: گرين، شهزادي، موٽي، شملہ..." oninput="showRates()" />
+        <div id="rates-container"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">➕ نئون ريٽ شامل ڪريو / اپڊيٽ ڪريو</div>
-        <label for="crop-name">مرچ / فصل جو نالو</label>
-        <input type="text" id="crop-name" placeholder="مثال: گرين مرچ" />
-
-        <label for="crop-rate">ريٽ (في مڻ يا في ڪلو رپين ۾)</label>
-        <input type="text" id="crop-rate" placeholder="مثال: 4200 في مڻ" />
-
-        <button class="btn" onclick="addOrUpdateRate()">💾 ريٽ محفوظ ڪريو</button>
+        <div class="card-head">➕ نئون ريٽ شامل ڪريو / اپڊيٽ ڪريو</div>
+        <label for="item-name">مرچ / فصل جو نالو</label>
+        <input type="text" id="item-name" placeholder="مثال: گرين مرچ" />
+        <label for="item-price">ريٽ</label>
+        <input type="text" id="item-price" placeholder="مثال: 4200 في مڻ" />
+        <button type="button" class="btn" onclick="saveRateItem()">💾 ريٽ محفوظ ڪريو</button>
       </div>
     </section>
 
-    <!-- Tab 2: Satellite Map -->
-    <section id="tab-map" class="tab-section">
+    <section id="page-map" class="page-box">
       <div class="card">
-        <div class="card-title">🛰️ فارم ۽ علائقي جو سيٽلائيٽ نقشو</div>
-        <p style="font-size:13px; color:var(--muted); margin-top:0;">
-          ڳوٺ محمد امين جت بجارپوٽو، يو سي ڪوٺي، تعلقو جاتي، ضلعو سجاول
-        </p>
-        <div id="farm-map"></div>
+        <div class="card-head">🛰️ فارم جو سيٽلائيٽ نقشو</div>
+        <p style="margin-top:0; font-size:13px; color:#64748b;">ڳوٺ محمد امين جت بجارپوٽو، يو سي ڪوٺي، تعلقو جاتي، ضلعو سجاول</p>
+        <div id="map-box"></div>
         <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-outline"
+          <button type="button" class="btn btn-light" onclick="goFarmLocation()">📍 فارم تي وڃو</button>
+          <button type="button" class="btn btn-light" onclick="goMyLocation()">📱 منهنجي لوڪيشن</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-poster" class="page-box">
+      <div class="card">
+        <div class="card-head">🖼️ روزانو ريٽ پوسٽر</div>
+        <label for="p-sub">هيڊنگ / تاريخ</label>
+        <input type="text" id="p-sub" value="اڄ جا تازا مارڪيٽ ريٽ • مدينه ايگريڪلچر فارم" oninput="drawPoster()" />
+        <label for="p-note">هيٺيون نوٽ</label>
+        <input type="text" id="p-note" value="مدينه ايگريڪلچر فارم علم الدين جت • تعلقو جاتي، ضلعو سجاول" oninput="drawPoster()" />
+
+        <div class="poster-card">
+          <div class="poster-top">
+            <h2>مدينه ايگريڪلچر فارم علم الدين جت</h2>
+            <p id="p-sub-view"></p>
+          </div>
+          <div id="p-rows-view"></div>
+          <div class="poster-bot" id="p-note-view"></div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-gold" onclick="copyPoster()">📋 پوسٽر متن ڪاپي ڪريو</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-about" class="page-box">
+      <div class="card">
+        <div class="card-head">🌾 فارم ۽ سوانح معلومات</div>
+        <p><strong>نالو:</strong> علم الدين جت بجارپوٽو</p>
+        <p><strong>ادارو:</strong> مدينه ايگريڪلچر فارم علم الدين جت</p>
+        <p><strong>مقام:</strong> ڳوٺ محمد امين جت بجارپوٽو، ديھ وارائي، يونين ڪائونسل ڪوٺي، تعلقو جاتي، ضلعو سجاول، سنڌ</p>
+        <p><strong>تعليم:</strong> پرائمري اسڪول عبدالڪريم جت؛ انٽر (2009) هائير سيڪنڊري اسڪول جاتي</p>
+        <p><strong>سرگرميون:</strong> زمينداري، مرچن جي مختلف قسمن جا روزانو ريٽ، سيٽلائيٽ نقشو ۽ پوسٽر تيار ڪرڻ.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-bar">
+    <button type="button" class="tab-btn active" onclick="openTab('rates', this)">
+      <span>🌶️</span>
+      <span>ريٽ ۽ سرچ</span>
+    </button>
+    <button type="button" class="tab-btn" onclick="openTab('map', this)">
+      <span>🛰️</span>
+      <span>نقشو</span>
+    </button>
+    <button type="button" class="tab-btn" onclick="openTab('poster', this)">
+      <span>🖼️</span>
+      <span>پوسٽر</span>
+    </button>
+    <button type="button" class="tab-btn" onclick="openTab('about', this)">
+      <span>ℹ️</span>
+      <span>معلومات</span>
+    </button>
+  </nav>
+
+  <script>
+    const RATE_KEY = 'madina_rates_data_v2';
+    const LOGO_KEY = 'madina_logo_data_v2';
+    const farmPt = [24.355, 68.275];
+    let mapObj = null;
+
+    const initialItems = [
+      { id: 1, name: 'گرين مرچ (Green Chili)', price: 'موجوده ريٽ لکو' },
+      { id: 2, name: 'هري شهزادي', price: 'موجوده ريٽ لکو' },
+      { id: 3, name: 'ڪاري شهزادي', price: 'موجوده ريٽ لکو' },
+      { id: 4, name: 'موٽي مرچ نيچر', price: 'موجوده ريٽ لکو' },
+      { id: 5, name: 'موٽي مرچ گولڊن', price: 'موجوده ريٽ لکو' },
+      { id: 6, name: 'جرمن مرچ', price: 'موجوده ريٽ لکو' },
+      { id: 7, name: 'شملہ مرچ', price: 'موجوده ريٽ لکو' }
+    ];
+
+    let items = [];
+    try {
+      const raw = localStorage.getItem(RATE_KEY);
+      items = raw ? JSON.parse(raw) : initialItems;
+      if (!Array.isArray(items) || !items.length) items = initialItems;
+    } catch (e) {
+      items = initialItems;
+    }
+
+    document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB');
+
+    function applySavedLogo() {
+      try {
+        const saved = localStorage.getItem(LOGO_KEY);
+        if (saved) {
+          const img = document.getElementById('logo-img');
+          img.src = saved;
+          img.style.display = 'block';
+          document.getElementById('logo-emoji').style.display = 'none';
+        }
+      } catch (e) {}
+    }
+
+    function saveLogoFile(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = function(e) {
+        try { localStorage.setItem(LOGO_KEY, e.target.result); } catch (err) {}
+        applySavedLogo();
+      };
+      r.readAsDataURL(f);
+    }
+
+    function persistItems() {
+      try { localStorage.setItem(RATE_KEY, JSON.stringify(items)); } catch (e) {}
+    }
+
+    function showRates() {
+      const q = (document.getElementById('rate-search').value || '').trim().toLowerCase();
+      const box = document.getElementById('rates-container');
+      box.innerHTML = '';
+
+      const list = items.filter(x =>
+        String(x.name).toLowerCase().includes(q) || String(x.price).toLowerCase().includes(q)
+      );
+
+      if (!list.length) {
+        const p = document.createElement('p');
+        p.textContent = 'ڪو به رڪارڊ نه مليو.';
+        p.style.textAlign = 'center';
+        p.style.color = '#64748b';
+        box.appendChild(p);
+      } else {
+        list.forEach(x => {
+          const row = document.createElement('div');
+          row.className = 'rate-row';
+
+          const left = document.createElement('div');
+          const t = document.createElement('div');
+          t.className = 'rate-title';
+          t.textContent = x.name;
+          const v = document.createElement('div');
+          v.className = 'rate-val';
+          v.textContent = x.price;
+          left.appendChild(t);
+          left.appendChild(v);
+
+          const right = document.createElement('div');
+          right.className = 'rate-btns';
+
+          const eb = document.createElement('button');
+          eb.type = 'button';
+          eb.className = 'btn btn-light';
+          eb.style.padding = '5px 8px';
+          eb.style.fontSize = '12px';
+          eb.textContent = '✏️';
+          eb.onclick = function() { pickItem(x.id); };
+
+          const db = document.createElement('button');
+          db.type = 'button';
+          db.className = 'btn-del';
+          db.textContent = '🗑️';
+          db.onclick = function() { removeItem(x.id); };
+
+          right.appendChild(eb);
+          right.appendChild(db);
+
+          row.appendChild(left);
+          row.appendChild(right);
+          box.appendChild(row);
+        });
+      }
+      drawPoster();
+    }
+
+    function saveRateItem() {
+      const nEl = document.getElementById('item-name');
+      const pEl = document.getElementById('item-price');
+      const name = nEl.value.trim();
+      const price = pEl.value.trim();
+      if (!name || !price) {
+        alert('مهرباني ڪري نالو ۽ ريٽ ٻئي لکو.');
+        return;
+      }
+      const idx = items.findIndex(x => String(x.name).toLowerCase() === name.toLowerCase());
+      if (idx >= 0) items[idx].price = price;
+      else items.push({ id: Date.now(), name: name, price: price });
+
+      persistItems();
+      showRates();
+      nEl.value = '';
+      pEl.value = '';
+    }
+
+    function pickItem(id) {
+      const found = items.find(x => x.id === id);
+      if (!found) return;
+      document.getElementById('item-name').value = found.name;
+      document.getElementById('item-price').value = found.price;
+      document.getElementById('item-name').focus();
+    }
+
+    function removeItem(id) {
+      items = items.filter(x => x.id !== id);
+      persistItems();
+      showRates();
+    }
+
+    function drawPoster() {
+      document.getElementById('p-sub-view').textContent = document.getElementById('p-sub').value;
+      document.getElementById('p-note-view').textContent = document.getElementById('p-note').value;
+      const rows = document.getElementById('p-rows-view');
+      rows.innerHTML = '';
+
+      items.forEach(x => {
+        const div = document.createElement('div');
+        div.className = 'poster-item';
+        const s1 = document.createElement('span');
+        s1.textContent = x.name;
+        const s2 = document.createElement('strong');
+        s2.textContent = x.price;
+        div.appendChild(s1);
+        div.appendChild(s2);
+        rows.appendChild(div);
+      });
+    }
+
+    function copyPoster() {
+      const lines = [
+        '🌾 مدينه ايگريڪلچر فارم علم الدين جت 🌾',
+        document.getElementById('p-sub').value,
+        '------------------------',
+        ...items.map(x => '• ' + x.name + ': ' + x.price),
+        '------------------------',
+        document.getElementById('p-note').value
+      ];
+      const txt = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => alert('پوسٽر متن ڪاپي ٿي ويو!'));
+      }
+    }
+
+    function startMap() {
+      if (mapObj || typeof L === 'undefined') return;
+      mapObj = L.map('map-box').setView(farmPt, 13);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Satellite © Esri',
+        maxZoom: 19
+      }).addTo(mapObj);
+      L.marker(farmPt).addTo(mapObj).bindPopup('مدينه ايگريڪلچر فارم علم الدين جت').openPopup();
+    }
+
+    function goFarmLocation() {
+      if (mapObj) mapObj.setView(farmPt, 14);
+    }
+
+    function goMyLocation() {
+      if (!navigator.geolocation || !mapObj) return;
+      navigator.geolocation.getCurrentPosition(pos => {
+        const pt = [pos.coords.latitude, pos.coords.longitude];
+        mapObj.setView(pt, 15);
+        L.marker(pt).addTo(mapObj).bindPopup('منهنجي لوڪيشن').openPopup();
+      });
+    }
+
+    function openTab(name, btn) {
+      document.querySelectorAll('.page-box').forEach(p => p.classList.remove('show'));
+      const target = document.getElementById('page-' + name);
+      if (target) target.classList.add('show');
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      if (name === 'map') {
+        setTimeout(() => {
+          startMap();
+          if (mapObj) mapObj.invalidateSize();
+        }, 120);
+      }
+      if (name === 'poster') {
+        drawPoster();
+      }
+    }
+
+    applySavedLogo();
+    showRates();
+  </script>
+</body>
+</html>
