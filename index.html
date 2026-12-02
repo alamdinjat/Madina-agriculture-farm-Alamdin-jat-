@@ -7,15 +7,16 @@
   <title>مدينه ايگريڪلچر فارم علم الدين جت</title>
   <link id="dynamic-favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
-  
+
   <!-- Google Fonts for Sindhi -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Leaflet CSS for Satellite Map -->
+
+  <!-- Leaflet CSS & JS for Satellite Map -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
   <style>
     :root {
       --primary: #15803d;
@@ -31,7 +32,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0 0 85px 0;
+      padding: 0 0 90px 0;
       font-family: 'Noto Naskh Arabic', Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -70,9 +71,7 @@
       height: 100%;
       object-fit: cover;
     }
-    .logo-placeholder {
-      font-size: 28px;
-    }
+    .logo-placeholder { font-size: 28px; }
     .cam-badge {
       position: absolute;
       bottom: 0;
@@ -134,4 +133,182 @@
       margin-bottom: 4px;
       color: #334155;
     }
-    input, select,
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 12px; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+
+    /* Rate List */
+    .rate-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+    }
+    .rate-name { font-weight: 700; font-size: 15px; }
+    .rate-price { font-weight: 700; color: var(--primary-dark); font-size: 15px; }
+    .rate-actions { display: flex; gap: 6px; align-items: center; }
+
+    /* Map */
+    #farm-map {
+      width: 100%;
+      height: 320px;
+      border-radius: 12px;
+      border: 2px solid #bbf7d0;
+      z-index: 1;
+    }
+
+    /* Poster Preview */
+    #poster-box {
+      background: linear-gradient(160deg, #14532d 0%, #15803d 60%, #166534 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      border: 3px solid #facc15;
+      margin-top: 10px;
+    }
+    .poster-header {
+      text-align: center;
+      border-bottom: 1.5px dashed #fde047;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .poster-header h2 { margin: 0; font-size: 20px; color: #fde047; }
+    .poster-header p { margin: 3px 0 0; font-size: 12px; color: #dcfce7; }
+    .poster-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .poster-footer {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #fef08a;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1.5px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      z-index: 1000;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .nav-btn.active { color: var(--primary-dark); background: #dcfce7; }
+    .nav-icon { font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo-wrapper" onclick="document.getElementById('logo-input').click()" title="لوگو بدلايو">
+      <img id="header-logo-img" src="" alt="Logo" style="display:none;" />
+      <span id="header-logo-placeholder" class="logo-placeholder">🌾</span>
+      <span class="cam-badge">📷</span>
+    </div>
+    <input type="file" id="logo-input" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
+    <div class="header-info">
+      <h1>مدينه ايگريڪلچر فارم علم الدين جت</h1>
+      <p>ڳوٺ محمد امين جت بجارپوٽو • تعلقو جاتي • ضلعو سجاول</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Tab 1: Rates & Search -->
+    <section id="tab-rates" class="tab-section active">
+      <div class="card">
+        <div class="card-title">
+          <span>🌶️ مرچ ريٽ لسٽ ۽ سرچ</span>
+          <span id="rate-date-badge" style="font-size:12px; color:var(--primary);"></span>
+        </div>
+
+        <label for="search-input">🔍 مرچ جي قسم جي ڳولا (Search)</label>
+        <input type="text" id="search-input" placeholder="مثال: گرين، شهزادي، موٽي، شملہ..." oninput="renderRates()" />
+
+        <div id="rates-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">➕ نئون ريٽ شامل ڪريو / اپڊيٽ ڪريو</div>
+        <label for="crop-name">مرچ / فصل جو نالو</label>
+        <input type="text" id="crop-name" placeholder="مثال: گرين مرچ" />
+
+        <label for="crop-rate">ريٽ (في مڻ يا في ڪلو رپين ۾)</label>
+        <input type="text" id="crop-rate" placeholder="مثال: 4200 في مڻ" />
+
+        <button class="btn" onclick="addOrUpdateRate()">💾 ريٽ محفوظ ڪريو</button>
+      </div>
+    </section>
+
+    <!-- Tab 2: Satellite Map -->
+    <section id="tab-map" class="tab-section">
+      <div class="card">
+        <div class="card-title">🛰️ فارم ۽ علائقي جو سيٽلائيٽ نقشو</div>
+        <p style="font-size:13px; color:var(--muted); margin-top:0;">
+          ڳوٺ محمد امين جت بجارپوٽو، يو سي ڪوٺي، تعلقو جاتي، ضلعو سجاول
+        </p>
+        <div id="farm-map"></div>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline"
