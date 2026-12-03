@@ -1,0 +1,13 @@
+
+{
+  "name": "Madina Agriculture Farm - Alamuddin Jat",
+  "short_name": "Madina Farm",
+  "description": "Madina Agriculture Farm Alamuddin Jat - Agriculture and Land Management",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7f4",
+  "theme_color": "#176b3a",
+  "lang": "sd-PK"
+}
