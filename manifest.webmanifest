@@ -1,4 +1,4 @@
-{
+{<link rel="manifest" href="manifest.webmanifest">
   "name": "Madina Agriculture Farm Alamuddin Jat",
   "short_name": "Madina Farm",
   "description": "Agriculture and Land Management",
