@@ -1,0 +1,39 @@
+
+name: Build Madina Agriculture Farm APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Check project files
+        run: |
+          ls -la
+          test -f manifest.webmanifest
+
+      - name: APK build instructions
+        run: |
+          echo "Madina Agriculture Farm"
+          echo "By Alamdin Jat"
+          echo "Package: com.alamdin.madinaagriculturefarm"
+
