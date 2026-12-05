@@ -27,6 +27,11 @@ jobs:
           printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n504667f4c0de7af1a06de9f4b1727b84351f2910" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
 
           mkdir -p madina-apk/app/src/main/java/com/alamdin/madinaagriculturefarm
+          cat << 'EOF' > madina-apk/gradle.properties
+          android.useAndroidX=true
+          android.enableJetifier=true
+          EOF
+
           cat << 'EOF' > madina-apk/settings.gradle
           rootProject.name = "MadinaFarm"
           include ':app'
