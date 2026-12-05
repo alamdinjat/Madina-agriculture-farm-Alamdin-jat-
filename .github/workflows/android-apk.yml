@@ -38,12 +38,18 @@ jobs:
         env:
           ANDROID_HOME: $HOME/Android/Sdk
           JAVA_HOME: /opt/java/openjdk
+          CI: "true"
         run: |
+          mkdir -p $HOME/.bubblewrap
+          cat << EOF > $HOME/.bubblewrap/config.json
+          {
+            "jdkPath": "/opt/java/openjdk",
+            "androidSdkPath": "$HOME/Android/Sdk"
+          }
+          EOF
           mkdir -p madina-twa
           cd madina-twa
-          bubblewrap init --manifest=https://alamdinjat.github.io/Madina-agriculture-farm-Alamdin-jat-/manifest.webmanifest --directory=. --no-interactive || true
-          if [ ! -f twa-manifest.json ]; then
-            cat << 'EOF' > twa-manifest.json
+          cat << 'EOF' > twa-manifest.json
           {
             "packageId": "com.alamdin.madinaagriculturefarm",
             "host": "alamdinjat.github.io",
@@ -80,9 +86,9 @@ jobs:
             }
           }
           EOF
-            keytool -genkeypair -v -keystore ./android.keystore -alias madina_farm -keyalg RSA -keysize 2048 -validity 10000 -storepass madina123 -keypass madina123 -dname "CN=Alamdin Jat, OU=Madina Farm, O=Madina Agriculture Farm, L=Jati, S=Sindh, C=PK"
-          fi
-          bubblewrap build --skipPwaValidation
+          keytool -genkeypair -v -keystore ./android.keystore -alias madina_farm -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Alamdin Jat, OU=Madina Farm, O=Madina Agriculture Farm, L=Jati, ST=Sindh, C=PK"
+          bubblewrap update --skipPwaValidation < /dev/null || true
+          bubblewrap build --skipPwaValidation < /dev/null
 
       - name: Collect APK files
         run: |
@@ -94,4 +100,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Madina-Farm-APK
-          path: apk-output/*.apk
+          path: apk-output/
