@@ -30,6 +30,8 @@ jobs:
           cat << 'EOF' > madina-apk/gradle.properties
           android.useAndroidX=true
           android.enableJetifier=true
+          android.nonTransitiveRClass=true
+          org.gradle.configuration-cache=false
           EOF
 
           cat << 'EOF' > madina-apk/settings.gradle
@@ -44,7 +46,7 @@ jobs:
                   mavenCentral()
               }
               dependencies {
-                  classpath 'com.android.tools.build:gradle:8.2.2'
+                  classpath 'com.android.tools.build:gradle:8.1.4'
               }
           }
           allprojects {
@@ -62,12 +64,12 @@ jobs:
 
           android {
               namespace "com.alamdin.madinaagriculturefarm"
-              compileSdk 34
+              compileSdk 33
 
               defaultConfig {
                   applicationId "com.alamdin.madinaagriculturefarm"
                   minSdk 24
-                  targetSdk 34
+                  targetSdk 33
                   versionCode 1
                   versionName "1.0"
               }
@@ -80,7 +82,7 @@ jobs:
           }
 
           dependencies {
-              implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'androidx.appcompat:appcompat:1.4.2'
           }
           EOF
 
