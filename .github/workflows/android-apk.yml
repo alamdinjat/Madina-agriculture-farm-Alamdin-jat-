@@ -120,14 +120,18 @@ jobs:
           EOF
 
           ICON_SRC=""
-          for f in icon-512.png icon-512*.png icon-192.png icon-192*.png *.png; do
-            if [ -f "$f" ]; then
-              ICON_SRC="$f"
+          for candidate in icon-512.png icon-192.png assets/icon-512.png assets/icon-192.png images/icon-512.png images/icon-192.png; do
+            if [ -f "$candidate" ]; then
+              ICON_SRC="$candidate"
               break
             fi
           done
 
-          if [ -n "$ICON_SRC" ]; then
+          if [ -z "$ICON_SRC" ]; then
+            ICON_SRC=$(find . -maxdepth 3 -type f -name "*.png" ! -path "./madina-apk/*" ! -path "./.git/*" | head -n 1)
+          fi
+
+          if [ -n "$ICON_SRC" ] && [ -f "$ICON_SRC" ]; then
             echo "Using icon file: $ICON_SRC"
             for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
               mkdir -p "madina-apk/app/src/main/res/$dir"
