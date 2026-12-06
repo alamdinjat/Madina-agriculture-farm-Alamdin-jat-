@@ -1,161 +1,19 @@
-name: Build Madina Farm APK
+ICON_SRC=""
+for f in icon-512.png icon-512*.png icon-192.png icon-192*.png *.png; do
+  if [ -f "$f" ]; then
+    ICON_SRC="$f"
+    break
+  fi
+done
 
-on:
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Accept Android SDK licenses and build APK
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
-          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
-        run: |
-          mkdir -p "$ANDROID_HOME/licenses"
-          printf "\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n24333f8a63b6825ea9c5514f83c2829b004d1fe" > "$ANDROID_HOME/licenses/android-sdk-license"
-          printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n504667f4c0de7af1a06de9f4b1727b84351f2910" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
-
-          mkdir -p madina-apk/gradle/wrapper
-          mkdir -p madina-apk/app/src/main/java/com/alamdin/madinaagriculturefarm
-
-          cat << 'EOF' > madina-apk/gradle/wrapper/gradle-wrapper.properties
-          distributionBase=GRADLE_USER_HOME
-          distributionPath=wrapper/dists
-          distributionUrl=https\://services.gradle.org/distributions/gradle-8.9-bin.zip
-          zipStoreBase=GRADLE_USER_HOME
-          zipStorePath=wrapper/dists
-          EOF
-
-          cat << 'EOF' > madina-apk/gradle.properties
-          android.useAndroidX=true
-          android.enableJetifier=true
-          android.nonTransitiveRClass=true
-          org.gradle.configuration-cache=false
-          EOF
-
-          cat << 'EOF' > madina-apk/settings.gradle
-          rootProject.name = "MadinaFarm"
-          include ':app'
-          EOF
-
-          cat << 'EOF' > madina-apk/build.gradle
-          buildscript {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-              dependencies {
-                  classpath 'com.android.tools.build:gradle:8.4.2'
-              }
-          }
-          allprojects {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-          }
-          EOF
-
-          cat << 'EOF' > madina-apk/app/build.gradle
-          plugins {
-              id 'com.android.application'
-          }
-
-          android {
-              namespace "com.alamdin.madinaagriculturefarm"
-              compileSdk 34
-
-              defaultConfig {
-                  applicationId "com.alamdin.madinaagriculturefarm"
-                  minSdk 24
-                  targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
-              }
-
-              buildTypes {
-                  release {
-                      minifyEnabled false
-                  }
-              }
-          }
-
-          dependencies {
-              implementation 'androidx.appcompat:appcompat:1.6.1'
-          }
-          EOF
-
-          # پهرين کان موجود icon-512.png کي ائپ آئڪن طور سيٽ ڪرڻ لاءِ هتي ڪاپي ڪجي ٿي
-          if [ -f "icon-512.png" ]; then
-            for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
-              mkdir -p "madina-apk/app/src/main/res/$dir"
-              cp "icon-512.png" "madina-apk/app/src/main/res/$dir/ic_launcher.png"
-              cp "icon-512.png" "madina-apk/app/src/main/res/$dir/ic_launcher_round.png"
-            done
-          fi
-
-          cat << 'EOF' > madina-apk/app/src/main/AndroidManifest.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <application
-                  android:allowBackup="true"
-                  android:icon="@mipmap/ic_launcher"
-                  android:roundIcon="@mipmap/ic_launcher_round"
-                  android:label="Madina Farm"
-                  android:usesCleartextTraffic="true"
-                  android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          EOF
-
-          cat << 'EOF' > madina-apk/app/src/main/java/com/alamdin/madinaagriculturefarm/MainActivity.java
-          package com.alamdin.madinaagriculturefarm;
-
-          import android.os.Bundle;
-          import android.webkit.WebSettings;
-          import android.webkit.WebView;
-          import android.webkit.WebViewClient;
-          import androidx.appcompat.app.AppCompatActivity;
-
-          public class MainActivity extends AppCompatActivity {
-              @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
-                  WebView webView = new WebView(this);
-                  WebSettings settings = webView.getSettings();
-                  settings.setJavaScriptEnabled(true);
-                  settings.setDomStorageEnabled(true);
-                  webView.setWebViewClient(new WebViewClient());
-                  webView.loadUrl("https://alamdinjat.github.io/Madina-agriculture-farm-Alamdin-jat-/");
-                  setContentView(webView);
-              }
-          }
-          EOF
-
-          gradle -p madina-apk assembleDebug --no-daemon
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: madina-farm-apk
-          path: madina-apk/app/build/outputs/apk/debug/*.apk
+if [ -n "$ICON_SRC" ]; then
+  echo "Using icon file: $ICON_SRC"
+  for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+    mkdir -p "madina-apk/app/src/main/res/$dir"
+    cp "$ICON_SRC" "madina-apk/app/src/main/res/$dir/ic_launcher.png"
+    cp "$ICON_SRC" "madina-apk/app/src/main/res/$dir/ic_launcher_round.png"
+  done
+else
+  echo "No PNG icon found, removing mipmap icon attributes from manifest"
+  sed -i '/android:icon="@mipmap\/ic_launcher"/d;/android:roundIcon="@mipmap\/ic_launcher_round"/d' madina-apk/app/src/main/AndroidManifest.xml
+fi
