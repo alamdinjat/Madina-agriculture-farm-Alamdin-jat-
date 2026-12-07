@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="sd">
+<html lang="sd" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#176b3a">
-<meta name="description" content="Madina Agriculture Farm - GPS زمين جي ماپ ۽ زرعي ريٽ">
+<title>Madina Farm - مدينه زرعي فارم</title>
+<meta name="description" content="Madina Farm (مدينه زرعي فارم) - زمين جي ماپ، GPS سيٽلائيٽ نقشو، مرچن جا روزاني اگهه، زرعي پوسٽر، ۽ اينڊرائيڊ APK ڊائون لوڊ.">
+<meta name="keywords" content="Madina Farm, مدينه زرعي فارم, علم الدين جت, زمين جي ماپ, سيٽلائيٽ نقشو, مرچن جا اگهه, APK">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<title>Madina Agriculture Farm</title>
 <style>
 :root{--green:#176b3a;--dark:#104b2a;--pale:#eaf5ed;--bg:#f4f7f4;--ink:#17251b;--muted:#68766c;--line:#dce6de}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Arabic",sans-serif}
@@ -19,9 +20,10 @@ nav button b{font-size:19px}nav button.active{color:var(--green);font-weight:800
 h2{font-size:19px;margin:8px 0 12px}.muted{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 2px 8px #173b1b08}
-.tile{min-height:112px;text-align:left;color:var(--ink);cursor:pointer}.tile .ico{font-size:26px}.tile strong{display:block;margin-top:7px}.tile small{color:var(--muted)}
-button{cursor:pointer;font:inherit}.primary,.secondary,.danger{border-radius:12px;padding:11px 10px;font-weight:700;line-height:1.3;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
-.primary{background:var(--green);color:white;border:0}.secondary{background:var(--pale);color:var(--dark);border:1px solid #cce2d1}.danger{background:#fff0ee;color:#a62c20;border:1px solid #f3d0cc}
+.tile{min-height:112px;text-align:right;color:var(--ink);cursor:pointer}.tile .ico{font-size:26px}.tile strong{display:block;margin-top:7px}.tile small{color:var(--muted)}
+button,a.apk-btn{cursor:pointer;font:inherit}
+.primary,.secondary,.danger,a.apk-btn{border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.3;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.primary,a.apk-btn{background:var(--green);color:white;border:0}.secondary{background:var(--pale);color:var(--dark);border:1px solid #cce2d1}.danger{background:#fff0ee;color:#a62c20;border:1px solid #f3d0cc}
 input,select{width:100%;padding:12px;border:1px solid #cbd8ce;border-radius:10px;background:white;font:inherit;margin:5px 0 11px}
 label{font-size:13px;font-weight:700;display:block}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:0}
 .hidden{display:none!important}.stat{font-size:24px;font-weight:800;color:var(--green)}
@@ -61,11 +63,28 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-<header><div class="brand">🌱 مدينه زرعي فارم</div><div class="tag">زمين جي ماپ • GPS سيٽلائيٽ نقشو • مرچن جا اگهه</div></header>
+<header>
+  <div class="brand">🌱 مدينه زرعي فارم • Madina Farm</div>
+  <div class="tag">زمين جي ماپ • GPS سيٽلائيٽ نقشو • مرچن جا اگهه • APK ڊائون لوڊ</div>
+</header>
 <main>
 <section id="home">
 <h2>ڀليڪار هاري ڀائرو!</h2>
-<div class="panel" style="margin-bottom:12px"><div class="muted">توهان جو زرعي ساٿي</div><div class="stat" id="today"></div><div class="muted">توهان جو ڊيٽا هن موبائل ۾ محفوظ رهندو.</div></div>
+<div class="panel" style="margin-bottom:12px">
+  <div class="muted">توهان جو زرعي ساٿي</div>
+  <div class="stat" id="today"></div>
+  <div class="muted">توهان جو ڊيٽا هن موبائل ۾ محفوظ رهندو.</div>
+</div>
+
+<div class="panel" style="margin-bottom:12px">
+  <h3 style="margin-top:0;color:var(--green)">📱 Madina Farm اينڊرائيڊ ايپ (APK)</h3>
+  <p class="muted" style="margin-top:0">فون تي <strong>Madina Farm</strong> ايپ انسٽال ڪرڻ لاءِ هيٺين بٽڻ تي ٽيپ ڪري APK فائيل ڊائون لوڊ ڪريو.</p>
+  <a class="apk-btn" href="YOUR_RELEASE_APK_DOWNLOAD_LINK_HERE" download>APK ڊائون لوڊ ڪريو</a>
+  <div class="muted" style="margin-top:10px;line-height:1.7">
+    <b>انسٽال ڪرڻ جو سولو طريقو:</b> ڊائون لوڊ ٿيل فائيل تي ٽيپ ڪريو، جيڪڏهن اجازت گهري ته Chrome/Files لاءِ <b>Install unknown apps</b> آن ڪريو، پوءِ <b>Install</b> دٻايو.
+  </div>
+</div>
+
 <div class="grid">
 <button class="tile" onclick="show('land')"><span class="ico">📍</span><strong>زمين جي ماپ</strong><small>GPS ۽ سيٽلائيٽ</small></button>
 <button class="tile" onclick="show('rates')"><span class="ico">🌶️</span><strong>مرچن جا اگهه</strong><small>روزاني ريٽ لسٽ</small></button>
@@ -164,7 +183,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <section id="farm" class="hidden"><h2>🌾 فصل، خرچ ۽ آمدني</h2><div class="panel"><div class="formgrid"><div><label>تاريخ</label><input id="farmDate" type="date"></div><div><label>فصل</label><input id="farmCrop" placeholder="مرچ، ڪڻڪ، ٽماٽا"></div><div><label>قسم</label><select id="farmType"><option value="expense">خرچ</option><option value="income">آمدني</option></select></div><div><label>رقم (روپيا)</label><input id="farmAmount" type="number" min="0"></div></div><label>تفصيل</label><input id="farmNote" placeholder="ٻج، ڀاڻ، مزدوري يا وڪرو"><button class="primary" onclick="saveFarmEntry()">حساب محفوظ ڪريو</button></div><div class="panel" style="margin-top:12px"><div class="row"><div>ڪل خرچ<div class="stat" id="farmExpenses">0</div></div><div>ڪل آمدني<div class="stat" id="farmIncome">0</div></div></div><div>بچت / نقصان<div class="stat" id="farmProfit">0</div></div><div id="farmList" class="muted"></div></div></section>
 
 <section id="water" class="hidden"><h2>💧 پاڻي جي واري جو حساب</h2><div class="panel"><div class="formgrid"><div><label>تاريخ</label><input id="waterDate" type="date"></div><div><label>زمين / بلاڪ</label><input id="waterPlot" placeholder="بلاڪ يا زمين"></div><div><label>پاڻي جو وقت</label><input id="waterTime" placeholder="مثال: 3 ڪلاڪ"></div><div><label>واري / نمبر</label><input id="waterTurn" placeholder="مثال: پهرين واري"></div></div><label>نوٽ</label><input id="waterNote" placeholder="پاڻي شروع يا بند ٿيڻ جو وقت"><button class="primary" onclick="saveWater()">پاڻي جو رڪارڊ محفوظ ڪريو</button></div><div class="panel" style="margin-top:12px"><h3>پاڻي جا رڪارڊ</h3><div id="waterList" class="muted"></div></div></section>
-<footer>مدينه زرعي فارم • ورزن 5.5</footer>
+<footer>مدينه زرعي فارم • Madina Farm • ورزن 5.5</footer>
 </main>
 <nav>
 <button class="active" data-page="home" onclick="show('home')"><b>⌂</b>گهر</button><button data-page="land" onclick="show('land')"><b>⌖</b>زمين</button><button data-page="rates" onclick="show('rates')"><b>🌶️</b>ريٽ</button><button data-page="poster" onclick="show('poster')"><b>▧</b>پوسٽر</button><button data-page="files" onclick="show('files')"><b>🗺</b>فائلون</button>
