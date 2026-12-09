@@ -156,7 +156,7 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
   <section id="rates" class="hidden">
     <h2>🌶️ روزاني مرچن جا اگهه</h2>
     <div class="panel">
-      <label>تاريخ</label><input id="ratedate" type="date">
+      <label>تاريخ</label><input id="ratedate" type="date" onchange="loadRates()">
       <div id="rateinputs"></div>
       <div class="row">
         <button type="button" class="primary" onclick="saveRates()">اگهه محفوظ ڪريو</button>
@@ -371,8 +371,12 @@ function computeAreaSqM(coords) {
 
 function computePerimeterM(coords) {
   let d = 0;
-  for (let i = 1; i < coords.length; i++) d += map.distance(coords[i - 1], coords[i]);
-  if (measureMode === "field" && coords.length >= 3) d += map.distance(coords[coords.length - 1], coords[0]);
+  for (let i = 1; i < coords.length; i++) {
+    d += L.latLng(coords[i - 1]).distanceTo(L.latLng(coords[i]));
+  }
+  if (measureMode === "field" && coords.length >= 3) {
+    d += L.latLng(coords[coords.length - 1]).distanceTo(L.latLng(coords[0]));
+  }
   return d;
 }
 
@@ -381,7 +385,7 @@ function updateAreaStats() {
   const acres = sqm / 4046.8564224;
   const ghuntas = acres * 40;
   const sqft = sqm * 10.7639104;
-  const perim = map ? computePerimeterM(pts) : 0;
+  const perim = typeof L !== "undefined" ? computePerimeterM(pts) : 0;
 
   document.getElementById("pointcount").textContent = pts.length;
   document.getElementById("hudPerim").textContent = Math.round(perim) + " m";
@@ -470,6 +474,7 @@ function buildRateInputs() {
 
 function saveRates() {
   const date = document.getElementById("ratedate").value;
+  if (!date) return alert("مهرباني ڪري تاريخ چونڊيو");
   const all = JSON.parse(localStorage.getItem("mf_rates") || "{}");
   all[date] = varieties.map((v, i) => ({ name: v, price: document.getElementById("rate_" + i).value || "-" }));
   localStorage.setItem("mf_rates", JSON.stringify(all));
@@ -496,21 +501,24 @@ function makePoster() {
   const all = JSON.parse(localStorage.getItem("mf_rates") || "{}");
   const rows = all[date] || varieties.map(v => ({ name: v, price: "---" }));
 
+  ctx.direction = "rtl";
+  ctx.textAlign = "right";
+
   ctx.fillStyle = "#eaf5ed";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "#176b3a";
   ctx.fillRect(0, 0, canvas.width, 150);
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 36px sans-serif";
-  ctx.fillText(title, 40, 75);
+  ctx.fillText(title, canvas.width - 40, 75);
   ctx.font = "22px sans-serif";
-  ctx.fillText(`${farm} • ${date}`, 40, 120);
+  ctx.fillText(`${farm} • ${date}`, canvas.width - 40, 120);
 
   ctx.fillStyle = "#17251b";
   ctx.font = "bold 26px sans-serif";
   rows.forEach((r, i) => {
     const y = 230 + i * 75;
-    ctx.fillText(`${r.name}: ${r.price}`, 50, y);
+    ctx.fillText(`${r.name}: ${r.price}`, canvas.width - 50, y);
   });
 }
 
@@ -549,10 +557,17 @@ function saveRecord() {
   alert("رڪارڊ محفوظ ٿيو");
 }
 
+function deleteRecord(idx) {
+  const list = JSON.parse(localStorage.getItem("mf_records") || "[]");
+  list.splice(idx, 1);
+  localStorage.setItem("mf_records", JSON.stringify(list));
+  renderRecords();
+}
+
 function renderRecords() {
   const list = JSON.parse(localStorage.getItem("mf_records") || "[]");
   document.getElementById("recordlist").innerHTML = list.length
-    ? list.map(r => `<div class="record"><b>${r.plot || "زمين"}</b> • مالڪ: ${r.owner || "-"}<br><small class="muted">کاتو: ${r.khat || "-"} | سروي: ${r.survey || "-"} | بلاڪ: ${r.block || "-"}</small></div>`).join("")
+    ? list.map((r, idx) => `<div class="record"><b>${r.plot || "زمين"}</b> • مالڪ: ${r.owner || "-"}<br><small class="muted">کاتو: ${r.khat || "-"} | سروي: ${r.survey || "-"} | بلاڪ: ${r.block || "-"}</small><div style="margin-top:6px"><button type="button" class="danger" onclick="deleteRecord(${idx})">ڊليٽ</button></div></div>`).join("")
     : `<span class="muted">ڪو رڪارڊ ناهي.</span>`;
 }
 
@@ -568,22 +583,6 @@ function addFinance() {
   renderFinance();
 }
 
-function renderFinance() {
+function deleteFinance(idx) {
   const list = JSON.parse(localStorage.getItem("mf_finance") || "[]");
-  const inc = list.filter(x => x.type === "income").reduce((s, x) => s + x.amount, 0);
-  const exp = list.filter(x => x.type === "expense").reduce((s, x) => s + x.amount, 0);
-  document.getElementById("financeList").innerHTML =
-    `<div class="stat">آمدني: ${inc.toLocaleString()} | خرچ: ${exp.toLocaleString()}</div>` +
-    (list.length ? list.map(x => `<div class="record"><b>${x.crop}</b> (${x.type === "income" ? "آمدني" : "خرچ"}): ${x.amount.toLocaleString()} <small class="muted">${x.note}</small></div>`).join("") : `<p class="muted">اڃا ڪو حساب ناهي.</p>`);
-}
-
-function runCalc() {
-  const a = Number(document.getElementById("calcAcres").value || 0);
-  const y = Number(document.getElementById("calcYield").value || 0);
-  const r = Number(document.getElementById("calcRate").value || 0);
-  const total = a * y * r;
-  document.getElementById("calcResult").textContent = `ڪل آمدني: ${total.toLocaleString()} رپيا`;
-}
-</script>
-</body>
-</html>
+  list.splice(idx, 1);
