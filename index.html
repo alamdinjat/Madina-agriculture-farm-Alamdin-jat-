@@ -2,290 +2,67 @@
 <html lang="sd" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#176b3a">
 <title>Madina Farm - مدينه زرعي فارم</title>
-<meta name="description" content="Madina Farm (مدينه زرعي فارم) - زمين جي ماپ، GPS سيٽلائيٽ نقشو، مرچن جا روزاني اگهه، زرعي پوسٽر، موسم، ڀاڻ اسپري، ۽ حساب ڪتاب.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--green:#176b3a;--dark:#104b2a;--pale:#eaf5ed;--bg:#f4f7f4;--ink:#17251b;--muted:#68766c;--line:#dce6de}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Arabic",sans-serif}
-header{background:linear-gradient(135deg,var(--dark),#279653);color:white;padding:22px 17px 20px;border-radius:0 0 24px 24px}
-.brand{font-size:22px;font-weight:800}.tag{font-size:13px;margin-top:4px;opacity:.9}
+header{background:linear-gradient(135deg,var(--dark),#279653);color:white;padding:20px 16px;border-radius:0 0 22px 22px}
+.brand{font-size:21px;font-weight:800}.tag{font-size:13px;margin-top:4px;opacity:.9}
 main{max-width:760px;margin:auto;padding:14px 13px 104px}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:1000}
-nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 7px;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button b{font-size:19px}nav button.active{color:var(--green);font-weight:800}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button b{font-size:18px}nav button.active{color:var(--green);font-weight:800}
 h2{font-size:19px;margin:8px 0 12px}.muted{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 2px 8px #173b1b08}
-.tile{min-height:112px;text-align:right;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:center}
-.tile .ico{font-size:26px}.tile strong{display:block;margin-top:7px;font-size:15px}.tile small{color:var(--muted);margin-top:2px}
-button,a.apk-btn{cursor:pointer;font:inherit}
-.primary,.secondary,.danger,a.apk-btn{border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.3;min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
-.primary,a.apk-btn{background:var(--green);color:white;border:0}.secondary{background:var(--pale);color:var(--dark);border:1px solid #cce2d1}.danger{background:#fff0ee;color:#a62c20;border:1px solid #f3d0cc}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8ce;border-radius:10px;background:white;font:inherit;margin:4px 0 10px}
-label{font-size:13px;font-weight:700;display:block}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:0}
-.hidden{display:none!important}.stat{font-size:24px;font-weight:800;color:var(--green)}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted)}
-.price{font-weight:800;color:#b3261e}.note{background:#fff8df;border:1px solid #f1df9b;padding:11px;border-radius:11px;font-size:12px;line-height:1.6}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.formgrid>div{min-width:0}
-.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.actions button{font-size:12px;min-height:36px;padding:6px 10px}
+.tile{min-height:108px;text-align:right;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.tile .ico{font-size:25px}.tile strong{display:block;margin-top:6px;font-size:15px}.tile small{color:var(--muted);margin-top:2px}
+button{cursor:pointer;font:inherit}
+.primary,.secondary,.danger{border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.3;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.primary{background:var(--green);color:white;border:0}
+.secondary{background:var(--pale);color:var(--dark);border:1px solid #cce2d1}
+.danger{background:#fff0ee;color:#a62c20;border:1px solid #f3d0cc}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd8ce;border-radius:10px;background:white;font:inherit;margin:4px 0 10px}
+label{font-size:13px;font-weight:700;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:120px}
+.hidden{display:none!important}.stat{font-size:22px;font-weight:800;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted)}
+.note{background:#fff8df;border:1px solid #f1df9b;padding:11px;border-radius:11px;font-size:12px;line-height:1.6}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .record{padding:10px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .kpi-box{background:#f0f7f1;border:1px solid #d6e7d9;border-radius:12px;padding:10px;text-align:center}
-.kpi-box .stat{font-size:18px}
 
-/* =========================================================
-   فل اسڪرين زمين ماپ (GLand Measure / UTM Geo Map اسٽائيل)
-   ========================================================= */
-section#land:not(.hidden){
-  position:fixed;
-  inset:0;
-  width:100vw;
-  height:100dvh;
-  max-width:none;
-  margin:0;
-  padding:0;
-  background:#000;
-  z-index:3000;
-  overflow:hidden;
-}
-body.land-fullscreen nav,
-body.land-fullscreen header{display:none!important}
-
-#map{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:1;
-}
-.leaflet-container{font-family:system-ui,sans-serif;width:100%;height:100%}
+/* فل اسڪرين زمين ماپ */
+section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#111;z-index:3000;overflow:hidden}
+body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
+#map{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .leaflet-control-attribution{display:none!important}
-
-/* وچ وارو ٽارگيٽ نشان (Crosshair) */
-.map-crosshair{
-  position:absolute;
-  top:50%;left:50%;
-  width:46px;height:46px;
-  transform:translate(-50%,-50%);
-  z-index:500;
-  pointer-events:none;
-}
-.map-crosshair::before,.map-crosshair::after{
-  content:'';position:absolute;background:#ff2e2e;box-shadow:0 0 3px #fff;
-}
-.map-crosshair::before{top:22px;left:0;width:46px;height:2px}
-.map-crosshair::after{left:22px;top:0;width:2px;height:46px}
-.map-crosshair-ring{
-  position:absolute;
-  top:50%;left:50%;
-  width:28px;height:28px;
-  border:2px solid #fff;
-  border-radius:50%;
-  transform:translate(-50%,-50%);
-  z-index:500;
-  pointer-events:none;
-  box-shadow:0 0 6px rgba(0,0,0,0.85);
-}
-
-/* مٿيون رزلٽ ۽ ٽيلي ميٽري بار */
-.gis-top-hud{
-  position:absolute;
-  top:calc(10px + env(safe-area-inset-top));
-  left:10px;right:10px;
-  z-index:1000;
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:6px;
-  pointer-events:none;
-}
-.hud-pill-btn{
-  pointer-events:auto;
-  background:rgba(18,26,21,0.88);
-  color:#fff;
-  border:1px solid rgba(255,255,255,0.28);
-  border-radius:12px;
-  padding:8px 11px;
-  font-size:13px;
-  font-weight:800;
-  backdrop-filter:blur(6px);
-  box-shadow:0 4px 12px rgba(0,0,0,0.45);
-  min-height:42px;
-}
-.hud-result-card{
-  pointer-events:auto;
-  background:rgba(255,255,255,0.93);
-  color:#111;
-  border-radius:14px;
-  padding:6px 12px;
-  text-align:center;
-  box-shadow:0 4px 16px rgba(0,0,0,0.45);
-  border:1px solid rgba(0,0,0,0.12);
-  flex:1;
-  max-width:250px;
-}
-.hud-area-main{font-size:17px;font-weight:900;color:#104b2a;line-height:1.2}
-.hud-dist-sub{font-size:12px;font-weight:700;color:#333;margin-top:2px}
-.hud-telem{font-size:10.5px;color:#555;margin-top:2px;direction:ltr;font-weight:700}
-
-/* کاٻي پاسي سائيڊ بٽڻ */
-.gis-side-left{
-  position:absolute;
-  top:calc(96px + env(safe-area-inset-top));
-  left:10px;
-  z-index:1000;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-
-/* ساڄي پاسي سائيڊ بٽڻ */
-.gis-side-right{
-  position:absolute;
-  top:calc(96px + env(safe-area-inset-top));
-  right:10px;
-  z-index:1000;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-
-.side-tool{
-  width:56px;
-  height:54px;
-  background:rgba(255,255,255,0.9);
-  border:1px solid rgba(0,0,0,0.22);
-  border-radius:13px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:2px;
-  color:#17251b;
-  font-size:10.5px;
-  font-weight:800;
-  line-height:1.15;
-  box-shadow:0 3px 10px rgba(0,0,0,0.4);
-  backdrop-filter:blur(4px);
-}
-.side-tool .st-ico{font-size:18px;margin-bottom:2px}
-.side-tool.selected{
-  background:#176b3a;
-  color:#fff;
-  border-color:#fff;
-}
-.side-tool.warn-active{
-  background:#dc2626;
-  color:#fff;
-  border-color:#fff;
-}
-
-/* هيٺيون ڪنٽرول بار ۽ وڏو + بٽڻ */
-.gis-bottom-hud{
-  position:absolute;
-  bottom:calc(12px + env(safe-area-inset-bottom));
-  left:10px;right:10px;
-  z-index:1000;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  pointer-events:none;
-}
-.gis-coords-strip{
-  background:rgba(15,20,17,0.82);
-  color:#fff;
-  padding:4px 12px;
-  border-radius:20px;
-  font-size:11.5px;
-  font-weight:700;
-  margin-bottom:8px;
-  direction:ltr;
-  border:1px solid rgba(255,255,255,0.2);
-}
-.gis-bottom-row{
-  width:100%;
-  max-width:460px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:6px;
-  pointer-events:auto;
-}
-.mini-act-btn{
-  background:rgba(255,255,255,0.92);
-  color:#17251b;
-  border:1px solid rgba(0,0,0,0.2);
-  border-radius:12px;
-  padding:9px 10px;
-  font-size:12px;
-  font-weight:800;
-  min-height:44px;
-  box-shadow:0 3px 10px rgba(0,0,0,0.4);
-}
-.big-plus-btn{
-  width:66px;
-  height:66px;
-  border-radius:50%;
-  background:#16a34a;
-  color:#fff;
-  border:4px solid #fff;
-  font-size:36px;
-  font-weight:900;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 6px 18px rgba(0,0,0,0.55);
-  flex-shrink:0;
-}
-.big-plus-btn:active{transform:scale(0.92)}
-
-/* نقشي جي لائينن تي ڊيگهه جو ليبل */
-.edge-dist-label{
-  background:rgba(15,20,17,0.84);
-  color:#fde047;
-  border:1px solid rgba(255,255,255,0.75);
-  border-radius:5px;
-  padding:1px 5px;
-  font-size:11px;
-  font-weight:800;
-  white-space:nowrap;
-  direction:ltr;
-  text-align:center;
-}
-
-/* تفصيل / محفوظ ڪرڻ وارو سلائيڊ پينل (Drawer) */
-.gis-drawer{
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,0.6);
-  z-index:2000;
-  display:none;
-  align-items:flex-end;
-  justify-content:center;
-}
+.map-crosshair{position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);z-index:500;pointer-events:none}
+.map-crosshair::before,.map-crosshair::after{content:'';position:absolute;background:#ff2e2e}
+.map-crosshair::before{top:21px;left:0;width:44px;height:2px}
+.map-crosshair::after{left:21px;top:0;width:2px;height:44px}
+.gis-top-hud{position:absolute;top:10px;left:10px;right:10px;z-index:1000;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
+.hud-pill-btn{pointer-events:auto;background:rgba(18,26,21,0.9);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:800;min-height:42px}
+.hud-result-card{pointer-events:auto;background:rgba(255,255,255,0.95);color:#111;border-radius:14px;padding:6px 12px;text-align:center;flex:1;max-width:270px;cursor:pointer}
+.hud-area-main{font-size:16px;font-weight:900;color:#104b2a}
+.hud-dist-sub{font-size:12px;font-weight:700;color:#333}
+.gis-side-left,.gis-side-right{position:absolute;top:92px;z-index:1000;display:flex;flex-direction:column;gap:8px}
+.gis-side-left{left:10px}.gis-side-right{right:10px}
+.side-tool{width:56px;height:52px;background:rgba(255,255,255,0.92);border:1px solid rgba(0,0,0,0.2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#17251b;font-size:10px;font-weight:800}
+.side-tool.selected{background:#176b3a;color:#fff}
+.gis-bottom-hud{position:absolute;bottom:14px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.gis-coords-strip{background:rgba(15,20,17,0.85);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;margin-bottom:8px;direction:ltr}
+.gis-bottom-row{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:auto}
+.mini-act-btn{background:rgba(255,255,255,0.94);color:#17251b;border:1px solid rgba(0,0,0,0.2);border-radius:12px;padding:9px 10px;font-size:12px;font-weight:800;min-height:44px}
+.big-plus-btn{width:64px;height:64px;border-radius:50%;background:#16a34a;color:#fff;border:4px solid #fff;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.gis-drawer{position:absolute;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:flex-end;justify-content:center}
 .gis-drawer.open{display:flex}
-.gis-drawer-card{
-  background:var(--bg);
-  width:100%;
-  max-width:680px;
-  max-height:85dvh;
-  border-radius:22px 22px 0 0;
-  padding:14px 14px 28px;
-  overflow-y:auto;
-  box-shadow:0 -8px 25px rgba(0,0,0,0.45);
-}
-.side-row{padding:7px 2px;border-bottom:1px solid #ddd}.side-row b{display:block;color:#176b3a;font-size:13px}
-.coord-box{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
-.coord-box input{margin:4px 0;direction:ltr;text-align:left;unicode-bidi:isolate}
-.export-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
-.export-tools button{padding:9px 5px;font-size:12px;min-height:44px}
-
-@media(max-width:440px){.export-tools,.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gis-drawer-card{background:var(--bg);width:100%;max-width:680px;max-height:85dvh;border-radius:22px 22px 0 0;padding:14px 14px 28px;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -295,202 +72,518 @@ body.land-fullscreen header{display:none!important}
 </header>
 
 <main>
-<section id="home">
-  <h2>ڀليڪار هاري ڀائرو!</h2>
-  <div class="panel" style="margin-bottom:12px">
-    <div class="muted">توهان جو زرعي ساٿي</div>
-    <div class="stat" id="today"></div>
-    <div class="muted">توهان جو ڊيٽا هن موبائل ۾ محفوظ رهندو.</div>
-  </div>
+  <section id="home">
+    <h2>ڀليڪار هاري ڀائرو!</h2>
+    <div class="panel" style="margin-bottom:12px">
+      <div class="muted">اڄ جي تاريخ</div>
+      <div class="stat" id="today"></div>
+      <div class="muted">سمورو ڊيٽا هن موبائل ۾ محفوظ رهندو.</div>
+    </div>
+    <div class="grid">
+      <button type="button" class="tile" onclick="show('land')"><span class="ico">📍</span><strong>زمين جي ماپ</strong><small>فل اسڪرين GPS نقشو</small></button>
+      <button type="button" class="tile" onclick="show('rates')"><span class="ico">🌶️</span><strong>مرچن جا اگهه</strong><small>روزاني ريٽ لسٽ</small></button>
+      <button type="button" class="tile" onclick="show('poster')"><span class="ico">🖼️</span><strong>پوسٽر ٺاهيو</strong><small>تصوير ۽ شيئر</small></button>
+      <button type="button" class="tile" onclick="show('records')"><span class="ico">📚</span><strong>زمين جو رڪارڊ</strong><small>کاتو، سروي، بلاڪ</small></button>
+      <button type="button" class="tile" onclick="show('farm')"><span class="ico">🌾</span><strong>فصل ۽ حساب</strong><small>خرچ ۽ آمدني</small></button>
+      <button type="button" class="tile" onclick="show('calc')"><span class="ico">🧮</span><strong>فوري ڪيلڪوليٽر</strong><small>في ايڪڙ حساب</small></button>
+    </div>
+    <div class="note" style="margin-top:13px">نوٽ: GPS ماپ اندازي لاءِ آهي. قانوني حدبندي لاءِ ماهر سرويئر سان تصديق ضروري آهي.</div>
+  </section>
 
-  <div class="grid">
-    <button class="tile" onclick="show('land')"><span class="ico">📍</span><strong>زمين جي ماپ</strong><small>فل اسڪرين GPS نقشو</small></button>
-    <button class="tile" onclick="show('rates')"><span class="ico">🌶️</span><strong>مرچن جا اگهه</strong><small>روزاني ريٽ لسٽ</small></button>
-    <button class="tile" onclick="show('poster')"><span class="ico">🖼️</span><strong>پوسٽر ٺاهيو</strong><small>تصوير ۽ شيئر</small></button>
-    <button class="tile" onclick="show('files')"><span class="ico">🗺️</span><strong>نقشي جون فائلون</strong><small>KML / KMZ</small></button>
-    <button class="tile" onclick="show('records')"><span class="ico">📚</span><strong>زمين جو رڪارڊ</strong><small>کاتو، سروي، بلاڪ</small></button>
-    <button class="tile" onclick="show('farm')"><span class="ico">🌾</span><strong>فصل ۽ حساب</strong><small>خرچ ۽ آمدني</small></button>
-    <button class="tile" onclick="show('water')"><span class="ico">💧</span><strong>پاڻي جي واري</strong><small>آبپاشي جو حساب</small></button>
-    <button class="tile" onclick="show('weather')"><span class="ico">🌤️</span><strong>موسم ۽ صلاح</strong><small>گرمي، برسات ۽ زرعي صلاح</small></button>
-    <button class="tile" onclick="show('fertilizer')"><span class="ico">🧪</span><strong>ڀاڻ ۽ اسپري</strong><small>ڀاڻ، دوائون ۽ خرچ</small></button>
-    <button class="tile" onclick="show('calc')"><span class="ico">🧮</span><strong>فوري ڪيلڪوليٽر</strong><small>في ايڪڙ حساب ۽ پيداوار</small></button>
-  </div>
-
-  <div class="note" style="margin-top:13px">نوٽ: GPS ماپ اندازي لاءِ آهي. قانوني حدبندي لاءِ ماهر سرويئر کان تصديق ضروري آهي.</div>
-</section>
-
-<!-- =========================================================
-     مڪمل فل اسڪرين GPS زمين ماپ سیکشن
-     ========================================================= -->
-<section id="land" class="hidden">
-  <!-- سڄي اسڪرين تي سيٽلائيٽ نقشو -->
-  <div id="map" aria-label="Satellite land measurement map"></div>
-
-  <!-- وچ وارو ٽارگيٽ نشان -->
-  <div class="map-crosshair"></div>
-  <div class="map-crosshair-ring"></div>
-
-  <!-- مٿيون رزلٽ ۽ ڪنٽرول بار -->
-  <div class="gis-top-hud">
-    <button type="button" class="hud-pill-btn" onclick="show('home')">⬅ گهر</button>
-
-    <div class="hud-result-card" onclick="openLandDrawer()">
-      <div class="hud-area-main" id="hudAreaMain">0.000 ايڪڙ • 0.00 گهنٽا</div>
-      <div class="hud-dist-sub" id="hudDistSub">ڊيگهه: 0' 0" • 0 چورس فوٽ</div>
-      <div class="hud-telem">Acc: <span id="gpsAcc">--</span> | Az: <span id="gpsAzimuth">--°</span> | Pts: <span id="pointcount">0</span></div>
+  <section id="land" class="hidden">
+    <div id="map"></div>
+    <div class="map-crosshair"></div>
+    <div class="gis-top-hud">
+      <button type="button" class="hud-pill-btn" onclick="show('home')">⬅ گهر</button>
+      <div class="hud-result-card" onclick="openLandDrawer()">
+        <div class="hud-area-main" id="hudAreaMain">0.000 ايڪڙ • 0.00 گهنٽا</div>
+        <div class="hud-dist-sub" id="hudDistSub">پوائنٽس: <span id="pointcount">0</span> • ڊيگهه: <span id="hudPerim">0 m</span></div>
+      </div>
+      <button type="button" class="hud-pill-btn" style="background:#176b3a" onclick="openLandDrawer()">💾 محفوظ</button>
     </div>
 
-    <button type="button" class="hud-pill-btn" style="background:#176b3a" onclick="openLandDrawer()">💾 محفوظ</button>
-  </div>
-
-  <!-- کاٻي پاسي وارا سائيڊ آپشن (GLand / UTM Geo Map جهڙا) -->
-  <div class="gis-side-left">
-    <button type="button" class="side-tool selected" id="fieldModeBtn" onclick="setMeasureMode('field')">
-      <span class="st-ico">⬠</span>
-      <span>رقبو</span>
-    </button>
-    <button type="button" class="side-tool" id="distanceModeBtn" onclick="setMeasureMode('distance')">
-      <span class="st-ico">📏</span>
-      <span>ڊيگهه</span>
-    </button>
-    <button type="button" class="side-tool" id="markerModeBtn" onclick="setMeasureMode('marker')">
-      <span class="st-ico">📍</span>
-      <span>نشان</span>
-    </button>
-    <button type="button" class="side-tool" id="gpsWalkBtn" onclick="toggleGPSWalk()">
-      <span class="st-ico">🚶</span>
-      <span id="gpsWalkLabel">هلندي ماپ</span>
-    </button>
-    <button type="button" class="side-tool" onclick="cycleAreaUnit()">
-      <span class="st-ico">📐</span>
-      <span id="unitCycleLabel">ايڪڙ/گهنٽا</span>
-    </button>
-  </div>
-
-  <!-- ساڄي پاسي وارا سائيڊ آپشن -->
-  <div class="gis-side-right">
-    <button type="button" class="side-tool" onclick="locateMe()">
-      <span class="st-ico">🎯</span>
-      <span>منهنجي جاءِ</span>
-    </button>
-    <button type="button" class="side-tool" onclick="toggleMapLayerQuick()">
-      <span class="st-ico">🛰️</span>
-      <span id="layerToggleLabel">سيٽلائيٽ</span>
-    </button>
-    <button type="button" class="side-tool selected" id="mapModeBtn" onclick="toggleMapMode()">
-      <span class="st-ico">👆</span>
-      <span id="touchModeLabel">ٽچ: هلندڙ</span>
-    </button>
-    <button type="button" class="side-tool" onclick="if(map)map.zoomIn()">
-      <span class="st-ico">➕</span>
-      <span>زوم وڏو</span>
-    </button>
-    <button type="button" class="side-tool" onclick="if(map)map.zoomOut()">
-      <span class="st-ico">➖</span>
-      <span>زوم ننڍو</span>
-    </button>
-  </div>
-
-  <!-- هيٺيون ڪنٽرول بار ۽ وڏو + بٽڻ -->
-  <div class="gis-bottom-hud">
-    <div class="gis-coords-strip" id="activeCoordText">Lat: 24.312300 | Lon: 68.168400</div>
-    <div class="gis-bottom-row">
-      <button type="button" class="mini-act-btn" onclick="undoPoint()">↶ پوئتي</button>
-      <button type="button" class="mini-act-btn" onclick="addGPS()">📡 GPS</button>
-      <button type="button" class="big-plus-btn" onclick="addCenterCrosshairPoint()" title="وچ واري نشان تي پوائنٽ لڳايو">+</button>
-      <button type="button" class="mini-act-btn" onclick="openLandDrawer()">📋 تفصيل</button>
-      <button type="button" class="mini-act-btn" style="color:#b91c1c" onclick="clearPoints()">🗑️ صاف</button>
+    <div class="gis-side-left">
+      <button type="button" class="side-tool selected" id="modeField" onclick="setMode('field')"><span>⬠</span><span>رقبو</span></button>
+      <button type="button" class="side-tool" id="modeDist" onclick="setMode('distance')"><span>📏</span><span>ڊيگهه</span></button>
+      <button type="button" class="side-tool selected" id="tapToggleBtn" onclick="toggleTapAdd()"><span>👆</span><span id="tapLabel">ٽچ: آن</span></button>
     </div>
-  </div>
 
-  <!-- تفصيل، ماپ، محفوظ ڪرڻ ۽ KML/KMZ وارو پينل -->
-  <div class="gis-drawer" id="landDrawer" onclick="if(event.target===this)closeLandDrawer()">
-    <div class="gis-drawer-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <strong style="font-size:17px;color:var(--green)">📋 زمين جو تفصيل ۽ محفوظ ڪرڻ</strong>
-        <button type="button" class="danger" style="min-height:36px;padding:5px 12px" onclick="closeLandDrawer()">✕ بند</button>
+    <div class="gis-side-right">
+      <button type="button" class="side-tool" onclick="locateMe()"><span>🎯</span><span>منهنجي جاءِ</span></button>
+      <button type="button" class="side-tool" onclick="if(map)map.zoomIn()"><span>➕</span><span>زوم +</span></button>
+      <button type="button" class="side-tool" onclick="if(map)map.zoomOut()"><span>➖</span><span>زوم -</span></button>
+    </div>
+
+    <div class="gis-bottom-hud">
+      <div class="gis-coords-strip" id="activeCoordText">Lat: 24.312300 | Lon: 68.168400</div>
+      <div class="gis-bottom-row">
+        <button type="button" class="mini-act-btn" onclick="undoPoint()">↶ پوئتي</button>
+        <button type="button" class="mini-act-btn" onclick="addGPS()">📡 GPS</button>
+        <button type="button" class="big-plus-btn" onclick="addCenterPoint()">+</button>
+        <button type="button" class="mini-act-btn" onclick="openLandDrawer()">📋 تفصيل</button>
+        <button type="button" class="mini-act-btn" style="color:#b91c1c" onclick="clearPoints()">🗑️ صاف</button>
       </div>
+    </div>
 
-      <div class="kpi-grid" style="margin-bottom:10px">
-        <div class="kpi-box"><small class="muted">ايڪڙ</small><div class="stat" id="acres">0.000</div></div>
-        <div class="kpi-box"><small class="muted">گهنٽا</small><div class="stat" id="ghuntas">0.00</div></div>
-        <div class="kpi-box"><small class="muted">چورس فوٽ</small><div class="stat" id="sqft">0</div></div>
+    <div class="gis-drawer" id="landDrawer" onclick="if(event.target===this)closeLandDrawer()">
+      <div class="gis-drawer-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong style="font-size:17px;color:var(--green)">📋 زمين جو تفصيل ۽ محفوظ ڪرڻ</strong>
+          <button type="button" class="danger" onclick="closeLandDrawer()">✕ بند</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><small class="muted">ايڪڙ</small><div class="stat" id="acres">0.000</div></div>
+          <div class="kpi-box"><small class="muted">گهنٽا</small><div class="stat" id="ghuntas">0.00</div></div>
+          <div class="kpi-box"><small class="muted">چورس فوٽ</small><div class="stat" id="sqft">0</div></div>
+        </div>
+        <p class="muted" id="gpsstatus">تيار</p>
+        <div class="formgrid">
+          <div><label>زمين جو نالو</label><input id="plotname" placeholder="مثال: ديهه واري زمين"></div>
+          <div><label>کاتو نمبر</label><input id="plotkhat" placeholder="کاتو نمبر"></div>
+          <div><label>سروي نمبر</label><input id="plotsurvey" placeholder="سروي نمبر"></div>
+          <div><label>بلاڪ نمبر</label><input id="plotblock" placeholder="بلاڪ نمبر"></div>
+        </div>
+        <div class="row">
+          <button type="button" class="primary" onclick="savePlot()">💾 محفوظ ڪريو</button>
+          <button type="button" class="secondary" onclick="exportKML()">KML ڊائونلوڊ</button>
+        </div>
+        <h3 style="margin:14px 0 6px">محفوظ ڪيل زمينون</h3>
+        <div id="plots" class="panel muted">اڃا ڪا زمين محفوظ ناهي.</div>
       </div>
-      <div class="muted" style="margin-bottom:8px">چوڌاري فاصلو: <b id="perimeter">0' 0"</b> • <span id="gpsstatus">تيار</span></div>
+    </div>
+  </section>
 
+  <section id="rates" class="hidden">
+    <h2>🌶️ روزاني مرچن جا اگهه</h2>
+    <div class="panel">
+      <label>تاريخ</label><input id="ratedate" type="date">
+      <div id="rateinputs"></div>
+      <div class="row">
+        <button type="button" class="primary" onclick="saveRates()">اگهه محفوظ ڪريو</button>
+        <button type="button" class="secondary" onclick="loadRates()">محفوظ اگهه کوليو</button>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3 style="margin-top:0">اڄ جي ريٽ لسٽ</h3>
+      <div id="ratetable" class="muted">اڃا اگهه داخل نه ٿيا آهن.</div>
+    </div>
+  </section>
+
+  <section id="poster" class="hidden">
+    <h2>🖼️ پوسٽر ٺاهيو</h2>
+    <div class="panel">
+      <label>پوسٽر جو عنوان</label><input id="ptitle" value="اڄ جي مرچن جا اگهه">
+      <label>فارم جو نالو</label><input id="pname" value="Madina Agriculture Farm">
+      <button type="button" class="primary" onclick="makePoster()">پوسٽر تيار ڪريو</button>
+      <canvas id="posterCanvas" width="800" height="900" style="width:100%;margin-top:12px;border-radius:12px;background:#eaf5ed"></canvas>
+      <div class="row" style="margin-top:10px">
+        <button type="button" class="secondary" onclick="downloadPoster()">تصوير محفوظ ڪريو</button>
+        <button type="button" class="primary" onclick="sharePoster()">شيئر ڪريو</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="records" class="hidden">
+    <h2>📚 کاتي ۽ زمين جو رڪارڊ</h2>
+    <div class="panel">
+      <label>زمين چونڊيو</label><select id="recordplot"></select>
       <div class="formgrid">
-        <div><label>زمين جو نالو</label><input id="plotname" placeholder="مثال: ديهه واري زمين"></div>
-        <div><label>کاتو نمبر</label><input id="plotkhat" placeholder="کاتو نمبر"></div>
-        <div><label>سروي نمبر</label><input id="plotsurvey" placeholder="سروي نمبر"></div>
-        <div><label>بلاڪ نمبر</label><input id="plotblock" placeholder="بلاڪ نمبر"></div>
+        <div><label>کاتو نمبر</label><input id="recKhat"></div>
+        <div><label>سروي نمبر</label><input id="recSurvey"></div>
+        <div><label>بلاڪ نمبر</label><input id="recBlock"></div>
+        <div><label>مالڪ / هاري</label><input id="recOwner"></div>
       </div>
-
-      <div class="export-tools">
-        <button type="button" class="primary" onclick="savePlot()">💾 محفوظ<br>ڪريو</button>
-        <button type="button" class="secondary" onclick="exportKML()">KML<br>ڊائونلوڊ</button>
-        <button type="button" class="secondary" onclick="exportKMZ()">KMZ<br>ڊائونلوڊ</button>
-        <button type="button" class="secondary" onclick="redoPoint()">↷ Redo<br>واپس</button>
-      </div>
-
-      <div class="coord-box" style="margin-top:6px">
-        <div><label>Latitude</label><input id="coordLat" type="number" step="any" placeholder="24.3123"></div>
-        <div><label>Longitude</label><input id="coordLon" type="number" step="any" placeholder="68.1684"></div>
-        <button type="button" class="primary" onclick="addCoordinate()">شامل</button>
-      </div>
-
-      <div id="sideMeasurements" class="panel" style="margin-top:10px"><b>هر لڪير / پاسي جي ماپ</b><p class="muted">پهرين پوائنٽ کان پوءِ ٻيو پوائنٽ لڳايو.</p></div>
-      <div id="pointlist" class="muted" style="margin-top:8px"></div>
-
-      <h3 style="margin:14px 0 6px">محفوظ ڪيل زمينون</h3>
-      <div id="plots" class="panel muted">اڃا ڪا زمين محفوظ ناهي.</div>
+      <button type="button" class="primary" onclick="saveRecord()">رڪارڊ محفوظ ڪريو</button>
     </div>
-  </div>
-</section>
+    <div class="panel" style="margin-top:12px" id="recordlist"></div>
+  </section>
 
-<section id="rates" class="hidden">
-  <h2>🌶️ روزاني مرچن جا اگهه</h2>
-  <div class="panel">
-    <label>تاريخ</label><input id="ratedate" type="date">
-    <div id="rateinputs"></div>
-    <button class="primary" onclick="saveRates()">اگهه محفوظ ڪريو</button>
-    <button class="secondary" onclick="loadRates()">محفوظ اگهه کوليو</button>
-  </div>
-  <div class="panel" style="margin-top:12px"><h3 style="margin-top:0">اڄ جي ريٽ لسٽ</h3><div id="ratetable" class="muted">اڃا اگهه داخل نه ٿيا آهن.</div></div>
-</section>
+  <section id="farm" class="hidden">
+    <h2>🌾 فصل ۽ حساب ڪتاب</h2>
+    <div class="panel">
+      <div class="formgrid">
+        <div><label>فصل</label><input id="cropName" placeholder="مثال: مرچ / ساري / ڪپهه"></div>
+        <div><label>قسم (خرچ يا آمدني)</label><select id="cropType"><option value="expense">خرچ</option><option value="income">آمدني</option></select></div>
+        <div><label>رقم (رپيا)</label><input id="cropAmount" type="number" placeholder="0"></div>
+        <div><label>تفصيل</label><input id="cropNote" placeholder="مثال: ڀاڻ يا فصل وڪرو"></div>
+      </div>
+      <button type="button" class="primary" onclick="addFinance()">حساب شامل ڪريو</button>
+    </div>
+    <div class="panel" style="margin-top:12px" id="financeList"></div>
+  </section>
 
-<section id="poster" class="hidden">
-  <h2>🖼️ پوسٽر ٺاهيو</h2>
-  <div class="panel">
-    <label>پوسٽر جو عنوان</label><input id="ptitle" value="اڄ جي مرچن جا اگهه">
-    <label>پنهنجو نالو / فارم</label><input id="pname" value="Madina Agriculture Farm">
-    <label>تصوير شامل ڪريو (اختياري)</label><input id="pimage" type="file" accept="image/*">
-    <button class="primary" onclick="makePoster()">پوسٽر تيار ڪريو</button>
-    <canvas id="posterCanvas" width="1080" height="1350" style="width:100%;margin-top:12px;border-radius:12px;background:#eaf5ed"></canvas>
-    <div class="row" style="margin-top:10px"><button class="secondary" onclick="downloadPoster()">تصوير محفوظ ڪريو</button><button class="primary" onclick="sharePoster()">شيئر ڪريو</button></div>
-  </div>
-</section>
+  <section id="calc" class="hidden">
+    <h2>🧮 فوري ڪيلڪوليٽر</h2>
+    <div class="panel">
+      <label>ايڪڙن جو تعداد</label><input id="calcAcres" type="number" step="any" value="1">
+      <label>في ايڪڙ پيداوار (مڻ)</label><input id="calcYield" type="number" step="any" value="40">
+      <label>في مڻ اگهه (رپيا)</label><input id="calcRate" type="number" step="any" value="5000">
+      <button type="button" class="primary" onclick="runCalc()">حساب ڪريو</button>
+      <div class="stat" style="margin-top:12px" id="calcResult">ڪل آمدني: 200,000 رپيا</div>
+    </div>
+  </section>
+</main>
 
-<section id="files" class="hidden">
-  <h2>🗺️ نقشو درآمد ۽ برآمد</h2>
-  <div class="panel">
-    <p class="muted">KML يا KMZ فائل کوليو. موجوده زمين KML يا KMZ ۾ ڊائونلوڊ ڪري سگهجي ٿي.</p>
-    <label>KML يا KMZ فائل چونڊيو</label><input type="file" id="kmlfile" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz">
-    <button class="primary" onclick="importKML()">نقشو امپورٽ ڪريو</button>
-    <p id="filemsg" class="muted"></p>
-  </div>
-  <div class="panel" style="margin-top:12px">
-    <h3 style="margin-top:0">💾 سموري ڊيٽا جو بيڪ اپ</h3>
-    <p class="muted">زمينون، ريٽ، خرچ/آمدني، ڀاڻ ۽ پاڻي جو رڪارڊ JSON فائيل ۾ محفوظ ڪريو يا واپس آڻيو.</p>
-    <div class="row"><button class="secondary" onclick="exportBackup()">بيڪ اپ ڊائونلوڊ</button><label class="secondary" style="margin:0;cursor:pointer">بيڪ اپ بحال ڪريو<input type="file" id="backupFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></label></div>
-  </div>
-</section>
+<nav>
+  <button type="button" class="active" data-tab="home" onclick="show('home')"><b>🏠</b>گهر</button>
+  <button type="button" data-tab="land" onclick="show('land')"><b>📍</b>ماپ</button>
+  <button type="button" data-tab="rates" onclick="show('rates')"><b>🌶️</b>اگهه</button>
+  <button type="button" data-tab="poster" onclick="show('poster')"><b>🖼️</b>پوسٽر</button>
+  <button type="button" data-tab="farm" onclick="show('farm')"><b>🌾</b>حساب</button>
+</nav>
 
-<section id="records" class="hidden">
-  <h2>📚 کاتي ۽ زمين جو رڪارڊ</h2>
-  <div class="panel">
-    <label>زمين چونڊيو</label><select id="recordplot"></select>
-    <div class="formgrid">
-      <div><label>کاتو نمبر</label><input id="recKhat"></div>
-      <div><label>سروي نمبر</label><input id="recSurvey"></div>
-      <div><label>بلاڪ نمبر</label><input id="recBlock"></div>
-      <div><label>مالڪ / هاري</label><input
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const varieties = ["سبز مرچ (سٺو)", "سبز مرچ (عام)", "ڳاڙهو مرچ", "گول مرچ", "ڊگھو مرچ"];
+let pts = [];
+let map = null, polyLayer = null, markerGroup = null;
+let measureMode = 'field';
+let tapToAdd = true;
+
+document.addEventListener("DOMContentLoaded", () => {
+  const now = new Date();
+  document.getElementById("today").textContent = now.toLocaleDateString("sd-PK", { dateStyle: "full" });
+  document.getElementById("ratedate").valueAsDate = now;
+  buildRateInputs();
+  loadRates();
+  renderPlots();
+  renderRecords();
+  renderFinance();
+  runCalc();
+});
+
+function show(id) {
+  document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
+  const target = document.getElementById(id);
+  if (target) target.classList.remove("hidden");
+  document.body.classList.toggle("land-fullscreen", id === "land");
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  if (id === "land") {
+    initMapIfNeeded();
+    setTimeout(() => map && map.invalidateSize(), 120);
+  }
+  if (id === "poster") makePoster();
+}
+
+function initMapIfNeeded() {
+  if (map || typeof L === "undefined") return;
+  map = L.map("map", { zoomControl: false }).setView([24.3123, 68.1684], 15);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19
+  }).addTo(map);
+  markerGroup = L.layerGroup().addTo(map);
+
+  map.on("move", () => {
+    const c = map.getCenter();
+    document.getElementById("activeCoordText").textContent = `Lat: ${c.lat.toFixed(6)} | Lon: ${c.lng.toFixed(6)}`;
+  });
+
+  map.on("click", (e) => {
+    if (tapToAdd) addPoint(e.latlng.lat, e.latlng.lng);
+  });
+}
+
+function setMode(mode) {
+  measureMode = mode;
+  document.getElementById("modeField").classList.toggle("selected", mode === "field");
+  document.getElementById("modeDist").classList.toggle("selected", mode === "distance");
+  redrawMap();
+}
+
+function toggleTapAdd() {
+  tapToAdd = !tapToAdd;
+  document.getElementById("tapToggleBtn").classList.toggle("selected", tapToAdd);
+  document.getElementById("tapLabel").textContent = tapToAdd ? "ٽچ: آن" : "ٽچ: بند";
+}
+
+function addPoint(lat, lng) {
+  pts.push([lat, lng]);
+  redrawMap();
+}
+
+function addCenterPoint() {
+  initMapIfNeeded();
+  if (!map) return;
+  const c = map.getCenter();
+  addPoint(c.lat, c.lng);
+}
+
+function addGPS() {
+  initMapIfNeeded();
+  if (!navigator.geolocation) return alert("GPS دستياب ناهي");
+  document.getElementById("gpsstatus").textContent = "GPS لوڪيشن حاصل ڪئي پئي وڃي...";
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude, longitude, accuracy } = pos.coords;
+    map.setView([latitude, longitude], 17);
+    addPoint(latitude, longitude);
+    document.getElementById("gpsstatus").textContent = `GPS ملي وئي (±${Math.round(accuracy)}m)`;
+  }, err => {
+    document.getElementById("gpsstatus").textContent = "GPS نه ملي سگهي: " + err.message;
+  }, { enableHighAccuracy: true });
+}
+
+function locateMe() {
+  addGPS();
+}
+
+function undoPoint() {
+  pts.pop();
+  redrawMap();
+}
+
+function clearPoints() {
+  pts = [];
+  redrawMap();
+}
+
+function redrawMap() {
+  if (!map) return;
+  if (polyLayer) { map.removeLayer(polyLayer); polyLayer = null; }
+  markerGroup.clearLayers();
+  pts.forEach((p, i) => {
+    L.circleMarker(p, { radius: 6, color: "#fff", weight: 2, fillColor: "#16a34a", fillOpacity: 1 })
+      .bindTooltip(`#${i + 1}`).addTo(markerGroup);
+  });
+  if (pts.length >= 2) {
+    polyLayer = measureMode === "field" && pts.length >= 3
+      ? L.polygon(pts, { color: "#fde047", fillColor: "#22c55e", fillOpacity: 0.3 }).addTo(map)
+      : L.polyline(pts, { color: "#fde047", weight: 4 }).addTo(map);
+  }
+  updateAreaStats();
+}
+
+function computeAreaSqM(coords) {
+  if (coords.length < 3) return 0;
+  const R = 6378137;
+  const lat0 = coords[0][0] * Math.PI / 180;
+  const xy = coords.map(([lat, lon]) => [
+    R * (lon * Math.PI / 180) * Math.cos(lat0),
+    R * (lat * Math.PI / 180)
+  ]);
+  let sum = 0;
+  for (let i = 0; i < xy.length; i++) {
+    const [x1, y1] = xy[i];
+    const [x2, y2] = xy[(i + 1) % xy.length];
+    sum += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(sum) / 2;
+}
+
+function computePerimeterM(coords) {
+  let d = 0;
+  for (let i = 1; i < coords.length; i++) d += map.distance(coords[i - 1], coords[i]);
+  if (measureMode === "field" && coords.length >= 3) d += map.distance(coords[coords.length - 1], coords[0]);
+  return d;
+}
+
+function updateAreaStats() {
+  const sqm = measureMode === "field" ? computeAreaSqM(pts) : 0;
+  const acres = sqm / 4046.8564224;
+  const ghuntas = acres * 40;
+  const sqft = sqm * 10.7639104;
+  const perim = map ? computePerimeterM(pts) : 0;
+
+  document.getElementById("pointcount").textContent = pts.length;
+  document.getElementById("hudPerim").textContent = Math.round(perim) + " m";
+  document.getElementById("hudAreaMain").textContent = `${acres.toFixed(3)} ايڪڙ • ${ghuntas.toFixed(2)} گهنٽا`;
+  document.getElementById("acres").textContent = acres.toFixed(3);
+  document.getElementById("ghuntas").textContent = ghuntas.toFixed(2);
+  document.getElementById("sqft").textContent = Math.round(sqft).toLocaleString();
+}
+
+function openLandDrawer() { document.getElementById("landDrawer").classList.add("open"); }
+function closeLandDrawer() { document.getElementById("landDrawer").classList.remove("open"); }
+
+function savePlot() {
+  if (pts.length < 3) return alert("گهٽ ۾ گهٽ 3 پوائنٽ لڳايو");
+  const plots = JSON.parse(localStorage.getItem("mf_plots") || "[]");
+  const sqm = computeAreaSqM(pts);
+  plots.unshift({
+    id: Date.now(),
+    name: document.getElementById("plotname").value.trim() || "بي نالو پلاٽ",
+    khat: document.getElementById("plotkhat").value.trim(),
+    survey: document.getElementById("plotsurvey").value.trim(),
+    block: document.getElementById("plotblock").value.trim(),
+    acres: (sqm / 4046.8564224).toFixed(3),
+    points: pts
+  });
+  localStorage.setItem("mf_plots", JSON.stringify(plots));
+  renderPlots();
+  closeLandDrawer();
+  alert("زمين محفوظ ٿي وئي");
+}
+
+function renderPlots() {
+  const plots = JSON.parse(localStorage.getItem("mf_plots") || "[]");
+  const box = document.getElementById("plots");
+  const sel = document.getElementById("recordplot");
+  if (!plots.length) {
+    box.innerHTML = "اڃا ڪا زمين محفوظ ناهي.";
+    sel.innerHTML = `<option value="">-- پلاٽ چونڊيو --</option>`;
+    return;
+  }
+  box.innerHTML = plots.map((p, idx) => `
+    <div class="record">
+      <b>${p.name}</b> (${p.acres} ايڪڙ)<br>
+      <small class="muted">کاتو: ${p.khat || "-"} | سروي: ${p.survey || "-"} | بلاڪ: ${p.block || "-"}</small>
+      <div class="row" style="margin-top:6px">
+        <button type="button" class="secondary" onclick="loadSavedPlot(${idx})">نقشي تي ڏسو</button>
+        <button type="button" class="danger" onclick="deletePlot(${idx})">ڊليٽ</button>
+      </div>
+    </div>
+  `).join("");
+  sel.innerHTML = plots.map(p => `<option value="${p.name}">${p.name} (${p.acres} ايڪڙ)</option>`).join("");
+}
+
+function loadSavedPlot(idx) {
+  const plots = JSON.parse(localStorage.getItem("mf_plots") || "[]");
+  if (!plots[idx]) return;
+  pts = plots[idx].points.slice();
+  closeLandDrawer();
+  redrawMap();
+  if (pts.length && map) map.fitBounds(pts);
+}
+
+function deletePlot(idx) {
+  const plots = JSON.parse(localStorage.getItem("mf_plots") || "[]");
+  plots.splice(idx, 1);
+  localStorage.setItem("mf_plots", JSON.stringify(plots));
+  renderPlots();
+}
+
+function exportKML() {
+  if (pts.length < 2) return alert("پوائنٽس موجود ناهن");
+  const coords = pts.map(([lat, lon]) => `${lon},${lat},0`).join(" ");
+  const kml = `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Placemark><name>Madina Farm Plot</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${coords}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></kml>`;
+  const blob = new Blob([kml], { type: "application/vnd.google-earth.kml+xml" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "madina-farm-plot.kml";
+  a.click();
+}
+
+function buildRateInputs() {
+  document.getElementById("rateinputs").innerHTML = varieties.map((v, i) =>
+    `<label>${v}</label><input type="number" id="rate_${i}" placeholder="في مڻ / في ڪلو اگهه">`
+  ).join("");
+}
+
+function saveRates() {
+  const date = document.getElementById("ratedate").value;
+  const all = JSON.parse(localStorage.getItem("mf_rates") || "{}");
+  all[date] = varieties.map((v, i) => ({ name: v, price: document.getElementById("rate_" + i).value || "-" }));
+  localStorage.setItem("mf_rates", JSON.stringify(all));
+  loadRates();
+  alert("اگهه محفوظ ٿي ويا");
+}
+
+function loadRates() {
+  const date = document.getElementById("ratedate").value;
+  const all = JSON.parse(localStorage.getItem("mf_rates") || "{}");
+  const rows = all[date];
+  const box = document.getElementById("ratetable");
+  if (!rows) { box.innerHTML = "هن تاريخ جا اگهه محفوظ ناهن."; return; }
+  box.innerHTML = `<table><tr><th>قسم</th><th>اگهه</th></tr>` +
+    rows.map(r => `<tr><td>${r.name}</td><td><b>${r.price}</b></td></tr>`).join("") + `</table>`;
+}
+
+function makePoster() {
+  const canvas = document.getElementById("posterCanvas");
+  const ctx = canvas.getContext("2d");
+  const title = document.getElementById("ptitle").value;
+  const farm = document.getElementById("pname").value;
+  const date = document.getElementById("ratedate").value;
+  const all = JSON.parse(localStorage.getItem("mf_rates") || "{}");
+  const rows = all[date] || varieties.map(v => ({ name: v, price: "---" }));
+
+  ctx.fillStyle = "#eaf5ed";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#176b3a";
+  ctx.fillRect(0, 0, canvas.width, 150);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 36px sans-serif";
+  ctx.fillText(title, 40, 75);
+  ctx.font = "22px sans-serif";
+  ctx.fillText(`${farm} • ${date}`, 40, 120);
+
+  ctx.fillStyle = "#17251b";
+  ctx.font = "bold 26px sans-serif";
+  rows.forEach((r, i) => {
+    const y = 230 + i * 75;
+    ctx.fillText(`${r.name}: ${r.price}`, 50, y);
+  });
+}
+
+function downloadPoster() {
+  makePoster();
+  const a = document.createElement("a");
+  a.href = document.getElementById("posterCanvas").toDataURL("image/png");
+  a.download = "madina-farm-poster.png";
+  a.click();
+}
+
+async function sharePoster() {
+  makePoster();
+  const canvas = document.getElementById("posterCanvas");
+  canvas.toBlob(async blob => {
+    if (navigator.share && blob) {
+      const file = new File([blob], "poster.png", { type: "image/png" });
+      try { await navigator.share({ files: [file], title: "Madina Farm" }); } catch (_) {}
+    } else {
+      downloadPoster();
+    }
+  });
+}
+
+function saveRecord() {
+  const list = JSON.parse(localStorage.getItem("mf_records") || "[]");
+  list.unshift({
+    plot: document.getElementById("recordplot").value,
+    khat: document.getElementById("recKhat").value,
+    survey: document.getElementById("recSurvey").value,
+    block: document.getElementById("recBlock").value,
+    owner: document.getElementById("recOwner").value
+  });
+  localStorage.setItem("mf_records", JSON.stringify(list));
+  renderRecords();
+  alert("رڪارڊ محفوظ ٿيو");
+}
+
+function renderRecords() {
+  const list = JSON.parse(localStorage.getItem("mf_records") || "[]");
+  document.getElementById("recordlist").innerHTML = list.length
+    ? list.map(r => `<div class="record"><b>${r.plot || "زمين"}</b> • مالڪ: ${r.owner || "-"}<br><small class="muted">کاتو: ${r.khat || "-"} | سروي: ${r.survey || "-"} | بلاڪ: ${r.block || "-"}</small></div>`).join("")
+    : `<span class="muted">ڪو رڪارڊ ناهي.</span>`;
+}
+
+function addFinance() {
+  const list = JSON.parse(localStorage.getItem("mf_finance") || "[]");
+  list.unshift({
+    crop: document.getElementById("cropName").value || "فصل",
+    type: document.getElementById("cropType").value,
+    amount: Number(document.getElementById("cropAmount").value || 0),
+    note: document.getElementById("cropNote").value || ""
+  });
+  localStorage.setItem("mf_finance", JSON.stringify(list));
+  renderFinance();
+}
+
+function renderFinance() {
+  const list = JSON.parse(localStorage.getItem("mf_finance") || "[]");
+  const inc = list.filter(x => x.type === "income").reduce((s, x) => s + x.amount, 0);
+  const exp = list.filter(x => x.type === "expense").reduce((s, x) => s + x.amount, 0);
+  document.getElementById("financeList").innerHTML =
+    `<div class="stat">آمدني: ${inc.toLocaleString()} | خرچ: ${exp.toLocaleString()}</div>` +
+    (list.length ? list.map(x => `<div class="record"><b>${x.crop}</b> (${x.type === "income" ? "آمدني" : "خرچ"}): ${x.amount.toLocaleString()} <small class="muted">${x.note}</small></div>`).join("") : `<p class="muted">اڃا ڪو حساب ناهي.</p>`);
+}
+
+function runCalc() {
+  const a = Number(document.getElementById("calcAcres").value || 0);
+  const y = Number(document.getElementById("calcYield").value || 0);
+  const r = Number(document.getElementById("calcRate").value || 0);
+  const total = a * y * r;
+  document.getElementById("calcResult").textContent = `ڪل آمدني: ${total.toLocaleString()} رپيا`;
+}
+</script>
+</body>
+</html>
