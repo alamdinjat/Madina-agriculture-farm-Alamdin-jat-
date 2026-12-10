@@ -38,37 +38,48 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;b
 .kpi-box{background:#f0f7f1;border:1px solid #d6e7d9;border-radius:12px;padding:10px;text-align:center}
 
 /* فل اسڪرين زمين ماپ */
-section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#111;z-index:3000;overflow:hidden}
+section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#111;z-index:3000;overflow:hidden;touch-action:none}
 body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
-#map{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#mapStage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;transform-origin:50% 50%;transition:transform .06s linear}
+#map{position:absolute;inset:-25%;width:150%;height:150%;z-index:1}
 .leaflet-control-attribution{display:none!important}
 .map-crosshair{position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);z-index:500;pointer-events:none}
 .map-crosshair::before,.map-crosshair::after{content:'';position:absolute;background:#ff2e2e}
 .map-crosshair::before{top:21px;left:0;width:44px;height:2px}
 .map-crosshair::after{left:21px;top:0;width:2px;height:44px}
-.gis-top-hud{position:absolute;top:10px;left:10px;right:10px;z-index:1000;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
-.hud-pill-btn{pointer-events:auto;background:rgba(18,26,21,0.9);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:800;min-height:42px}
-.hud-result-card{pointer-events:auto;background:rgba(255,255,255,0.95);color:#111;border-radius:14px;padding:6px 12px;text-align:center;flex:1;max-width:290px;cursor:pointer}
+
+.gis-top-hud{position:absolute;top:10px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.gis-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.hud-pill-btn{pointer-events:auto;background:rgba(18,26,21,0.92);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:800;min-height:42px}
+.hud-result-card{pointer-events:auto;background:rgba(255,255,255,0.96);color:#111;border-radius:14px;padding:6px 12px;text-align:center;flex:1;max-width:295px;cursor:pointer}
 .hud-area-main{font-size:15px;font-weight:900;color:#104b2a}
 .hud-dist-sub{font-size:11.5px;font-weight:700;color:#333}
-.gis-side-left,.gis-side-right{position:absolute;top:92px;z-index:1000;display:flex;flex-direction:column;gap:8px}
+
+.gis-search-bar{pointer-events:auto;display:flex;gap:6px;background:rgba(255,255,255,0.95);padding:5px 8px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.gis-search-bar input{margin:0;padding:6px 8px;border:0;background:transparent;font-size:13px;min-height:34px}
+.gis-search-bar button{min-height:34px;padding:6px 10px;border-radius:9px;border:0;background:var(--green);color:#fff;font-weight:800;font-size:12px}
+
+.compass-btn{pointer-events:auto;position:fixed;top:116px;left:10px;z-index:1002;width:44px;height:44px;border-radius:50%;background:rgba(25,30,27,0.9);color:#fff;border:2px solid rgba(255,255,255,0.4);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center}
+
+.gis-side-left,.gis-side-right{position:fixed;top:168px;z-index:1000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .gis-side-left{left:10px}.gis-side-right{right:10px}
-.side-tool{width:56px;height:52px;background:rgba(255,255,255,0.92);border:1px solid rgba(0,0,0,0.2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#17251b;font-size:10px;font-weight:800}
+.side-tool{pointer-events:auto;width:54px;height:50px;background:rgba(255,255,255,0.93);border:1px solid rgba(0,0,0,0.2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#17251b;font-size:10px;font-weight:800}
 .side-tool.selected{background:#176b3a;color:#fff}
-.gis-bottom-hud{position:absolute;bottom:14px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.gis-coords-strip{background:rgba(15,20,17,0.88);color:#fff;padding:5px 12px;border-radius:20px;font-size:11px;margin-bottom:8px;direction:ltr;text-align:center}
-.gis-bottom-row{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:auto}
-.mini-act-btn{background:rgba(255,255,255,0.94);color:#17251b;border:1px solid rgba(0,0,0,0.2);border-radius:12px;padding:9px 10px;font-size:12px;font-weight:800;min-height:44px}
-.big-plus-btn{width:64px;height:64px;border-radius:50%;background:#16a34a;color:#fff;border:4px solid #fff;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.gis-drawer{position:absolute;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:flex-end;justify-content:center}
+
+.gis-bottom-hud{position:fixed;bottom:14px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.gis-coords-strip{background:rgba(15,20,17,0.9);color:#fff;padding:5px 12px;border-radius:20px;font-size:11px;margin-bottom:8px;direction:ltr;text-align:center}
+.gis-bottom-row{width:100%;max-width:470px;display:flex;align-items:center;justify-content:space-between;gap:5px;pointer-events:auto}
+.mini-act-btn{background:rgba(255,255,255,0.95);color:#17251b;border:1px solid rgba(0,0,0,0.2);border-radius:12px;padding:9px 9px;font-size:11.5px;font-weight:800;min-height:44px}
+.big-plus-btn{width:62px;height:62px;border-radius:50%;background:#16a34a;color:#fff;border:4px solid #fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.gis-drawer{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:flex-end;justify-content:center}
 .gis-drawer.open{display:flex}
 .gis-drawer-card{background:var(--bg);width:100%;max-width:680px;max-height:85dvh;border-radius:22px 22px 0 0;padding:14px 14px 28px;overflow-y:auto}
 
-/* نقشي تي ليبل ۽ ماپ */
-.side-dist-pill{background:rgba(17,24,20,0.88);color:#fde047;border:1px solid rgba(255,255,255,0.35);border-radius:7px;padding:2px 6px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.side-dist-pill{background:rgba(17,24,20,0.9);color:#fde047;border:1px solid rgba(255,255,255,0.35);border-radius:7px;padding:2px 6px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.45)}
 .area-center-pill{background:rgba(23,107,58,0.92);color:#fff;border:1.5px solid #fff;border-radius:10px;padding:4px 9px;font-size:11.5px;font-weight:800;white-space:nowrap;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .pt-num-badge{width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;border:2px solid #fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.5)}
 .pt-num-badge.active-pt{background:#eab308;color:#111}
+.mid-add-dot{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,0.92);border:2px solid #176b3a;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .side-row{padding:7px 2px;border-bottom:1px solid #dce6de;font-size:13px}.side-row b{color:#176b3a}
 </style>
 </head>
@@ -98,16 +109,27 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
   </section>
 
   <section id="land" class="hidden">
-    <div id="map"></div>
-    <div class="map-crosshair"></div>
-    <div class="gis-top-hud">
-      <button type="button" class="hud-pill-btn" onclick="show('home')">⬅ گهر</button>
-      <div class="hud-result-card" onclick="openLandDrawer()">
-        <div class="hud-area-main" id="hudAreaMain">0.000 ايڪڙ • 0.00 گهنٽا</div>
-        <div class="hud-dist-sub">پوائنٽس: <span id="pointcount">0</span> • ڊيگهه: <span id="hudPerim">0' 0"</span> • Az: <span id="hudAzimuth">--°</span></div>
-      </div>
-      <button type="button" class="hud-pill-btn" style="background:#176b3a" onclick="openLandDrawer()">💾 محفوظ</button>
+    <div id="mapStage">
+      <div id="map"></div>
     </div>
+    <div class="map-crosshair"></div>
+
+    <div class="gis-top-hud">
+      <div class="gis-top-row">
+        <button type="button" class="hud-pill-btn" onclick="show('home')">⬅ گهر</button>
+        <div class="hud-result-card" onclick="openLandDrawer()">
+          <div class="hud-area-main" id="hudAreaMain">0.000 Acre • 0.00 gn</div>
+          <div class="hud-dist-sub">پوائنٽس: <span id="pointcount">0</span> • ڊيگهه: <span id="hudPerim">0' 0"</span> • Az: <span id="hudAzimuth">--°</span></div>
+        </div>
+        <button type="button" class="hud-pill-btn" style="background:#176b3a" onclick="openLandDrawer()">💾 محفوظ</button>
+      </div>
+      <div class="gis-search-bar">
+        <input id="placeSearchInput" placeholder="شهر، ڳوٺ يا Lat,Lon سرچ ڪريو (مثال: Jati يا 24.35,68.27)" onkeydown="if(event.key==='Enter')searchPlace()">
+        <button type="button" onclick="searchPlace()">🔍 ڳوليو</button>
+      </div>
+    </div>
+
+    <button type="button" class="compass-btn" id="compassResetBtn" title="اتر (North) سيٽ ڪريو" onclick="resetRotation()">🧭</button>
 
     <div class="gis-side-left">
       <button type="button" class="side-tool selected" id="modeField" onclick="setMode('field')"><span>⬠</span><span>رقبو</span></button>
@@ -118,6 +140,7 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
     <div class="gis-side-right">
       <button type="button" class="side-tool" onclick="addGPS()"><span>🎯</span><span>منهنجي جاءِ</span></button>
       <button type="button" class="side-tool" onclick="toggleLayerType()"><span>🛰️</span><span id="layerLabel">سيٽلائيٽ</span></button>
+      <button type="button" class="side-tool" onclick="rotateBy(15)"><span>↻</span><span id="rotLabel">0°</span></button>
       <button type="button" class="side-tool" onclick="if(map)map.zoomIn()"><span>➕</span><span>زوم +</span></button>
       <button type="button" class="side-tool" onclick="if(map)map.zoomOut()"><span>➖</span><span>زوم -</span></button>
     </div>
@@ -153,8 +176,8 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
           <div>
             <label>ڊيگهه جو يونٽ</label>
             <select id="distUnitSelect" onchange="updateStats();redraw()">
-              <option value="ftin">فوٽ-انچ (621' 2")</option>
-              <option value="ft">فوٽ (Feet)</option>
+              <option value="ft">فوٽ (187.3 ft)</option>
+              <option value="ftin">فوٽ-انچ (187' 4")</option>
               <option value="m">ميٽر (Meter)</option>
             </select>
           </div>
@@ -171,7 +194,7 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
           <div id="sideMeasurementsList" class="muted" style="margin-top:6px">پوائنٽس لڳائڻ سان هر پاسي جي ماپ ۽ Azimuth هتي نظر ايندي.</div>
         </div>
 
-        <p class="muted" id="gpsstatus">تيار</p>
+        <p class="muted" id="gpsstatus">تيار • 2 آڱرين سان گھمائي سگهو ٿا يا ↻ بٽڻ دٻايو</p>
         <div class="formgrid">
           <div><label>زمين جو نالو</label><input id="plotname" placeholder="مثال: ديهه واري زمين"></div>
           <div><label>کاتو نمبر</label><input id="plotkhat" placeholder="کاتو نمبر"></div>
@@ -261,7 +284,7 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
 
 <nav>
   <button type="button" class="active" data-tab="home" onclick="show('home')"><b>🏠</b>گهر</button>
-  <button type="button" class="active" data-tab="land" onclick="show('land')"><b>📍</b>ماپ</button>
+  <button type="button" data-tab="land" onclick="show('land')"><b>📍</b>ماپ</button>
   <button type="button" data-tab="rates" onclick="show('rates')"><b>🌶️</b>اگهه</button>
   <button type="button" data-tab="poster" onclick="show('poster')"><b>🖼️</b>پوسٽر</button>
   <button type="button" data-tab="farm" onclick="show('farm')"><b>🌾</b>حساب</button>
@@ -271,8 +294,9 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
 <script>
 'use strict';
 const varieties=["سبز مرچ (سٺو)","سبز مرچ (عام)","ڳاڙهو مرچ","گول مرچ","ڊگھو مرچ"];
-let pts=[],map=null,baseTile=null,polyLayer=null,overlayGroup=null;
-let measureMode='field',tapToAdd=true,isSatellite=true,selectedIdx=-1;
+let pts=[],map=null,baseTile=null,polyLayer=null,rubberLine=null,overlayGroup=null;
+let measureMode='field',tapToAdd=true,isSatellite=true,selectedIdx=-1,mapAngle=0;
+let pinchStartAngle=null,pinchStartMapAngle=0;
 
 document.addEventListener("DOMContentLoaded",()=>{
   const now=new Date();
@@ -288,6 +312,63 @@ function show(id){
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
   if(id==="land"){initMap();setTimeout(()=>{if(map){map.invalidateSize();redraw()}},150)}
   if(id==="poster")makePoster();
+}
+
+function applyRotation(){
+  const stage=document.getElementById("mapStage");
+  if(stage)stage.style.transform=`rotate(${mapAngle}deg)`;
+  const rotLbl=document.getElementById("rotLabel");
+  if(rotLbl)rotLbl.textContent=`${Math.round(((mapAngle%360)+360)%360)}°`;
+  const comp=document.getElementById("compassResetBtn");
+  if(comp)comp.style.transform=`rotate(${-mapAngle}deg)`;
+  document.querySelectorAll(".side-dist-pill,.area-center-pill,.pt-num-badge").forEach(el=>{
+    el.style.transform=`rotate(${-mapAngle}deg)`;
+  });
+}
+
+function rotateBy(deg){
+  mapAngle+=deg;
+  applyRotation();
+}
+
+function resetRotation(){
+  mapAngle=0;
+  applyRotation();
+}
+
+function setupTwoFingerRotate(){
+  const landEl=document.getElementById("land");
+  if(!landEl||landEl.dataset.rotBound)return;
+  landEl.dataset.rotBound="1";
+
+  landEl.addEventListener("touchstart",e=>{
+    if(e.touches.length===2){
+      const dx=e.touches[1].clientX-e.touches[0].clientX;
+      const dy=e.touches[1].clientY-e.touches[0].clientY;
+      pinchStartAngle=Math.atan2(dy,dx)*180/Math.PI;
+      pinchStartMapAngle=mapAngle;
+      if(map&&map.dragging)map.dragging.disable();
+    }
+  },{passive:true});
+
+  landEl.addEventListener("touchmove",e=>{
+    if(e.touches.length===2&&pinchStartAngle!==null){
+      const dx=e.touches[1].clientX-e.touches[0].clientX;
+      const dy=e.touches[1].clientY-e.touches[0].clientY;
+      const curAngle=Math.atan2(dy,dx)*180/Math.PI;
+      mapAngle=pinchStartMapAngle+(curAngle-pinchStartAngle);
+      applyRotation();
+    }
+  },{passive:true});
+
+  const endPinch=e=>{
+    if(e.touches.length<2){
+      pinchStartAngle=null;
+      if(map&&map.dragging)map.dragging.enable();
+    }
+  };
+  landEl.addEventListener("touchend",endPinch,{passive:true});
+  landEl.addEventListener("touchcancel",endPinch,{passive:true});
 }
 
 function setBaseTile(){
@@ -306,23 +387,38 @@ function toggleLayerType(){
 }
 
 function initMap(){
+  setupTwoFingerRotate();
   if(map||typeof L==="undefined")return;
   map=L.map("map",{zoomControl:false}).setView([24.3123,68.1684],15);
   setBaseTile();
   overlayGroup=L.layerGroup().addTo(map);
-  map.on("move",()=>updateCoordBar());
+  map.on("move",()=>{
+    updateCoordBar();
+    updateRubberBand();
+  });
   map.on("click",e=>{if(tapToAdd)addPoint(e.latlng.lat,e.latlng.lng)});
 }
 
+function updateRubberBand(){
+  if(!map)return;
+  if(rubberLine){map.removeLayer(rubberLine);rubberLine=null}
+  if(pts.length>=1){
+    const c=map.getCenter();
+    rubberLine=L.polyline([pts[pts.length-1],[c.lat,c.lng]],{
+      color:"#ffffff",weight:2,dashArray:"5,7",opacity:.85,interactive:false
+    }).addTo(map);
+  }
+}
+
 function formatDistance(meters){
-  const unit=document.getElementById("distUnitSelect")?.value||"ftin";
+  const unit=document.getElementById("distUnitSelect")?.value||"ft";
   const ft=meters*3.280839895;
   if(unit==="m")return `${meters.toFixed(1)} m`;
-  if(unit==="ft")return `${ft.toFixed(1)} ft`;
-  const totalIn=Math.round(ft*12);
-  const f=Math.floor(totalIn/12);
-  const inch=totalIn%12;
-  return `${f}' ${inch}"`;
+  if(unit==="ftin"){
+    const totalIn=Math.round(ft*12);
+    return `${Math.floor(totalIn/12)}' ${totalIn%12}"`;
+  }
+  return `${ft.toFixed(1)} ft`;
 }
 
 function formatArea(sqm){
@@ -331,8 +427,8 @@ function formatArea(sqm){
   const ghuntas=acres*40;
   const sqft=sqm*10.7639104;
   if(unit==="ghunta")return `${ghuntas.toFixed(2)} gn`;
-  if(unit==="sqft")return `${Math.round(sqft).toLocaleString()} sq.ft`;
-  if(unit==="sqm")return `${Math.round(sqm).toLocaleString()} sq.m`;
+  if(unit==="sqft")return `${Math.round(sqft).toLocaleString()} ft²`;
+  if(unit==="sqm")return `${Math.round(sqm).toLocaleString()} m²`;
   return `${acres.toFixed(3)} Acre`;
 }
 
@@ -397,6 +493,12 @@ function addCenterPoint(){
   if(map){const c=map.getCenter();addPoint(c.lat,c.lng)}
 }
 
+function insertMidPoint(afterIdx,lat,lng){
+  pts.splice(afterIdx+1,0,[lat,lng]);
+  selectedIdx=afterIdx+1;
+  redraw();
+}
+
 function undoPoint(){
   pts.pop();
   selectedIdx=pts.length-1;
@@ -409,34 +511,71 @@ function clearPoints(){
 }
 
 function addGPS(){
-  initMap();if(!navigator.geolocation)return alert("GPS دستياب ناهي");
-  document.getElementById("gpsstatus").textContent="GPS لوڪيشن ملي رهي آهي...";
+  initMap();
+  if(!navigator.geolocation){
+    alert("هن برائوزر ۾ GPS دستياب ناهي. مٿين سرچ بار مان پنهنجو شهر/ڳوٺ ڳوليو.");
+    return;
+  }
+  const st=document.getElementById("gpsstatus");
+  if(st)st.textContent="GPS لوڪيشن حاصل ڪئي پئي وڃي...";
   navigator.geolocation.getCurrentPosition(p=>{
     const{latitude,longitude,accuracy}=p.coords;
     if(map)map.setView([latitude,longitude],17);
     addPoint(latitude,longitude);
-    document.getElementById("gpsstatus").textContent=`GPS ملي وئي (±${Math.round(accuracy)}m)`;
-  },e=>{document.getElementById("gpsstatus").textContent="ايرر: "+e.message},{enableHighAccuracy:true});
+    const msg=`GPS ملي وئي (±${Math.round(accuracy)}m)`;
+    if(st)st.textContent=msg;
+  },e=>{
+    const msg="GPS نه ملي سگهي ("+e.message+"). مٿين سرچ بار مان شهر/ڳوٺ سرچ ڪريو.";
+    if(st)st.textContent=msg;
+    alert(msg);
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+}
+
+async function searchPlace(){
+  initMap();
+  const q=(document.getElementById("placeSearchInput")?.value||"").trim();
+  if(!q)return alert("مهرباني ڪري شهر، ڳوٺ يا Lat,Lon لکو");
+
+  const coordMatch=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if(coordMatch){
+    const lat=parseFloat(coordMatch[1]),lon=parseFloat(coordMatch[2]);
+    if(map)map.setView([lat,lon],17);
+    return;
+  }
+
+  try{
+    const res=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
+    const data=await res.json();
+    if(Array.isArray(data)&&data.length){
+      const lat=parseFloat(data[0].lat),lon=parseFloat(data[0].lon);
+      if(map)map.setView([lat,lon],16);
+    }else{
+      alert("هي جاءِ نه ملي سگهي. انگريزي نالو (مثال: Jati, Sujawal, Thatta) يا Lat,Lon لکي ڏسو.");
+    }
+  }catch(_){
+    alert("انٽرنيٽ ذريعي سرچ نه ٿي سگهي. توهان Lat,Lon لکي سڌو وڃي سگهو ٿا (مثال: 24.35,68.27).");
+  }
 }
 
 function midPoint(a,b){return [(a[0]+b[0])/2,(a[1]+b[1])/2]}
-
 function centroidPoint(coords){
-  const lat=coords.reduce((s,p)=>s+p[0],0)/coords.length;
-  const lon=coords.reduce((s,p)=>s+p[1],0)/coords.length;
-  return [lat,lon];
+  return [
+    coords.reduce((s,p)=>s+p[0],0)/coords.length,
+    coords.reduce((s,p)=>s+p[1],0)/coords.length
+  ];
 }
 
 function redraw(){
   if(!map)return;
   if(polyLayer){map.removeLayer(polyLayer);polyLayer=null}
   if(overlayGroup)overlayGroup.clearLayers();
+  updateRubberBand();
 
   if(pts.length>=2){
     const closed=measureMode==="field"&&pts.length>=3;
     polyLayer=closed
-      ?L.polygon(pts,{color:"#fde047",fillColor:"#22c55e",fillOpacity:.28,weight:2.5}).addTo(map)
-      :L.polyline(pts,{color:"#fde047",weight:3.5}).addTo(map);
+      ?L.polygon(pts,{color:"#ef4444",fillColor:"#22c55e",fillOpacity:.35,weight:3}).addTo(map)
+      :L.polyline(pts,{color:"#ef4444",weight:3.5}).addTo(map);
 
     const segCount=closed?pts.length:pts.length-1;
     for(let i=0;i<segCount;i++){
@@ -447,6 +586,14 @@ function redraw(){
         interactive:false,
         icon:L.divIcon({className:"",html:`<div class="side-dist-pill">${formatDistance(dMeters)}</div>`,iconSize:[0,0]})
       }).addTo(overlayGroup);
+
+      const midDot=L.marker(mid,{
+        icon:L.divIcon({className:"",html:`<div class="mid-add-dot"></div>`,iconSize:[13,13],iconAnchor:[6.5,6.5]})
+      }).addTo(overlayGroup);
+      midDot.on("click",ev=>{
+        L.DomEvent.stopPropagation(ev);
+        insertMidPoint(i,mid[0],mid[1]);
+      });
     }
 
     if(closed){
@@ -476,6 +623,7 @@ function redraw(){
     });
   });
 
+  applyRotation();
   updateStats();
   updateCoordBar();
 }
