@@ -28,6 +28,14 @@ jobs:
 
           mkdir -p madina-apk/gradle/wrapper
           mkdir -p madina-apk/app/src/main/java/com/alamdin/madinaagriculturefarm
+          mkdir -p madina-apk/app/src/main/assets
+
+          # Copy web files into Android assets for true offline fallback
+          for f in index.html manifest.webmanifest service-worker.js icon-192.png icon-512.png; do
+            if [ -f "$f" ]; then
+              cp "$f" "madina-apk/app/src/main/assets/$f"
+            fi
+          done
 
           cat << 'EOF' > madina-apk/gradle/wrapper/gradle-wrapper.properties
           distributionBase=GRADLE_USER_HOME
@@ -80,8 +88,8 @@ jobs:
                   applicationId "com.alamdin.madinaagriculturefarm"
                   minSdk 24
                   targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
+                  versionCode 2
+                  versionName "1.1"
               }
 
               buildTypes {
@@ -147,12 +155,18 @@ jobs:
           package com.alamdin.madinaagriculturefarm;
 
           import android.os.Bundle;
+          import android.webkit.WebResourceError;
+          import android.webkit.WebResourceRequest;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           import androidx.appcompat.app.AppCompatActivity;
 
           public class MainActivity extends AppCompatActivity {
+              private static final String ONLINE_URL = "https://alamdinjat.github.io/Madina-agriculture-farm-Alamdin-jat-/";
+              private static final String OFFLINE_URL = "file:///android_asset/index.html";
+              private boolean loadedOfflineFallback = false;
+
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
@@ -160,8 +174,28 @@ jobs:
                   WebSettings settings = webView.getSettings();
                   settings.setJavaScriptEnabled(true);
                   settings.setDomStorageEnabled(true);
-                  webView.setWebViewClient(new WebViewClient());
-                  webView.loadUrl("https://alamdinjat.github.io/Madina-agriculture-farm-Alamdin-jat-/");
+                  settings.setAllowFileAccess(true);
+
+                  webView.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                          if (request.isForMainFrame() && !loadedOfflineFallback) {
+                              loadedOfflineFallback = true;
+                              view.loadUrl(OFFLINE_URL);
+                          }
+                      }
+
+                      @Override
+                      @SuppressWarnings("deprecation")
+                      public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                          if (!loadedOfflineFallback && ONLINE_URL.equals(failingUrl)) {
+                              loadedOfflineFallback = true;
+                              view.loadUrl(OFFLINE_URL);
+                          }
+                      }
+                  });
+
+                  webView.loadUrl(ONLINE_URL);
                   setContentView(webView);
               }
           }
