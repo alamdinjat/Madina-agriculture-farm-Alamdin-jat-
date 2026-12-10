@@ -36,12 +36,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;b
 .record{padding:10px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}
 .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .kpi-box{background:#f0f7f1;border:1px solid #d6e7d9;border-radius:12px;padding:10px;text-align:center}
+.net-badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-right:6px}
+.net-on{background:#dcfce7;color:#166534}.net-off{background:#fee2e2;color:#991b1b}
 
 /* فل اسڪرين زمين ماپ */
-section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#111;z-index:3000;overflow:hidden;touch-action:none}
+section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#1b2a20;z-index:3000;overflow:hidden;touch-action:none}
 body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
-#mapStage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;transform-origin:50% 50%;transition:transform .06s linear}
+#mapStage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;transform-origin:50% 50%;transition:transform .06s linear;background:radial-gradient(circle at center,#243b2b 0%,#142219 100%)}
 #map{position:absolute;inset:-25%;width:150%;height:150%;z-index:1}
+.offline-grid-overlay{position:absolute;inset:-25%;width:150%;height:150%;z-index:2;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,0.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.08) 1px,transparent 1px);background-size:48px 48px}
 .leaflet-control-attribution{display:none!important}
 .map-crosshair{position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);z-index:500;pointer-events:none}
 .map-crosshair::before,.map-crosshair::after{content:'';position:absolute;background:#ff2e2e}
@@ -85,7 +88,7 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
 </head>
 <body>
 <header>
-  <div class="brand">🌱 مدينه زرعي فارم • Madina Farm</div>
+  <div class="brand">🌱 مدينه زرعي فارم • Madina Farm <span id="netStatusBadge" class="net-badge net-on">آن لائن</span></div>
   <div class="tag">زمين جي ماپ • GPS سيٽلائيٽ نقشو • مرچن جا اگهه • زرعي حساب</div>
 </header>
 
@@ -95,22 +98,23 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
     <div class="panel" style="margin-bottom:12px">
       <div class="muted">اڄ جي تاريخ</div>
       <div class="stat" id="today"></div>
-      <div class="muted">سمورو ڊيٽا هن موبائل ۾ محفوظ رهندو.</div>
+      <div class="muted">سمورو ڊيٽا هن موبائل ۾ آف لائن به محفوظ رهندو.</div>
     </div>
     <div class="grid">
-      <button type="button" class="tile" onclick="show('land')"><span class="ico">📍</span><strong>زمين جي ماپ</strong><small>فل اسڪرين GPS نقشو</small></button>
+      <button type="button" class="tile" onclick="show('land')"><span class="ico">📍</span><strong>زمين جي ماپ</strong><small>GPS + آف لائن نقشو</small></button>
       <button type="button" class="tile" onclick="show('rates')"><span class="ico">🌶️</span><strong>مرچن جا اگهه</strong><small>روزاني ريٽ لسٽ</small></button>
       <button type="button" class="tile" onclick="show('poster')"><span class="ico">🖼️</span><strong>پوسٽر ٺاهيو</strong><small>تصوير ۽ شيئر</small></button>
       <button type="button" class="tile" onclick="show('records')"><span class="ico">📚</span><strong>زمين جو رڪارڊ</strong><small>کاتو، سروي، بلاڪ</small></button>
       <button type="button" class="tile" onclick="show('farm')"><span class="ico">🌾</span><strong>فصل ۽ حساب</strong><small>خرچ ۽ آمدني</small></button>
       <button type="button" class="tile" onclick="show('calc')"><span class="ico">🧮</span><strong>فوري ڪيلڪوليٽر</strong><small>في ايڪڙ حساب</small></button>
     </div>
-    <div class="note" style="margin-top:13px">نوٽ: GPS ماپ اندازي لاءِ آهي. قانوني حدبندي لاءِ ماهر سرويئر سان تصديق ضروري آهي.</div>
+    <div class="note" style="margin-top:13px">نوٽ: GPS ماپ اندازي لاءِ آهي. آف لائن حالت ۾ GPS ۽ دستي پوائنٽس سان ماپ مڪمل ڪم ڪري ٿي.</div>
   </section>
 
   <section id="land" class="hidden">
     <div id="mapStage">
       <div id="map"></div>
+      <div class="offline-grid-overlay"></div>
     </div>
     <div class="map-crosshair"></div>
 
@@ -119,12 +123,12 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
         <button type="button" class="hud-pill-btn" onclick="show('home')">⬅ گهر</button>
         <div class="hud-result-card" onclick="openLandDrawer()">
           <div class="hud-area-main" id="hudAreaMain">0.000 Acre • 0.00 gn</div>
-          <div class="hud-dist-sub">پوائنٽس: <span id="pointcount">0</span> • ڊيگهه: <span id="hudPerim">0' 0"</span> • Az: <span id="hudAzimuth">--°</span></div>
+          <div class="hud-dist-sub">پوائنٽس: <span id="pointcount">0</span> • ڊيگهه: <span id="hudPerim">0.0 ft</span> • Az: <span id="hudAzimuth">--°</span></div>
         </div>
         <button type="button" class="hud-pill-btn" style="background:#176b3a" onclick="openLandDrawer()">💾 محفوظ</button>
       </div>
       <div class="gis-search-bar">
-        <input id="placeSearchInput" placeholder="شهر، ڳوٺ يا Lat,Lon سرچ ڪريو (مثال: Jati يا 24.35,68.27)" onkeydown="if(event.key==='Enter')searchPlace()">
+        <input id="placeSearchInput" placeholder="شهر، ڳوٺ يا Lat,Lon لکو (مثال: 24.3123,68.1684)" onkeydown="if(event.key==='Enter')searchPlace()">
         <button type="button" onclick="searchPlace()">🔍 ڳوليو</button>
       </div>
     </div>
@@ -141,8 +145,8 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
       <button type="button" class="side-tool" onclick="addGPS()"><span>🎯</span><span>منهنجي جاءِ</span></button>
       <button type="button" class="side-tool" onclick="toggleLayerType()"><span>🛰️</span><span id="layerLabel">سيٽلائيٽ</span></button>
       <button type="button" class="side-tool" onclick="rotateBy(15)"><span>↻</span><span id="rotLabel">0°</span></button>
-      <button type="button" class="side-tool" onclick="if(map)map.zoomIn()"><span>➕</span><span>زوم +</span></button>
-      <button type="button" class="side-tool" onclick="if(map)map.zoomOut()"><span>➖</span><span>زوم -</span></button>
+      <button type="button" class="side-tool" onclick="zoomStep(1)"><span>➕</span><span>زوم +</span></button>
+      <button type="button" class="side-tool" onclick="zoomStep(-1)"><span>➖</span><span>زوم -</span></button>
     </div>
 
     <div class="gis-bottom-hud">
@@ -194,7 +198,7 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
           <div id="sideMeasurementsList" class="muted" style="margin-top:6px">پوائنٽس لڳائڻ سان هر پاسي جي ماپ ۽ Azimuth هتي نظر ايندي.</div>
         </div>
 
-        <p class="muted" id="gpsstatus">تيار • 2 آڱرين سان گھمائي سگهو ٿا يا ↻ بٽڻ دٻايو</p>
+        <p class="muted" id="gpsstatus">تيار • آف لائن موڊ ۾ به GPS ۽ پوائنٽس ڪم ڪن ٿا</p>
         <div class="formgrid">
           <div><label>زمين جو نالو</label><input id="plotname" placeholder="مثال: ديهه واري زمين"></div>
           <div><label>کاتو نمبر</label><input id="plotkhat" placeholder="کاتو نمبر"></div>
@@ -298,7 +302,48 @@ let pts=[],map=null,baseTile=null,polyLayer=null,rubberLine=null,overlayGroup=nu
 let measureMode='field',tapToAdd=true,isSatellite=true,selectedIdx=-1,mapAngle=0;
 let pinchStartAngle=null,pinchStartMapAngle=0;
 
+function updateNetBadge(){
+  const el=document.getElementById("netStatusBadge");
+  if(!el)return;
+  const online=navigator.onLine!==false;
+  el.textContent=online?"آن لائن":"آف لائن";
+  el.className="net-badge "+(online?"net-on":"net-off");
+}
+
+function registerOfflineWorker(){
+  if(!("serviceWorker" in navigator))return;
+  if(location.protocol!=="https:"&&location.hostname!=="localhost")return;
+  const swCode=`
+    const CACHE='madina-farm-v1';
+    self.addEventListener('install',e=>{self.skipWaiting()});
+    self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
+    self.addEventListener('fetch',e=>{
+      if(e.request.method!=='GET')return;
+      e.respondWith(
+        caches.match(e.request).then(cached=>{
+          const net=fetch(e.request).then(res=>{
+            if(res&&res.status===200){
+              const copy=res.clone();
+              caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});
+            }
+            return res;
+          }).catch(()=>cached||new Response('',{status:503}));
+          return cached||net;
+        })
+      );
+    });
+  `;
+  const blob=new Blob([swCode],{type:"application/javascript"});
+  const url=URL.createObjectURL(blob);
+  navigator.serviceWorker.register(url).catch(()=>{});
+}
+
 document.addEventListener("DOMContentLoaded",()=>{
+  updateNetBadge();
+  window.addEventListener("online",updateNetBadge);
+  window.addEventListener("offline",updateNetBadge);
+  registerOfflineWorker();
+
   const now=new Date();
   document.getElementById("today").textContent=now.toISOString().slice(0,10);
   document.getElementById("ratedate").value=now.toISOString().slice(0,10);
@@ -326,15 +371,8 @@ function applyRotation(){
   });
 }
 
-function rotateBy(deg){
-  mapAngle+=deg;
-  applyRotation();
-}
-
-function resetRotation(){
-  mapAngle=0;
-  applyRotation();
-}
+function rotateBy(deg){mapAngle+=deg;applyRotation()}
+function resetRotation(){mapAngle=0;applyRotation()}
 
 function setupTwoFingerRotate(){
   const landEl=document.getElementById("land");
@@ -372,12 +410,14 @@ function setupTwoFingerRotate(){
 }
 
 function setBaseTile(){
-  if(!map)return;
-  if(baseTile)map.removeLayer(baseTile);
-  const url=isSatellite
-    ?"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-    :"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-  baseTile=L.tileLayer(url,{maxZoom:19}).addTo(map);
+  if(!map||!navigator.onLine)return;
+  try{
+    if(baseTile)map.removeLayer(baseTile);
+    const url=isSatellite
+      ?"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+      :"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    baseTile=L.tileLayer(url,{maxZoom:19}).addTo(map);
+  }catch(_){}
 }
 
 function toggleLayerType(){
@@ -386,17 +426,37 @@ function toggleLayerType(){
   setBaseTile();
 }
 
+function zoomStep(dir){
+  if(map){
+    if(dir>0)map.zoomIn();
+    else map.zoomOut();
+  }
+}
+
 function initMap(){
   setupTwoFingerRotate();
   if(map||typeof L==="undefined")return;
-  map=L.map("map",{zoomControl:false}).setView([24.3123,68.1684],15);
-  setBaseTile();
-  overlayGroup=L.layerGroup().addTo(map);
-  map.on("move",()=>{
-    updateCoordBar();
-    updateRubberBand();
-  });
-  map.on("click",e=>{if(tapToAdd)addPoint(e.latlng.lat,e.latlng.lng)});
+  try{
+    map=L.map("map",{zoomControl:false}).setView([24.3123,68.1684],15);
+    setBaseTile();
+    overlayGroup=L.layerGroup().addTo(map);
+    map.on("move",()=>{
+      updateCoordBar();
+      updateRubberBand();
+    });
+    map.on("click",e=>{if(tapToAdd)addPoint(e.latlng.lat,e.latlng.lng)});
+  }catch(_){
+    map=null;
+  }
+}
+
+function distanceMetersBetween(a,b){
+  if(map&&typeof map.distance==="function")return map.distance(a,b);
+  if(typeof L!=="undefined"&&L.latLng)return L.latLng(a).distanceTo(L.latLng(b));
+  const R=6378137,rad=x=>x*Math.PI/180;
+  const dLat=rad(b[0]-a[0]),dLon=rad(b[1]-a[1]);
+  const s=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(s));
 }
 
 function updateRubberBand(){
@@ -441,296 +501,3 @@ function calcAzimuth(a,b){
 }
 
 function calcCornerAngle(a,b,c){
-  const rad=x=>x*Math.PI/180,lat0=rad(b[0]);
-  const mLat=111132.92-559.82*Math.cos(2*lat0)+1.175*Math.cos(4*lat0);
-  const mLon=111412.84*Math.cos(lat0)-93.5*Math.cos(3*lat0);
-  const ax=(a[1]-b[1])*mLon,ay=(a[0]-b[0])*mLat;
-  const cx=(c[1]-b[1])*mLon,cy=(c[0]-b[0])*mLat;
-  const dot=ax*cx+ay*cy,mA=Math.hypot(ax,ay),mC=Math.hypot(cx,cy);
-  if(!mA||!mC)return null;
-  const cos=Math.min(1,Math.max(-1,dot/(mA*mC)));
-  return (Math.acos(cos)*180/Math.PI).toFixed(1);
-}
-
-function updateCoordBar(){
-  if(!map)return;
-  const c=map.getCenter();
-  let azText="--°",angText="--°";
-  if(pts.length>=2){
-    const idx=selectedIdx>=0&&selectedIdx<pts.length?selectedIdx:pts.length-1;
-    const prev=pts[(idx-1+pts.length)%pts.length];
-    azText=`${calcAzimuth(prev,pts[idx])}°`;
-    if(pts.length>=3){
-      const next=pts[(idx+1)%pts.length];
-      const ang=calcCornerAngle(prev,pts[idx],next);
-      if(ang!==null)angText=`${ang}°`;
-    }
-  }
-  document.getElementById("activeCoordText").textContent=`Lat: ${c.lat.toFixed(6)} | Lon: ${c.lng.toFixed(6)} | Azimuth: ${azText} | Angle: ${angText}`;
-}
-
-function setMode(m){
-  measureMode=m;
-  document.getElementById("modeField").classList.toggle("selected",m==="field");
-  document.getElementById("modeDist").classList.toggle("selected",m==="distance");
-  redraw();
-}
-
-function toggleTapAdd(){
-  tapToAdd=!tapToAdd;
-  document.getElementById("tapToggleBtn").classList.toggle("selected",tapToAdd);
-  document.getElementById("tapLabel").textContent=tapToAdd?"ٽچ: آن":"ٽچ: بند";
-}
-
-function addPoint(lat,lng){
-  pts.push([lat,lng]);
-  selectedIdx=pts.length-1;
-  redraw();
-}
-
-function addCenterPoint(){
-  initMap();
-  if(map){const c=map.getCenter();addPoint(c.lat,c.lng)}
-}
-
-function insertMidPoint(afterIdx,lat,lng){
-  pts.splice(afterIdx+1,0,[lat,lng]);
-  selectedIdx=afterIdx+1;
-  redraw();
-}
-
-function undoPoint(){
-  pts.pop();
-  selectedIdx=pts.length-1;
-  redraw();
-}
-
-function clearPoints(){
-  pts=[];selectedIdx=-1;
-  redraw();
-}
-
-function addGPS(){
-  initMap();
-  if(!navigator.geolocation){
-    alert("هن برائوزر ۾ GPS دستياب ناهي. مٿين سرچ بار مان پنهنجو شهر/ڳوٺ ڳوليو.");
-    return;
-  }
-  const st=document.getElementById("gpsstatus");
-  if(st)st.textContent="GPS لوڪيشن حاصل ڪئي پئي وڃي...";
-  navigator.geolocation.getCurrentPosition(p=>{
-    const{latitude,longitude,accuracy}=p.coords;
-    if(map)map.setView([latitude,longitude],17);
-    addPoint(latitude,longitude);
-    const msg=`GPS ملي وئي (±${Math.round(accuracy)}m)`;
-    if(st)st.textContent=msg;
-  },e=>{
-    const msg="GPS نه ملي سگهي ("+e.message+"). مٿين سرچ بار مان شهر/ڳوٺ سرچ ڪريو.";
-    if(st)st.textContent=msg;
-    alert(msg);
-  },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
-}
-
-async function searchPlace(){
-  initMap();
-  const q=(document.getElementById("placeSearchInput")?.value||"").trim();
-  if(!q)return alert("مهرباني ڪري شهر، ڳوٺ يا Lat,Lon لکو");
-
-  const coordMatch=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
-  if(coordMatch){
-    const lat=parseFloat(coordMatch[1]),lon=parseFloat(coordMatch[2]);
-    if(map)map.setView([lat,lon],17);
-    return;
-  }
-
-  try{
-    const res=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
-    const data=await res.json();
-    if(Array.isArray(data)&&data.length){
-      const lat=parseFloat(data[0].lat),lon=parseFloat(data[0].lon);
-      if(map)map.setView([lat,lon],16);
-    }else{
-      alert("هي جاءِ نه ملي سگهي. انگريزي نالو (مثال: Jati, Sujawal, Thatta) يا Lat,Lon لکي ڏسو.");
-    }
-  }catch(_){
-    alert("انٽرنيٽ ذريعي سرچ نه ٿي سگهي. توهان Lat,Lon لکي سڌو وڃي سگهو ٿا (مثال: 24.35,68.27).");
-  }
-}
-
-function midPoint(a,b){return [(a[0]+b[0])/2,(a[1]+b[1])/2]}
-function centroidPoint(coords){
-  return [
-    coords.reduce((s,p)=>s+p[0],0)/coords.length,
-    coords.reduce((s,p)=>s+p[1],0)/coords.length
-  ];
-}
-
-function redraw(){
-  if(!map)return;
-  if(polyLayer){map.removeLayer(polyLayer);polyLayer=null}
-  if(overlayGroup)overlayGroup.clearLayers();
-  updateRubberBand();
-
-  if(pts.length>=2){
-    const closed=measureMode==="field"&&pts.length>=3;
-    polyLayer=closed
-      ?L.polygon(pts,{color:"#ef4444",fillColor:"#22c55e",fillOpacity:.35,weight:3}).addTo(map)
-      :L.polyline(pts,{color:"#ef4444",weight:3.5}).addTo(map);
-
-    const segCount=closed?pts.length:pts.length-1;
-    for(let i=0;i<segCount;i++){
-      const a=pts[i],b=pts[(i+1)%pts.length];
-      const dMeters=map.distance(a,b);
-      const mid=midPoint(a,b);
-      L.marker(mid,{
-        interactive:false,
-        icon:L.divIcon({className:"",html:`<div class="side-dist-pill">${formatDistance(dMeters)}</div>`,iconSize:[0,0]})
-      }).addTo(overlayGroup);
-
-      const midDot=L.marker(mid,{
-        icon:L.divIcon({className:"",html:`<div class="mid-add-dot"></div>`,iconSize:[13,13],iconAnchor:[6.5,6.5]})
-      }).addTo(overlayGroup);
-      midDot.on("click",ev=>{
-        L.DomEvent.stopPropagation(ev);
-        insertMidPoint(i,mid[0],mid[1]);
-      });
-    }
-
-    if(closed){
-      const sqm=computeAreaSqM(pts);
-      L.marker(centroidPoint(pts),{
-        interactive:false,
-        icon:L.divIcon({className:"",html:`<div class="area-center-pill">${formatArea(sqm)}</div>`,iconSize:[0,0]})
-      }).addTo(overlayGroup);
-    }
-  }
-
-  pts.forEach((p,i)=>{
-    const m=L.marker(p,{
-      icon:L.divIcon({
-        className:"",
-        html:`<div class="pt-num-badge ${i===selectedIdx?'active-pt':''}">${i+1}</div>`,
-        iconSize:[22,22],
-        iconAnchor:[11,11]
-      })
-    }).addTo(overlayGroup);
-    m.on("click",ev=>{
-      L.DomEvent.stopPropagation(ev);
-      selectedIdx=i;
-      updateStats();
-      updateCoordBar();
-      redraw();
-    });
-  });
-
-  applyRotation();
-  updateStats();
-  updateCoordBar();
-}
-
-function computeAreaSqM(coords){
-  if(coords.length<3)return 0;
-  const R=6378137,lat0=coords[0][0]*Math.PI/180;
-  const xy=coords.map(([a,o])=>[R*(o*Math.PI/180)*Math.cos(lat0),R*(a*Math.PI/180)]);
-  let sum=0;
-  for(let i=0;i<xy.length;i++){
-    const[x1,y1]=xy[i],[x2,y2]=xy[(i+1)%xy.length];
-    sum+=x1*y2-x2*y1;
-  }
-  return Math.abs(sum)/2;
-}
-
-function updateStats(){
-  const sqm=(pts.length>=3&&measureMode==="field")?computeAreaSqM(pts):0;
-  let perimM=0;
-  if(typeof L!=="undefined"){
-    for(let i=1;i<pts.length;i++)perimM+=L.latLng(pts[i-1]).distanceTo(L.latLng(pts[i]));
-    if(measureMode==="field"&&pts.length>=3)perimM+=L.latLng(pts[pts.length-1]).distanceTo(L.latLng(pts[0]));
-  }
-  const ac=sqm/4046.8564224,gh=ac*40,sq=sqm*10.7639104;
-  document.getElementById("pointcount").textContent=pts.length;
-  document.getElementById("hudPerim").textContent=formatDistance(perimM);
-  document.getElementById("hudAzimuth").textContent=pts.length>=2?`${calcAzimuth(pts[pts.length-2],pts[pts.length-1])}°`:"--°";
-  document.getElementById("hudAreaMain").textContent=`${formatArea(sqm)} • ${gh.toFixed(2)} gn`;
-  document.getElementById("acres").textContent=ac.toFixed(3);
-  document.getElementById("ghuntas").textContent=gh.toFixed(2);
-  document.getElementById("sqft").textContent=Math.round(sq).toLocaleString();
-
-  const listEl=document.getElementById("sideMeasurementsList");
-  if(!listEl)return;
-  if(pts.length<2){
-    listEl.innerHTML="پوائنٽس لڳائڻ سان هر پاسي جي ماپ ۽ Azimuth هتي نظر ايندي.";
-    return;
-  }
-  const closed=measureMode==="field"&&pts.length>=3;
-  const segCount=closed?pts.length:pts.length-1;
-  const rows=[];
-  for(let i=0;i<segCount;i++){
-    const a=pts[i],b=pts[(i+1)%pts.length];
-    const dM=typeof L!=="undefined"?L.latLng(a).distanceTo(L.latLng(b)):0;
-    const az=calcAzimuth(a,b);
-    rows.push(`<div class="side-row"><b>P${i+1} → P${((i+1)%pts.length)+1}:</b> ${formatDistance(dM)} (${(dM*3.280839895).toFixed(1)} ft) • Azimuth: <b>${az}°</b></div>`);
-  }
-  listEl.innerHTML=rows.join("");
-}
-
-function openLandDrawer(){updateStats();document.getElementById("landDrawer").classList.add("open")}
-function closeLandDrawer(){document.getElementById("landDrawer").classList.remove("open")}
-
-function savePlot(){
-  if(pts.length<3)return alert("گهٽ ۾ گهٽ 3 پوائنٽ لڳايو");
-  const plots=JSON.parse(localStorage.getItem("mf_plots")||"[]");
-  plots.unshift({name:document.getElementById("plotname").value.trim()||"زمين",khat:document.getElementById("plotkhat").value,survey:document.getElementById("plotsurvey").value,block:document.getElementById("plotblock").value,acres:document.getElementById("acres").textContent,points:pts});
-  localStorage.setItem("mf_plots",JSON.stringify(plots));renderPlots();closeLandDrawer();alert("محفوظ ٿي وئي");
-}
-
-function renderPlots(){
-  const plots=JSON.parse(localStorage.getItem("mf_plots")||"[]"),box=document.getElementById("plots"),sel=document.getElementById("recordplot");
-  if(!plots.length){box.innerHTML="اڃا ڪا زمين محفوظ ناهي.";sel.innerHTML=`<option value="">-- پلاٽ چونڊيو --</option>`;return}
-  box.innerHTML=plots.map((p,i)=>`<div class="record"><b>${p.name}</b> (${p.acres} ايڪڙ)<br><small class="muted">کاتو: ${p.khat||"-"} | سروي: ${p.survey||"-"}</small><div class="row" style="margin-top:6px"><button type="button" class="secondary" onclick="loadPlot(${i})">نقشي تي ڏسو</button><button type="button" class="danger" onclick="delPlot(${i})">ڊليٽ</button></div></div>`).join("");
-  sel.innerHTML=plots.map(p=>`<option value="${p.name}">${p.name}</option>`).join("");
-}
-
-function loadPlot(i){const p=JSON.parse(localStorage.getItem("mf_plots")||"[]")[i];if(p){pts=p.points;selectedIdx=pts.length-1;closeLandDrawer();redraw();if(map&&pts.length)map.fitBounds(pts)}}
-function delPlot(i){const a=JSON.parse(localStorage.getItem("mf_plots")||"[]");a.splice(i,1);localStorage.setItem("mf_plots",JSON.stringify(a));renderPlots()}
-
-function exportKML(){
-  if(pts.length<2)return alert("پوائنٽس موجود ناهن");
-  const c=pts.map(([a,o])=>`${o},${a},0`).join(" ");
-  const k=`<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Placemark><name>Madina Farm</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${c}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></kml>`;
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([k],{type:"application/vnd.google-earth.kml+xml"}));a.download="madina-farm.kml";a.click();
-}
-
-function buildRateInputs(){document.getElementById("rateinputs").innerHTML=varieties.map((v,i)=>`<label>${v}</label><input type="number" id="rate_${i}" placeholder="اگهه">`).join("")}
-function saveRates(){const d=document.getElementById("ratedate").value,all=JSON.parse(localStorage.getItem("mf_rates")||"{}");all[d]=varieties.map((v,i)=>({name:v,price:document.getElementById("rate_"+i).value||"-"}));localStorage.setItem("mf_rates",JSON.stringify(all));loadRates();alert("محفوظ ٿي ويا")}
-function loadRates(){const d=document.getElementById("ratedate").value,r=(JSON.parse(localStorage.getItem("mf_rates")||"{}"))[d],b=document.getElementById("ratetable");b.innerHTML=r?`<table><tr><th>قسم</th><th>اگهه</th></tr>`+r.map(x=>`<tr><td>${x.name}</td><td><b>${x.price}</b></td></tr>`).join("")+`</table>`:"هن تاريخ جا اگهه محفوظ ناهن."}
-
-function makePoster(){
-  const c=document.getElementById("posterCanvas"),ctx=c.getContext("2d"),d=document.getElementById("ratedate").value,rows=(JSON.parse(localStorage.getItem("mf_rates")||"{}"))[d]||varieties.map(v=>({name:v,price:"---"}));
-  ctx.fillStyle="#eaf5ed";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#176b3a";ctx.fillRect(0,0,c.width,150);
-  ctx.fillStyle="#fff";ctx.font="bold 34px sans-serif";ctx.textAlign="right";ctx.fillText(document.getElementById("ptitle").value,c.width-40,75);
-  ctx.font="20px sans-serif";ctx.fillText(`${document.getElementById("pname").value} • ${d}`,c.width-40,120);
-  ctx.fillStyle="#17251b";ctx.font="bold 26px sans-serif";rows.forEach((r,i)=>ctx.fillText(`${r.name}: ${r.price}`,c.width-50,230+i*75));
-}
-function downloadPoster(){makePoster();const a=document.createElement("a");a.href=document.getElementById("posterCanvas").toDataURL();a.download="poster.png";a.click()}
-function sharePoster(){makePoster();document.getElementById("posterCanvas").toBlob(async b=>{if(navigator.share&&b){try{await navigator.share({files:[new File([b],"poster.png",{type:"image/png"})]})}catch(_){}}else downloadPoster()})}
-
-function saveRecord(){const l=JSON.parse(localStorage.getItem("mf_records")||"[]");l.unshift({plot:document.getElementById("recordplot").value,khat:document.getElementById("recKhat").value,survey:document.getElementById("recSurvey").value,block:document.getElementById("recBlock").value,owner:document.getElementById("recOwner").value});localStorage.setItem("mf_records",JSON.stringify(l));renderRecords();alert("محفوظ ٿيو")}
-function delRecord(i){const l=JSON.parse(localStorage.getItem("mf_records")||"[]");l.splice(i,1);localStorage.setItem("mf_records",JSON.stringify(l));renderRecords()}
-function renderRecords(){const l=JSON.parse(localStorage.getItem("mf_records")||"[]");document.getElementById("recordlist").innerHTML=l.length?l.map((r,i)=>`<div class="record"><b>${r.plot||"زمين"}</b> • ${r.owner||"-"}<br><small class="muted">کاتو: ${r.khat||"-"} | سروي: ${r.survey||"-"} | بلاڪ: ${r.block||"-"}</small><div style="margin-top:6px"><button type="button" class="danger" onclick="delRecord(${i})">ڊليٽ</button></div></div>`).join(""):"ڪو رڪارڊ ناهي."}
-
-function addFinance(){const l=JSON.parse(localStorage.getItem("mf_finance")||"[]");l.unshift({crop:document.getElementById("cropName").value||"فصل",type:document.getElementById("cropType").value,amount:Number(document.getElementById("cropAmount").value||0),note:document.getElementById("cropNote").value});localStorage.setItem("mf_finance",JSON.stringify(l));renderFinance()}
-function delFinance(i){const l=JSON.parse(localStorage.getItem("mf_finance")||"[]");l.splice(i,1);localStorage.setItem("mf_finance",JSON.stringify(l));renderFinance()}
-function renderFinance(){
-  const l=JSON.parse(localStorage.getItem("mf_finance")||"[]");let exp=0,inc=0;
-  l.forEach(x=>x.type==="income"?inc+=x.amount:exp+=x.amount);
-  document.getElementById("financeList").innerHTML=`<div class="kpi-grid" style="margin-bottom:10px"><div class="kpi-box"><small>خرچ</small><div class="stat" style="color:#b91c1c">${exp.toLocaleString()}</div></div><div class="kpi-box"><small>آمدني</small><div class="stat">${inc.toLocaleString()}</div></div><div class="kpi-box"><small>بچت</small><div class="stat">${(inc-exp).toLocaleString()}</div></div></div>`+(l.length?l.map((x,i)=>`<div class="record"><b>${x.crop}</b> (${x.type==="income"?"آمدني":"خرچ"}) — <b>${x.amount.toLocaleString()} رپيا</b><div><small class="muted">${x.note||""}</small></div><button type="button" class="danger" style="margin-top:5px" onclick="delFinance(${i})">ڊليٽ</button></div>`).join(""):"اڃا ڪو حساب ناهي.");
-}
-
-function runCalc(){
-  const a=parseFloat(document.getElementById("calcAcres").value)||0,y=parseFloat(document.getElementById("calcYield").value)||0,r=parseFloat(document.getElementById("calcRate").value)||0;
-  document.getElementById("calcResult").textContent=`ڪل پيداوار: ${(a*y).toLocaleString()} مڻ • ڪل آمدني: ${Math.round(a*y*r).toLocaleString()} رپيا`;
-}
-</script>
-</body>
-</html>
