@@ -36,6 +36,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;b
 .record{padding:10px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}
 .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .kpi-box{background:#f0f7f1;border:1px solid #d6e7d9;border-radius:12px;padding:10px;text-align:center}
+
+/* فل اسڪرين زمين ماپ */
 section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#111;z-index:3000;overflow:hidden}
 body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
 #map{position:absolute;inset:0;width:100%;height:100%;z-index:1}
@@ -46,21 +48,28 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
 .map-crosshair::after{left:21px;top:0;width:2px;height:44px}
 .gis-top-hud{position:absolute;top:10px;left:10px;right:10px;z-index:1000;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
 .hud-pill-btn{pointer-events:auto;background:rgba(18,26,21,0.9);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:800;min-height:42px}
-.hud-result-card{pointer-events:auto;background:rgba(255,255,255,0.95);color:#111;border-radius:14px;padding:6px 12px;text-align:center;flex:1;max-width:270px;cursor:pointer}
-.hud-area-main{font-size:16px;font-weight:900;color:#104b2a}
-.hud-dist-sub{font-size:12px;font-weight:700;color:#333}
+.hud-result-card{pointer-events:auto;background:rgba(255,255,255,0.95);color:#111;border-radius:14px;padding:6px 12px;text-align:center;flex:1;max-width:290px;cursor:pointer}
+.hud-area-main{font-size:15px;font-weight:900;color:#104b2a}
+.hud-dist-sub{font-size:11.5px;font-weight:700;color:#333}
 .gis-side-left,.gis-side-right{position:absolute;top:92px;z-index:1000;display:flex;flex-direction:column;gap:8px}
 .gis-side-left{left:10px}.gis-side-right{right:10px}
 .side-tool{width:56px;height:52px;background:rgba(255,255,255,0.92);border:1px solid rgba(0,0,0,0.2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#17251b;font-size:10px;font-weight:800}
 .side-tool.selected{background:#176b3a;color:#fff}
 .gis-bottom-hud{position:absolute;bottom:14px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.gis-coords-strip{background:rgba(15,20,17,0.85);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;margin-bottom:8px;direction:ltr}
+.gis-coords-strip{background:rgba(15,20,17,0.88);color:#fff;padding:5px 12px;border-radius:20px;font-size:11px;margin-bottom:8px;direction:ltr;text-align:center}
 .gis-bottom-row{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:auto}
 .mini-act-btn{background:rgba(255,255,255,0.94);color:#17251b;border:1px solid rgba(0,0,0,0.2);border-radius:12px;padding:9px 10px;font-size:12px;font-weight:800;min-height:44px}
 .big-plus-btn{width:64px;height:64px;border-radius:50%;background:#16a34a;color:#fff;border:4px solid #fff;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .gis-drawer{position:absolute;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:flex-end;justify-content:center}
 .gis-drawer.open{display:flex}
 .gis-drawer-card{background:var(--bg);width:100%;max-width:680px;max-height:85dvh;border-radius:22px 22px 0 0;padding:14px 14px 28px;overflow-y:auto}
+
+/* نقشي تي ليبل ۽ ماپ */
+.side-dist-pill{background:rgba(17,24,20,0.88);color:#fde047;border:1px solid rgba(255,255,255,0.35);border-radius:7px;padding:2px 6px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.area-center-pill{background:rgba(23,107,58,0.92);color:#fff;border:1.5px solid #fff;border-radius:10px;padding:4px 9px;font-size:11.5px;font-weight:800;white-space:nowrap;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pt-num-badge{width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;border:2px solid #fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.pt-num-badge.active-pt{background:#eab308;color:#111}
+.side-row{padding:7px 2px;border-bottom:1px solid #dce6de;font-size:13px}.side-row b{color:#176b3a}
 </style>
 </head>
 <body>
@@ -68,6 +77,7 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
   <div class="brand">🌱 مدينه زرعي فارم • Madina Farm</div>
   <div class="tag">زمين جي ماپ • GPS سيٽلائيٽ نقشو • مرچن جا اگهه • زرعي حساب</div>
 </header>
+
 <main>
   <section id="home">
     <h2>ڀليڪار هاري ڀائرو!</h2>
@@ -94,22 +104,26 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
       <button type="button" class="hud-pill-btn" onclick="show('home')">⬅ گهر</button>
       <div class="hud-result-card" onclick="openLandDrawer()">
         <div class="hud-area-main" id="hudAreaMain">0.000 ايڪڙ • 0.00 گهنٽا</div>
-        <div class="hud-dist-sub">پوائنٽس: <span id="pointcount">0</span> • ڊيگهه: <span id="hudPerim">0 m</span></div>
+        <div class="hud-dist-sub">پوائنٽس: <span id="pointcount">0</span> • ڊيگهه: <span id="hudPerim">0' 0"</span> • Az: <span id="hudAzimuth">--°</span></div>
       </div>
       <button type="button" class="hud-pill-btn" style="background:#176b3a" onclick="openLandDrawer()">💾 محفوظ</button>
     </div>
+
     <div class="gis-side-left">
       <button type="button" class="side-tool selected" id="modeField" onclick="setMode('field')"><span>⬠</span><span>رقبو</span></button>
       <button type="button" class="side-tool" id="modeDist" onclick="setMode('distance')"><span>📏</span><span>ڊيگهه</span></button>
       <button type="button" class="side-tool selected" id="tapToggleBtn" onclick="toggleTapAdd()"><span>👆</span><span id="tapLabel">ٽچ: آن</span></button>
     </div>
+
     <div class="gis-side-right">
       <button type="button" class="side-tool" onclick="addGPS()"><span>🎯</span><span>منهنجي جاءِ</span></button>
+      <button type="button" class="side-tool" onclick="toggleLayerType()"><span>🛰️</span><span id="layerLabel">سيٽلائيٽ</span></button>
       <button type="button" class="side-tool" onclick="if(map)map.zoomIn()"><span>➕</span><span>زوم +</span></button>
       <button type="button" class="side-tool" onclick="if(map)map.zoomOut()"><span>➖</span><span>زوم -</span></button>
     </div>
+
     <div class="gis-bottom-hud">
-      <div class="gis-coords-strip" id="activeCoordText">Lat: 24.312300 | Lon: 68.168400</div>
+      <div class="gis-coords-strip" id="activeCoordText">Lat: 24.312300 | Lon: 68.168400 | Azimuth: --° | Angle: --°</div>
       <div class="gis-bottom-row">
         <button type="button" class="mini-act-btn" onclick="undoPoint()">↶ پوئتي</button>
         <button type="button" class="mini-act-btn" onclick="addGPS()">📡 GPS</button>
@@ -118,17 +132,45 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
         <button type="button" class="mini-act-btn" style="color:#b91c1c" onclick="clearPoints()">🗑️ صاف</button>
       </div>
     </div>
+
     <div class="gis-drawer" id="landDrawer" onclick="if(event.target===this)closeLandDrawer()">
       <div class="gis-drawer-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <strong style="font-size:17px;color:var(--green)">📋 زمين جو تفصيل ۽ محفوظ ڪرڻ</strong>
+          <strong style="font-size:17px;color:var(--green)">📋 زمين جو تفصيل، يونٽ ۽ محفوظ ڪرڻ</strong>
           <button type="button" class="danger" onclick="closeLandDrawer()">✕ بند</button>
         </div>
+
+        <div class="formgrid">
+          <div>
+            <label>رقبي جو يونٽ</label>
+            <select id="areaUnitSelect" onchange="updateStats();redraw()">
+              <option value="acre">ايڪڙ (Acre)</option>
+              <option value="ghunta">گهنٽا (Ghunta)</option>
+              <option value="sqft">چورس فوٽ (Sq.ft)</option>
+              <option value="sqm">چورس ميٽر (Sq.m)</option>
+            </select>
+          </div>
+          <div>
+            <label>ڊيگهه جو يونٽ</label>
+            <select id="distUnitSelect" onchange="updateStats();redraw()">
+              <option value="ftin">فوٽ-انچ (621' 2")</option>
+              <option value="ft">فوٽ (Feet)</option>
+              <option value="m">ميٽر (Meter)</option>
+            </select>
+          </div>
+        </div>
+
         <div class="kpi-grid">
           <div class="kpi-box"><small class="muted">ايڪڙ</small><div class="stat" id="acres">0.000</div></div>
           <div class="kpi-box"><small class="muted">گهنٽا</small><div class="stat" id="ghuntas">0.00</div></div>
           <div class="kpi-box"><small class="muted">چورس فوٽ</small><div class="stat" id="sqft">0</div></div>
         </div>
+
+        <div class="panel" style="margin-top:10px">
+          <b>هر لڪير / پاسي جي ماپ ۽ Azimuth</b>
+          <div id="sideMeasurementsList" class="muted" style="margin-top:6px">پوائنٽس لڳائڻ سان هر پاسي جي ماپ ۽ Azimuth هتي نظر ايندي.</div>
+        </div>
+
         <p class="muted" id="gpsstatus">تيار</p>
         <div class="formgrid">
           <div><label>زمين جو نالو</label><input id="plotname" placeholder="مثال: ديهه واري زمين"></div>
@@ -219,7 +261,7 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
 
 <nav>
   <button type="button" class="active" data-tab="home" onclick="show('home')"><b>🏠</b>گهر</button>
-  <button type="button" data-tab="land" onclick="show('land')"><b>📍</b>ماپ</button>
+  <button type="button" class="active" data-tab="land" onclick="show('land')"><b>📍</b>ماپ</button>
   <button type="button" data-tab="rates" onclick="show('rates')"><b>🌶️</b>اگهه</button>
   <button type="button" data-tab="poster" onclick="show('poster')"><b>🖼️</b>پوسٽر</button>
   <button type="button" data-tab="farm" onclick="show('farm')"><b>🌾</b>حساب</button>
@@ -227,8 +269,10 @@ body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+'use strict';
 const varieties=["سبز مرچ (سٺو)","سبز مرچ (عام)","ڳاڙهو مرچ","گول مرچ","ڊگھو مرچ"];
-let pts=[],map=null,polyLayer=null,markerGroup=null,measureMode='field',tapToAdd=true;
+let pts=[],map=null,baseTile=null,polyLayer=null,overlayGroup=null;
+let measureMode='field',tapToAdd=true,isSatellite=true,selectedIdx=-1;
 
 document.addEventListener("DOMContentLoaded",()=>{
   const now=new Date();
@@ -242,25 +286,127 @@ function show(id){
   const t=document.getElementById(id);if(t)t.classList.remove("hidden");
   document.body.classList.toggle("land-fullscreen",id==="land");
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
-  if(id==="land"){initMap();setTimeout(()=>map&&map.invalidateSize(),150)}
+  if(id==="land"){initMap();setTimeout(()=>{if(map){map.invalidateSize();redraw()}},150)}
   if(id==="poster")makePoster();
+}
+
+function setBaseTile(){
+  if(!map)return;
+  if(baseTile)map.removeLayer(baseTile);
+  const url=isSatellite
+    ?"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    :"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+  baseTile=L.tileLayer(url,{maxZoom:19}).addTo(map);
+}
+
+function toggleLayerType(){
+  isSatellite=!isSatellite;
+  document.getElementById("layerLabel").textContent=isSatellite?"سيٽلائيٽ":"روڊ نقشو";
+  setBaseTile();
 }
 
 function initMap(){
   if(map||typeof L==="undefined")return;
   map=L.map("map",{zoomControl:false}).setView([24.3123,68.1684],15);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}).addTo(map);
-  markerGroup=L.layerGroup().addTo(map);
-  map.on("move",()=>{const c=map.getCenter();document.getElementById("activeCoordText").textContent=`Lat: ${c.lat.toFixed(6)} | Lon: ${c.lng.toFixed(6)}`});
+  setBaseTile();
+  overlayGroup=L.layerGroup().addTo(map);
+  map.on("move",()=>updateCoordBar());
   map.on("click",e=>{if(tapToAdd)addPoint(e.latlng.lat,e.latlng.lng)});
 }
 
-function setMode(m){measureMode=m;document.getElementById("modeField").classList.toggle("selected",m==="field");document.getElementById("modeDist").classList.toggle("selected",m==="distance");redraw()}
-function toggleTapAdd(){tapToAdd=!tapToAdd;document.getElementById("tapToggleBtn").classList.toggle("selected",tapToAdd);document.getElementById("tapLabel").textContent=tapToAdd?"ٽچ: آن":"ٽچ: بند"}
-function addPoint(lat,lng){pts.push([lat,lng]);redraw()}
-function addCenterPoint(){initMap();if(map){const c=map.getCenter();addPoint(c.lat,c.lng)}}
-function undoPoint(){pts.pop();redraw()}
-function clearPoints(){pts=[];redraw()}
+function formatDistance(meters){
+  const unit=document.getElementById("distUnitSelect")?.value||"ftin";
+  const ft=meters*3.280839895;
+  if(unit==="m")return `${meters.toFixed(1)} m`;
+  if(unit==="ft")return `${ft.toFixed(1)} ft`;
+  const totalIn=Math.round(ft*12);
+  const f=Math.floor(totalIn/12);
+  const inch=totalIn%12;
+  return `${f}' ${inch}"`;
+}
+
+function formatArea(sqm){
+  const unit=document.getElementById("areaUnitSelect")?.value||"acre";
+  const acres=sqm/4046.8564224;
+  const ghuntas=acres*40;
+  const sqft=sqm*10.7639104;
+  if(unit==="ghunta")return `${ghuntas.toFixed(2)} gn`;
+  if(unit==="sqft")return `${Math.round(sqft).toLocaleString()} sq.ft`;
+  if(unit==="sqm")return `${Math.round(sqm).toLocaleString()} sq.m`;
+  return `${acres.toFixed(3)} Acre`;
+}
+
+function calcAzimuth(a,b){
+  const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;
+  const dLon=rad(b[1]-a[1]),lat1=rad(a[0]),lat2=rad(b[0]);
+  const y=Math.sin(dLon)*Math.cos(lat2);
+  const x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLon);
+  return ((deg(Math.atan2(y,x))+360)%360).toFixed(1);
+}
+
+function calcCornerAngle(a,b,c){
+  const rad=x=>x*Math.PI/180,lat0=rad(b[0]);
+  const mLat=111132.92-559.82*Math.cos(2*lat0)+1.175*Math.cos(4*lat0);
+  const mLon=111412.84*Math.cos(lat0)-93.5*Math.cos(3*lat0);
+  const ax=(a[1]-b[1])*mLon,ay=(a[0]-b[0])*mLat;
+  const cx=(c[1]-b[1])*mLon,cy=(c[0]-b[0])*mLat;
+  const dot=ax*cx+ay*cy,mA=Math.hypot(ax,ay),mC=Math.hypot(cx,cy);
+  if(!mA||!mC)return null;
+  const cos=Math.min(1,Math.max(-1,dot/(mA*mC)));
+  return (Math.acos(cos)*180/Math.PI).toFixed(1);
+}
+
+function updateCoordBar(){
+  if(!map)return;
+  const c=map.getCenter();
+  let azText="--°",angText="--°";
+  if(pts.length>=2){
+    const idx=selectedIdx>=0&&selectedIdx<pts.length?selectedIdx:pts.length-1;
+    const prev=pts[(idx-1+pts.length)%pts.length];
+    azText=`${calcAzimuth(prev,pts[idx])}°`;
+    if(pts.length>=3){
+      const next=pts[(idx+1)%pts.length];
+      const ang=calcCornerAngle(prev,pts[idx],next);
+      if(ang!==null)angText=`${ang}°`;
+    }
+  }
+  document.getElementById("activeCoordText").textContent=`Lat: ${c.lat.toFixed(6)} | Lon: ${c.lng.toFixed(6)} | Azimuth: ${azText} | Angle: ${angText}`;
+}
+
+function setMode(m){
+  measureMode=m;
+  document.getElementById("modeField").classList.toggle("selected",m==="field");
+  document.getElementById("modeDist").classList.toggle("selected",m==="distance");
+  redraw();
+}
+
+function toggleTapAdd(){
+  tapToAdd=!tapToAdd;
+  document.getElementById("tapToggleBtn").classList.toggle("selected",tapToAdd);
+  document.getElementById("tapLabel").textContent=tapToAdd?"ٽچ: آن":"ٽچ: بند";
+}
+
+function addPoint(lat,lng){
+  pts.push([lat,lng]);
+  selectedIdx=pts.length-1;
+  redraw();
+}
+
+function addCenterPoint(){
+  initMap();
+  if(map){const c=map.getCenter();addPoint(c.lat,c.lng)}
+}
+
+function undoPoint(){
+  pts.pop();
+  selectedIdx=pts.length-1;
+  redraw();
+}
+
+function clearPoints(){
+  pts=[];selectedIdx=-1;
+  redraw();
+}
 
 function addGPS(){
   initMap();if(!navigator.geolocation)return alert("GPS دستياب ناهي");
@@ -273,39 +419,114 @@ function addGPS(){
   },e=>{document.getElementById("gpsstatus").textContent="ايرر: "+e.message},{enableHighAccuracy:true});
 }
 
+function midPoint(a,b){return [(a[0]+b[0])/2,(a[1]+b[1])/2]}
+
+function centroidPoint(coords){
+  const lat=coords.reduce((s,p)=>s+p[0],0)/coords.length;
+  const lon=coords.reduce((s,p)=>s+p[1],0)/coords.length;
+  return [lat,lon];
+}
+
 function redraw(){
   if(!map)return;
   if(polyLayer){map.removeLayer(polyLayer);polyLayer=null}
-  markerGroup.clearLayers();
-  pts.forEach((p,i)=>L.circleMarker(p,{radius:6,color:"#fff",weight:2,fillColor:"#16a34a",fillOpacity:1}).bindTooltip(`#${i+1}`).addTo(markerGroup));
+  if(overlayGroup)overlayGroup.clearLayers();
+
   if(pts.length>=2){
-    polyLayer=measureMode==="field"&&pts.length>=3?L.polygon(pts,{color:"#fde047",fillColor:"#22c55e",fillOpacity:.3}).addTo(map):L.polyline(pts,{color:"#fde047",weight:4}).addTo(map);
+    const closed=measureMode==="field"&&pts.length>=3;
+    polyLayer=closed
+      ?L.polygon(pts,{color:"#fde047",fillColor:"#22c55e",fillOpacity:.28,weight:2.5}).addTo(map)
+      :L.polyline(pts,{color:"#fde047",weight:3.5}).addTo(map);
+
+    const segCount=closed?pts.length:pts.length-1;
+    for(let i=0;i<segCount;i++){
+      const a=pts[i],b=pts[(i+1)%pts.length];
+      const dMeters=map.distance(a,b);
+      const mid=midPoint(a,b);
+      L.marker(mid,{
+        interactive:false,
+        icon:L.divIcon({className:"",html:`<div class="side-dist-pill">${formatDistance(dMeters)}</div>`,iconSize:[0,0]})
+      }).addTo(overlayGroup);
+    }
+
+    if(closed){
+      const sqm=computeAreaSqM(pts);
+      L.marker(centroidPoint(pts),{
+        interactive:false,
+        icon:L.divIcon({className:"",html:`<div class="area-center-pill">${formatArea(sqm)}</div>`,iconSize:[0,0]})
+      }).addTo(overlayGroup);
+    }
   }
+
+  pts.forEach((p,i)=>{
+    const m=L.marker(p,{
+      icon:L.divIcon({
+        className:"",
+        html:`<div class="pt-num-badge ${i===selectedIdx?'active-pt':''}">${i+1}</div>`,
+        iconSize:[22,22],
+        iconAnchor:[11,11]
+      })
+    }).addTo(overlayGroup);
+    m.on("click",ev=>{
+      L.DomEvent.stopPropagation(ev);
+      selectedIdx=i;
+      updateStats();
+      updateCoordBar();
+      redraw();
+    });
+  });
+
   updateStats();
+  updateCoordBar();
+}
+
+function computeAreaSqM(coords){
+  if(coords.length<3)return 0;
+  const R=6378137,lat0=coords[0][0]*Math.PI/180;
+  const xy=coords.map(([a,o])=>[R*(o*Math.PI/180)*Math.cos(lat0),R*(a*Math.PI/180)]);
+  let sum=0;
+  for(let i=0;i<xy.length;i++){
+    const[x1,y1]=xy[i],[x2,y2]=xy[(i+1)%xy.length];
+    sum+=x1*y2-x2*y1;
+  }
+  return Math.abs(sum)/2;
 }
 
 function updateStats(){
-  let sqm=0,perim=0;
-  if(pts.length>=3&&measureMode==="field"){
-    const R=6378137,lat0=pts[0][0]*Math.PI/180;
-    const xy=pts.map(([a,o])=>[R*(o*Math.PI/180)*Math.cos(lat0),R*(a*Math.PI/180)]);
-    for(let i=0;i<xy.length;i++){const[x1,y1]=xy[i],[x2,y2]=xy[(i+1)%xy.length];sqm+=x1*y2-x2*y1}
-    sqm=Math.abs(sqm)/2;
-  }
+  const sqm=(pts.length>=3&&measureMode==="field")?computeAreaSqM(pts):0;
+  let perimM=0;
   if(typeof L!=="undefined"){
-    for(let i=1;i<pts.length;i++)perim+=L.latLng(pts[i-1]).distanceTo(L.latLng(pts[i]));
-    if(measureMode==="field"&&pts.length>=3)perim+=L.latLng(pts[pts.length-1]).distanceTo(L.latLng(pts[0]));
+    for(let i=1;i<pts.length;i++)perimM+=L.latLng(pts[i-1]).distanceTo(L.latLng(pts[i]));
+    if(measureMode==="field"&&pts.length>=3)perimM+=L.latLng(pts[pts.length-1]).distanceTo(L.latLng(pts[0]));
   }
   const ac=sqm/4046.8564224,gh=ac*40,sq=sqm*10.7639104;
   document.getElementById("pointcount").textContent=pts.length;
-  document.getElementById("hudPerim").textContent=Math.round(perim)+" m";
-  document.getElementById("hudAreaMain").textContent=`${ac.toFixed(3)} ايڪڙ • ${gh.toFixed(2)} گهنٽا`;
+  document.getElementById("hudPerim").textContent=formatDistance(perimM);
+  document.getElementById("hudAzimuth").textContent=pts.length>=2?`${calcAzimuth(pts[pts.length-2],pts[pts.length-1])}°`:"--°";
+  document.getElementById("hudAreaMain").textContent=`${formatArea(sqm)} • ${gh.toFixed(2)} gn`;
   document.getElementById("acres").textContent=ac.toFixed(3);
   document.getElementById("ghuntas").textContent=gh.toFixed(2);
   document.getElementById("sqft").textContent=Math.round(sq).toLocaleString();
+
+  const listEl=document.getElementById("sideMeasurementsList");
+  if(!listEl)return;
+  if(pts.length<2){
+    listEl.innerHTML="پوائنٽس لڳائڻ سان هر پاسي جي ماپ ۽ Azimuth هتي نظر ايندي.";
+    return;
+  }
+  const closed=measureMode==="field"&&pts.length>=3;
+  const segCount=closed?pts.length:pts.length-1;
+  const rows=[];
+  for(let i=0;i<segCount;i++){
+    const a=pts[i],b=pts[(i+1)%pts.length];
+    const dM=typeof L!=="undefined"?L.latLng(a).distanceTo(L.latLng(b)):0;
+    const az=calcAzimuth(a,b);
+    rows.push(`<div class="side-row"><b>P${i+1} → P${((i+1)%pts.length)+1}:</b> ${formatDistance(dM)} (${(dM*3.280839895).toFixed(1)} ft) • Azimuth: <b>${az}°</b></div>`);
+  }
+  listEl.innerHTML=rows.join("");
 }
 
-function openLandDrawer(){document.getElementById("landDrawer").classList.add("open")}
+function openLandDrawer(){updateStats();document.getElementById("landDrawer").classList.add("open")}
 function closeLandDrawer(){document.getElementById("landDrawer").classList.remove("open")}
 
 function savePlot(){
@@ -322,7 +543,7 @@ function renderPlots(){
   sel.innerHTML=plots.map(p=>`<option value="${p.name}">${p.name}</option>`).join("");
 }
 
-function loadPlot(i){const p=JSON.parse(localStorage.getItem("mf_plots")||"[]")[i];if(p){pts=p.points;closeLandDrawer();redraw();if(map&&pts.length)map.fitBounds(pts)}}
+function loadPlot(i){const p=JSON.parse(localStorage.getItem("mf_plots")||"[]")[i];if(p){pts=p.points;selectedIdx=pts.length-1;closeLandDrawer();redraw();if(map&&pts.length)map.fitBounds(pts)}}
 function delPlot(i){const a=JSON.parse(localStorage.getItem("mf_plots")||"[]");a.splice(i,1);localStorage.setItem("mf_plots",JSON.stringify(a));renderPlots()}
 
 function exportKML(){
