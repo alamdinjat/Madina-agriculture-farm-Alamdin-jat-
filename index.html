@@ -1,591 +1,341 @@
 <!DOCTYPE html>
 <html lang="sd" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>زرعي ۽ زمين حساب ايپ</title>
-    <meta name="theme-color" content="#1b5e20">
-    
-    <!-- بلٽ-ان ايپ آئڪون (جيڪو هر موبائيل تي نظر ايندو) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%231b5e20'/%3E%3Cpath d='M256 96c-60 80-120 140-120 220 0 66 54 120 120 120s120-54 120-120c0-80-60-140-120-220z' fill='%2381c784'/%3E%3Cpath d='M256 160v240M256 240l-50-40M256 300l50-40' stroke='%231b5e20' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%231b5e20'/%3E%3Cpath d='M256 96c-60 80-120 140-120 220 0 66 54 120 120 120s120-54 120-120c0-80-60-140-120-220z' fill='%2381c784'/%3E%3C/svg%3E">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مدينه زرعي فارم • Madina Farm</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root{--green:#176b3a;--dark:#104b2a;--pale:#eaf5ed;--bg:#f4f7f4;--ink:#17251b;--muted:#68766c;--line:#dce6de}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Arabic",sans-serif}
+    header{background:linear-gradient(135deg,var(--dark),#279653);color:white;padding:20px 16px;border-radius:0 0 22px 22px}
+    .brand{font-size:21px;font-weight:800}.tag{font-size:13px;margin-top:4px;opacity:.92}
+    main{max-width:760px;margin:auto;padding:16px 13px 104px}
+    nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:1000}
+    nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+    nav button b{font-size:18px}nav button.active{color:var(--green);font-weight:800}
+    h2{font-size:19px;margin:6px 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.55}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .tile,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 2px 8px #173b1b08;margin-bottom:12px}
+    .tile{min-height:108px;text-align:right;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:center;margin-bottom:0}
+    .tile-wide{grid-column:span 2}
+    .tile .ico{font-size:25px}.tile strong{display:block;margin-top:6px;font-size:15px}.tile small{color:var(--muted);margin-top:2px}
+    button{cursor:pointer;font:inherit}
+    .primary,.secondary,.danger{border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.3;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+    .primary{background:var(--green);color:white;border:0}
+    .secondary{background:var(--pale);color:var(--dark);border:1px solid #cce2d1}
+    .danger{background:#fff0ee;color:#a62c20;border:1px solid #f3d0cc}
+    input,select,textarea{width:100%;padding:10px;border:1px solid #cbd8ce;border-radius:10px;background:white;font:inherit;margin:4px 0 10px}
+    textarea{min-height:76px;resize:vertical}
+    label{font-size:13px;font-weight:700;display:block}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:120px}
+    .hidden{display:none!important}.stat{font-size:22px;font-weight:800;color:var(--green)}
+    .note{background:#fff8df;border:1px solid #f1df9b;padding:11px;border-radius:11px;font-size:12px;line-height:1.6}
+    .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .record{padding:10px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+    .kpi-box{background:#f0f7f1;border:1px solid #d6e7d9;border-radius:12px;padding:10px;text-align:center}
+    .net-badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-right:6px}
+    .net-on{background:#dcfce7;color:#166534}.net-off{background:#fee2e2;color:#991b1b}
+    .info-box{background:#f8fbf9;border:1px solid var(--line);border-right:4px solid var(--green);border-radius:12px;padding:12px;margin-bottom:10px}
+    .info-box h3{margin:0 0 6px;font-size:15px;color:var(--dark)}
 
-    <style>
-        :root {
-            --primary: #1b5e20;
-            --primary-light: #2e7d32;
-            --accent: #fbc02d;
-            --bg: #f1f8e9;
-            --card: #ffffff;
-            --text: #1c2833;
-        }
-
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg);
-            color: var(--text);
-            padding-bottom: 70px;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: white;
-            padding: 18px 15px;
-            text-align: center;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 22px;
-        }
-
-        .status-bar {
-            font-size: 12px;
-            margin-top: 5px;
-            background: rgba(0,0,0,0.2);
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 12px;
-        }
-
-        .container {
-            padding: 15px;
-            max-width: 600px;
-            margin: auto;
-        }
-
-        /* مينيو بٽڻ */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .menu-btn {
-            background: var(--card);
-            border: 2px solid var(--primary-light);
-            border-radius: 14px;
-            padding: 18px 10px;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
-            transition: transform 0.15s, background 0.2s;
-        }
-
-        .menu-btn:active {
-            transform: scale(0.96);
-            background: #e8f5e9;
-        }
-
-        .menu-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .menu-icon {
-            font-size: 32px;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .menu-title {
-            font-size: 16px;
-            font-weight: bold;
-        }
-
-        /* سيڪشن ڪارڊ */
-        .section {
-            display: none;
-            background: var(--card);
-            padding: 18px;
-            border-radius: 14px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            animation: fadeIn 0.25s ease;
-        }
-
-        .section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h2 {
-            color: var(--primary);
-            margin-top: 0;
-            border-bottom: 2px solid #e8f5e9;
-            padding-bottom: 8px;
-            font-size: 20px;
-        }
-
-        label {
-            display: block;
-            margin-top: 12px;
-            font-weight: bold;
-            font-size: 15px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            margin-top: 5px;
-            border: 1.5px solid #ccc;
-            border-radius: 8px;
-            font-size: 16px;
-            background: #fafafa;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--primary);
-            outline: none;
-            background: #fff;
-        }
-
-        .btn-action {
-            width: 100%;
-            padding: 14px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: bold;
-            margin-top: 15px;
-            cursor: pointer;
-        }
-
-        .btn-action:active {
-            background: #144417;
-        }
-
-        .btn-danger {
-            background: #c62828;
-            padding: 6px 12px;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        /* زمين حساب لسٽ */
-        .record-card {
-            background: #f9fbe7;
-            border-right: 5px solid var(--primary);
-            padding: 12px;
-            margin-top: 12px;
-            border-radius: 8px;
-            position: relative;
-        }
-
-        .record-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: bold;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-
-        /* موسم ڪارڊ */
-        .weather-box {
-            background: linear-gradient(135deg, #0277bd, #00acc1);
-            color: white;
-            padding: 18px;
-            border-radius: 12px;
-            text-align: center;
-            margin-top: 12px;
-        }
-
-        /* فصل ۽ ڪتاب ڪارڊ */
-        .info-card {
-            background: #f5f5f5;
-            padding: 14px;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            border-right: 4px solid var(--accent);
-        }
-
-        .info-card h3 {
-            margin: 0 0 6px 0;
-            color: var(--primary);
-        }
-
-        /* هيٺيون اپڊيٽ بار */
-        .update-footer {
-            margin-top: 25px;
-            text-align: center;
-            padding: 15px;
-            background: #e8f5e9;
-            border-radius: 12px;
-            border: 1px dashed var(--primary);
-        }
-
-        .btn-update {
-            background: #ef6c00;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-    </style>
+    /* فل اسڪرين زمين ماپ */
+    section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#1b2a20;z-index:3000;overflow:hidden;touch-action:none}
+    body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
+    #mapStage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;transform-origin:50% 50%;transition:transform .05s linear;background:radial-gradient(circle at center,#243b2b 0%,#142219 100%)}
+    #map{position:absolute;inset:-25%;width:150%;height:150%;z-index:1}
+    .offline-grid-overlay{position:absolute;inset:-25%;width:150%;height:150%;z-index:2;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,0.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.09) 1px,transparent 1px);background-size:48px 48px}
+    #offlineCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+    .leaflet-control-attribution{display:none!important}
+    .map-crosshair{position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);z-index:500;pointer-events:none}
+    .map-crosshair::before,.map-crosshair::after{content:'';position:absolute;background:#ff2e2e}
+    .map-crosshair::before{top:21px;left:0;width:44px;height:2px}
+    .map-crosshair::after{left:21px;top:0;width:2px;height:44px}
+    .gis-top-hud{position:absolute;top:10px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+    .gis-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+    .hud-pill-btn{pointer-events:auto;background:rgba(18,26,21,0.92);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:800;min-height:42px}
+    .hud-result-card{pointer-events:auto;background:rgba(255,255,255,0.96);color:#111;border-radius:14px;padding:6px 12px;text-align:center;flex:1;max-width:295px;cursor:pointer}
+    .hud-area-main{font-size:15px;font-weight:900;color:#104b2a}
+    .hud-dist-sub{font-size:11.5px;font-weight:700;color:#333}
+    .gis-search-bar{pointer-events:auto;display:flex;gap:6px;background:rgba(255,255,255,0.95);padding:5px 8px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+    .gis-search-bar input{margin:0;padding:6px 8px;border:0;background:transparent;font-size:13px;min-height:34px}
+    .gis-search-bar button{min-height:34px;padding:6px 10px;border-radius:9px;border:0;background:var(--green);color:#fff;font-weight:800;font-size:12px}
+    .compass-btn{pointer-events:auto;position:fixed;top:116px;left:10px;z-index:1002;width:44px;height:44px;border-radius:50%;background:rgba(25,30,27,0.9);color:#fff;border:2px solid rgba(255,255,255,0.4);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center}
+    .gis-side-left,.gis-side-right{position:fixed;top:168px;z-index:1000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+    .gis-side-left{left:10px}.gis-side-right{right:10px}
+    .side-tool{pointer-events:auto;width:54px;height:50px;background:rgba(255,255,255,0.93);border:1px solid rgba(0,0,0,0.2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#17251b;font-size:10px;font-weight:800}
+    .side-tool.selected{background:#176b3a;color:#fff}
+    .gis-bottom-hud{position:fixed;bottom:14px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+    .gis-coords-strip{background:rgba(15,20,17,0.9);color:#fff;padding:5px 12px;border-radius:20px;font-size:11px;margin-bottom:8px;direction:ltr;text-align:center}
+    .gis-bottom-row{width:100%;max-width:470px;display:flex;align-items:center;justify-content:space-between;gap:5px;pointer-events:auto}
+    .mini-act-btn{background:rgba(255,255,255,0.95);color:#17251b;border:1px solid rgba(0,0,0,0.2);border-radius:12px;padding:9px 9px;font-size:11.5px;font-weight:800;min-height:44px}
+    .big-plus-btn{width:62px;height:62px;border-radius:50%;background:#16a34a;color:#fff;border:4px solid #fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center}
+    .gis-drawer{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:flex-end;justify-content:center}
+    .gis-drawer.open{display:flex}
+    .gis-drawer-card{background:var(--bg);width:100%;max-width:680px;max-height:85dvh;border-radius:22px 22px 0 0;padding:14px 14px 28px;overflow-y:auto}
+    .side-row{padding:7px 2px;border-bottom:1px solid #dce6de;font-size:13px}.side-row b{color:#176b3a}
+    .side-dist-pill{background:rgba(17,24,20,.9);color:#fde047;padding:2px 7px;border-radius:8px;font-size:11px;font-weight:800;white-space:nowrap;transform:translate(-50%,-50%)}
+    .area-center-pill{background:rgba(23,107,58,.95);color:#fff;padding:4px 9px;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap;transform:translate(-50%,-50%)}
+    .pt-num-badge{width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;border:2px solid #fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+    .pt-num-badge.active-pt{background:#eab308;color:#111}
+    .mid-add-dot{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #176b3a}
+  </style>
 </head>
 <body>
+  <header>
+    <div class="brand">🌱 مدينه زرعي فارم • Madina Farm <span id="netStatusBadge" class="net-badge net-on">آن لائن</span></div>
+    <div class="tag">زمين جي ماپ • GPS سيٽلائيٽ نقشو • زرعي حساب ۽ رڪارڊ</div>
+  </header>
 
-<header>
-    <h1>🌾 زرعي ۽ زمين حساب ايپ</h1>
-    <div class="status-bar" id="netStatus">🟢 آن لائن / آف لائن تيار</div>
-</header>
+  <main>
+    <!-- گهر -->
+    <section id="home">
+      <div class="panel">
+        <h2>ڀليڪار هاري ڀائرو!</h2>
+        <div class="muted">اڄ جي تاريخ: <b id="today">---</b></div>
+        <p class="muted" style="margin-bottom:0">سمورو ڊيٽا هن موبائل ۾ آف لائن به محفوظ رهندو.</p>
+      </div>
+      <div class="grid">
+        <button type="button" class="tile" onclick="show('land')"><span class="ico">📐</span><strong>زمين جي ماپ</strong><small>GPS + سيٽلائيٽ نقشو</small></button>
+        <button type="button" class="tile" onclick="show('records')"><span class="ico">📒</span><strong>زمين جو رڪارڊ</strong><small>کاتو، سروي، بلاڪ</small></button>
+        <button type="button" class="tile" onclick="show('finance')"><span class="ico">💰</span><strong>خرچ ۽ آمدني</strong><small>فصل ۽ حساب ڪتاب</small></button>
+        <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong>موسم</strong><small>علائقائي موسمي حال</small></button>
+        <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong>پاڻي جو وارو</strong><small>وٽ/شاخ ۽ شيڊول</small></button>
+        <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوکڻ ۽ سار سنڀال</small></button>
+        <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ ۽ زرعي گائيڊ</small></button>
+        <button type="button" class="tile" onclick="show('calc')"><span class="ico">🧮</span><strong>ڪيلڪوليٽر ۽ بيڪ اپ</strong><small>حساب ۽ ڊيٽا محفوظ</small></button>
+      </div>
+      <div class="note" style="margin-top:12px">
+        توهان جا محفوظ ڪيل رڪارڊ هن موبائل جي ايپ ۾ رهندا. ايپ ختم ڪرڻ يا موبائل جو ڊيٽا صاف ڪرڻ کان اڳ بيڪ اپ ضرور ڊائونلوڊ ڪريو.
+      </div>
+    </section>
 
-<div class="container">
+    <!-- فل اسڪرين زمين ماپ -->
+    <section id="land" class="hidden">
+      <div id="mapStage">
+        <div id="map"></div>
+        <div class="offline-grid-overlay"></div>
+        <canvas id="offlineCanvas"></canvas>
+      </div>
+      <div class="map-crosshair"></div>
 
-    <!-- مکيه مينيو (مرچ ريٽ ۽ پوسٽر ختم ٿيل) -->
-    <div class="menu-grid">
-        <div class="menu-btn active" onclick="openTab('landTab', this)">
-            <span class="menu-icon">📐</span>
-            <span class="menu-title">زمين جو حساب</span>
+      <div class="gis-top-hud">
+        <div class="gis-top-row">
+          <button type="button" class="hud-pill-btn" onclick="show('home')">⬅ گهر</button>
+          <div class="hud-result-card" onclick="openLandDrawer()">
+            <div class="hud-area-main" id="hudAreaMain">0.000 Acre • 0.00 gn</div>
+            <div class="hud-dist-sub">پوائنٽس: <span id="pointcount">0</span> • ڊيگهه: <span id="hudPerim">0.0 ft</span> • Az: <span id="hudAzimuth">--°</span></div>
+          </div>
+          <button type="button" class="hud-pill-btn" onclick="openLandDrawer()">💾 محفوظ</button>
         </div>
-        <div class="menu-btn" onclick="openTab('weatherTab', this)">
-            <span class="menu-icon">⛅</span>
-            <span class="menu-title">ايڪيوريٽ موسم</span>
+        <div class="gis-search-bar">
+          <input type="text" id="placeSearchInput" placeholder="جاءِ يا Lat,Lon لکو (مثال: 24.3123,68.1684)" />
+          <button type="button" onclick="searchPlace()">🔍 ڳوليو</button>
         </div>
-        <div class="menu-btn" onclick="openTab('cropTab', this)">
-            <span class="menu-icon">🌱</span>
-            <span class="menu-title">فصل پوکڻ جو طريقو</span>
+      </div>
+
+      <button type="button" id="compassResetBtn" class="compass-btn" onclick="resetRotation()">🧭</button>
+
+      <div class="gis-side-left">
+        <button type="button" id="modeField" class="side-tool selected" onclick="setMode('field')"><span>⬠</span><span>رقبو</span></button>
+        <button type="button" id="modeDist" class="side-tool" onclick="setMode('distance')"><span>📏</span><span>ڊيگهه</span></button>
+        <button type="button" id="tapToggleBtn" class="side-tool selected" onclick="toggleTapAdd()"><span>👆</span><span id="tapLabel">ٽچ: آن</span></button>
+      </div>
+
+      <div class="gis-side-right">
+        <button type="button" class="side-tool" onclick="addGPS()"><span>🎯</span><span>منهنجي جاءِ</span></button>
+        <button type="button" class="side-tool" onclick="toggleLayerType()"><span>🛰️</span><span id="layerLabel">سيٽلائيٽ</span></button>
+        <button type="button" class="side-tool" onclick="rotateBy(15)"><span>↻</span><span id="rotLabel">0°</span></button>
+        <button type="button" class="side-tool" onclick="zoomStep(1)"><span>➕</span><span>زوم +</span></button>
+        <button type="button" class="side-tool" onclick="zoomStep(-1)"><span>➖</span><span>زوم -</span></button>
+      </div>
+
+      <div class="gis-bottom-hud">
+        <div class="gis-coords-strip" id="activeCoordText">Lat: 24.312300 | Lon: 68.168400 | Azimuth: --° | Angle: --°</div>
+        <div class="gis-bottom-row">
+          <button type="button" class="mini-act-btn" onclick="undoPoint()">↶ پوئتي</button>
+          <button type="button" class="mini-act-btn" onclick="addGPS()">📡 GPS +</button>
+          <button type="button" class="big-plus-btn" onclick="addCenterPoint()">+</button>
+          <button type="button" class="mini-act-btn" onclick="openLandDrawer()">📋 تفصيل</button>
+          <button type="button" class="mini-act-btn" onclick="clearPoints()">🗑️ صاف</button>
         </div>
-        <div class="menu-btn" onclick="openTab('booksTab', this)">
-            <span class="menu-icon">📚</span>
-            <span class="menu-title">زرعي ڪتاب</span>
+      </div>
+
+      <div id="landDrawer" class="gis-drawer" onclick="if(event.target===this)closeLandDrawer()">
+        <div class="gis-drawer-card">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h2 style="margin:0">📋 زمين جو تفصيل، يونٽ ۽ محفوظ ڪرڻ</h2>
+            <button type="button" class="secondary" onclick="closeLandDrawer()">✕ بند</button>
+          </div>
+          <div class="muted" id="gpsstatus" style="margin-bottom:8px">تيار • آف لائن موڊ ۾ به GPS، پين، روٽيشن ۽ پوائنٽس ڪم ڪن ٿا</div>
+
+          <div class="formgrid">
+            <div>
+              <label>رقبي جو يونٽ</label>
+              <select id="areaUnitSelect" onchange="redraw()">
+                <option value="acre">ايڪڙ (Acre)</option>
+                <option value="ghunta">گهنٽا (Ghunta)</option>
+                <option value="sqft">چورس فوٽ (Sq.ft)</option>
+                <option value="sqm">چورس ميٽر (Sq.m)</option>
+              </select>
+            </div>
+            <div>
+              <label>ڊيگهه جو يونٽ</label>
+              <select id="distUnitSelect" onchange="redraw()">
+                <option value="ft">فوٽ (187.3 ft)</option>
+                <option value="ftin">فوٽ-انچ (187' 4")</option>
+                <option value="m">ميٽر (Meter)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box"><small>ايڪڙ</small><div class="stat" id="acres">0.000</div></div>
+            <div class="kpi-box"><small>گهنٽا</small><div class="stat" id="ghuntas">0.00</div></div>
+            <div class="kpi-box"><small>چورس فوٽ</small><div class="stat" id="sqft">0</div></div>
+          </div>
+
+          <div class="panel" style="margin-top:10px">
+            <label>هر لڪير / پاسي جي ماپ ۽ Azimuth</label>
+            <div id="sideMeasurementsList" class="muted">پوائنٽس لڳائڻ سان هر پاسي جي ماپ ۽ Azimuth هتي نظر ايندي.</div>
+          </div>
+
+          <div class="panel">
+            <label>زمين جو نالو</label>
+            <input type="text" id="plotname" placeholder="مثال: ڏکڻ وارو ٽڪر" />
+            <div class="formgrid">
+              <div><label>کاتو نمبر</label><input type="text" id="plotkhat" /></div>
+              <div><label>سروي نمبر</label><input type="text" id="plotsurvey" /></div>
+            </div>
+            <label>بلاڪ نمبر</label>
+            <input type="text" id="plotblock" />
+            <div class="row">
+              <button type="button" class="primary" onclick="savePlot()">💾 محفوظ ڪريو</button>
+              <button type="button" class="secondary" onclick="exportKML()">KML ڊائونلوڊ</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <label>محفوظ ڪيل زمينون</label>
+            <div id="plots">اڃا ڪا زمين محفوظ ناهي.</div>
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <!-- 1. زمين جو حساب سيڪشن (مستقل اسٽوريج سان) -->
-    <div id="landTab" class="section active">
-        <h2>📐 زمين جو حساب ڪتاب (مستقل سيو)</h2>
-        
-        <label>کاتي دار / زمين جو نالو:</label>
-        <input type="text" id="landName" placeholder="مثال: سروي نمبر 45 / محمد حسن">
+    <!-- کاتو ۽ زمين جو رڪارڊ -->
+    <section id="records" class="hidden">
+      <div class="panel">
+        <h2>📒 کاتي ۽ زمين جو رڪارڊ</h2>
+        <label>زمين چونڊيو</label>
+        <select id="recordplot"><option value="">-- پلاٽ چونڊيو --</option></select>
+        <div class="formgrid">
+          <div><label>کاتو نمبر</label><input type="text" id="recKhat" /></div>
+          <div><label>سروي نمبر</label><input type="text" id="recSurvey" /></div>
+          <div><label>بلاڪ نمبر</label><input type="text" id="recBlock" /></div>
+          <div><label>مالڪ / هاري</label><input type="text" id="recOwner" /></div>
+        </div>
+        <button type="button" class="primary" onclick="saveRecord()">رڪارڊ محفوظ ڪريو</button>
+      </div>
+      <div class="panel">
+        <div id="recordlist">ڪو رڪارڊ ناهي.</div>
+      </div>
+    </section>
 
-        <label>ايڪڙ (Acres):</label>
-        <input type="number" id="acres" placeholder="0" min="0">
+    <!-- خرچ ۽ آمدني -->
+    <section id="finance" class="hidden">
+      <div class="panel">
+        <h2>💰 خرچ ۽ آمدني</h2>
+        <label>فصل</label>
+        <input type="text" id="cropName" placeholder="مثال: ساريون، ڪڻڪ، ڪمند" />
+        <div class="formgrid">
+          <div>
+            <label>قسم</label>
+            <select id="cropType">
+              <option value="expense">خرچ</option>
+              <option value="income">آمدني</option>
+            </select>
+          </div>
+          <div><label>رقم (رپيا)</label><input type="number" id="cropAmount" placeholder="0" /></div>
+        </div>
+        <label>تفصيل</label>
+        <input type="text" id="cropNote" placeholder="مثال: ڀاڻ، پاڻي، واڍي" />
+        <button type="button" class="primary" onclick="addFinance()">حساب شامل ڪريو</button>
+      </div>
+      <div class="panel">
+        <div id="financeList"></div>
+      </div>
+    </section>
 
-        <label>گهنٽا (Ghuntas - 1 ايڪڙ = 40 گهنٽا):</label>
-        <input type="number" id="ghuntas" placeholder="0" min="0" max="39">
-
-        <label>في ايڪڙ اگهه يا خرچ (رپيا):</label>
-        <input type="number" id="ratePerAcre" placeholder="مثال: 50000">
-
-        <label>وڌيڪ تفصيل (چوڪڙي / ديھ):</label>
-        <input type="text" id="landNote" placeholder="مثال: ديھ وارائي، چوڪڙي نمبر 4">
-
-        <button class="btn-action" onclick="saveLandRecord()">💾 حساب پڪو سيو ڪريو</button>
-
-        <div id="landList" style="margin-top: 20px;"></div>
-    </div>
-
-    <!-- 2. ايڪيوريٽ موسم جو حال -->
-    <div id="weatherTab" class="section">
-        <h2>⛅ ايڪيوريٽ موسم جو حال</h2>
-        <label>پنهنجو شهر يا تعلقو چونڊيو:</label>
-        <select id="citySelect" onchange="fetchWeather()">
-            <option value="24.3539,68.2672">جاتي (Jati)</option>
-            <option value="24.6008,68.0719">سجاول (Sujawal)</option>
-            <option value="24.7461,67.9243">ٺٽو (Thatta)</option>
-            <option value="24.6558,68.8383">بدين (Badin)</option>
-            <option value="24.6392,68.5419">گولاڙچي (Golarchi)</option>
-            <option value="25.3960,68.3578">حيدرآباد (Hyderabad)</option>
+    <!-- موسم -->
+    <section id="weather" class="hidden">
+      <div class="panel">
+        <h2>⛅ موسم جو حال</h2>
+        <label>علائقو چونڊيو</label>
+        <select id="weatherArea" onchange="loadWeather()">
+          <option value="24.3539,68.2672|جاتي (Jati)">جاتي (Jati)</option>
+          <option value="24.6008,68.0719|سجاول (Sujawal)">سجاول (Sujawal)</option>
+          <option value="24.6392,68.5419|گولاڙچي (Golarchi)">گولاڙچي (Golarchi)</option>
+          <option value="24.6558,68.8383|بدين (Badin)">بدين (Badin)</option>
+          <option value="25.3960,68.3578|حيدرآباد (Hyderabad)">حيدرآباد (Hyderabad)</option>
         </select>
-
-        <div id="weatherResult" class="weather-box">
-            موسم جي ڄاڻ لوڊ ٿي رهي آهي...
+        <div class="row">
+          <button type="button" class="primary" onclick="loadWeather()">🔄 موسم چيڪ ڪريو</button>
         </div>
-        <button class="btn-action" onclick="fetchWeather()">🔄 تازو موسم چيڪ ڪريو</button>
-    </div>
+        <div id="weatherBox" class="info-box" style="margin-top:12px">موسم جي ڄاڻ لوڊ ٿي رهي آهي...</div>
+      </div>
+    </section>
 
-    <!-- 3. فصل پوکڻ جو طريقو -->
-    <div id="cropTab" class="section">
-        <h2>🌱 فصل پوکڻ جو جديد طريقو</h2>
-        
-        <div class="info-card">
-            <h3>🌾 ساريون (چانور - Rice)</h3>
-            <p><b>پوکڻ جو وقت:</b> مئي کان جولاءِ تائين ٻيجارو تيار ڪجي.<br>
-            <b>زمين جي تياري:</b> ٻه کان ٽي هر ڏئي زمين کي هموار ڪري پاڻي بيهارجي.<br>
-            <b>ڀاڻ:</b> پوک وقت 1 ٻوري ڊي اي پي (DAP) ۽ 25 ڏينهن بعد يوريا استعمال ڪجي.</p>
+    <!-- پاڻي جو وارو -->
+    <section id="water" class="hidden">
+      <div class="panel">
+        <h2>💧 پاڻي جو وارو</h2>
+        <div class="formgrid">
+          <div><label>شاخ / واهه / نالو</label><input type="text" id="waterCanal" placeholder="مثال: وارائي شاخ" /></div>
+          <div><label>ڏينهن / تاريخ</label><input type="text" id="waterDay" placeholder="مثال: سومر / 12 تاريخ" /></div>
+          <div><label>وقت / ڪلاڪ</label><input type="text" id="waterTime" placeholder="مثال: صبح 6:00 کان 10:00" /></div>
+          <div><label>زمين / پلاٽ</label><input type="text" id="waterPlot" placeholder="مثال: اتر وارو ٽڪر" /></div>
         </div>
+        <label>نوٽ</label>
+        <input type="text" id="waterNote" placeholder="مثال: موري صاف ڪرڻي آهي" />
+        <button type="button" class="primary" onclick="addWaterTurn()">وارو محفوظ ڪريو</button>
+      </div>
+      <div class="panel">
+        <label>محفوظ ٿيل وارا</label>
+        <div id="waterList">اڃا ڪو وارو محفوظ ناهي.</div>
+      </div>
+    </section>
 
-        <div class="info-card">
-            <h3>🌿 ڪڻڪ (Wheat)</h3>
-            <p><b>پوکڻ جو وقت:</b> 1 نومبر کان 25 نومبر تائين بهترين وقت آهي.<br>
-            <b>ٻج جو مقدار:</b> 40 کان 50 ڪلو في ايڪڙ.<br>
-            <b>پاڻي:</b> پهريون پاڻي پوکڻ جي 21 ڏينهن بعد لازمي ڏجي.</p>
+    <!-- فصلن جي رهنمائي -->
+    <section id="crops" class="hidden">
+      <div class="panel">
+        <h2>🌱 فصلن جي رهنمائي</h2>
+        <div class="info-box">
+          <h3>🌾 ساريون (چانور)</h3>
+          <div class="muted">ٻيجاري جي عمر ۽ ٻني جي همواري تي خاص ڌيان ڏيو؛ ضرورت مطابق ڀاڻ ۽ پاڻي جو انتظام رکو.</div>
         </div>
-
-        <div class="info-card">
-            <h3>🎋 ڪمند (Sugarcane)</h3>
-            <p><b>پوکڻ جو وقت:</b> فيبروري کان مارچ (بهاريه) ۽ سيپٽمبر کان آڪٽوبر (خريفي).<br>
-            <b>قطارن جو فاصلو:</b> 3 کان 4 فوٽ رکو ته جيئن هوا ۽ روشني پوري ملي.</p>
+        <div class="info-box">
+          <h3>🌿 ڪڻڪ</h3>
+          <div class="muted">نومبر ۾ پوک ڪرڻ سان پيداوار بهتر رهي ٿي؛ پهرين پاڻي کان اڳ ٻني جي حالت ڏسي وٺو.</div>
         </div>
-
-        <div class="info-card">
-            <h3>🍅 ٽماٽا ۽ سبزيون</h3>
-            <p><b>طريقو:</b> پٽڙين (Ridges) تي پوک ڪجي ته جيئن پاڻي پاڙن کي سڌو نقصان نه پهچائي.</p>
+        <div class="info-box">
+          <h3>🎋 ڪمند</h3>
+          <div class="muted">صحت مند ٻج چونڊيو، قطارن جو فاصلو رکو ۽ وقت سر گوڊي/ڀاڻ ڏيو.</div>
         </div>
-    </div>
-
-    <!-- 4. ڪتاب سيڪشن -->
-    <div id="booksTab" class="section">
-        <h2>📚 زرعي ۽ زمينداري ڪتاب</h2>
-        
-        <div class="info-card">
-            <h3>📖 1. زمين جي ماپ ۽ ايڪڙ گهنٽا گائيڊ</h3>
-            <p>• 1 ايڪڙ = 40 گهنٽا<br>
-            • 1 گهنٽو = 1089 چورس فوٽ (33 × 33 فوٽ)<br>
-            • 1 جريب = 20 گهنٽا (اڌ ايڪڙ)<br>
-            • 1 چوڪڙي = 16 ايڪڙ (عام سرڪاري بلاڪ)</p>
+        <div class="info-box">
+          <h3>🌻 سرنهن ۽ ٻيا فصل</h3>
+          <div class="muted">زمين جي نمي، قطارن جي فاصلي ۽ وقت سر سار سنڀال سان فصل جي صحت بهتر رهي ٿي.</div>
         </div>
+      </div>
+    </section>
 
-        <div class="info-card">
-            <h3>📖 2. سنڌ جي فصلن جون بيماريون ۽ علاج</h3>
-            <p>فصلن جي پنن تي پيلا داغ يا جيتن جي حملي وقت نيم جو تيل (Neem Oil) يا زرعي ماهر جي صلاح سان اسپري ڪجي. ڪلراٺي زمين جي سڌاري لاءِ جپسم (Gypsum) استعمال ڪجي.</p>
-        </div>
-
-        <div class="info-card">
-            <h3>📖 3. جديد آبپاشي ۽ پاڻي جي بچت</h3>
-            <p>ليزر لينڊ ليولنگ (Laser Leveling) ذريعي زمين سنئين ڪرڻ سان 30 سيڪڙو پاڻي جي بچت ۽ پيداوار ۾ اضافو ٿئي ٿو.</p>
-        </div>
-    </div>
-
-    <!-- ايپ اپڊيٽ ڪرڻ جو آپشن -->
-    <div class="update-footer">
-        <p style="margin: 0 0 10px 0; font-size: 14px;">ايپ ورجن: <b>v2.0 (مستقل سيو ۽ آف لائن)</b></p>
-        <button class="btn-update" onclick="updateApp()">🔄 ايپ اپڊيٽ ڪريو (Update App)</button>
-    </div>
-
-</div>
-
-<script>
-    // 1. ٽيب تبديل ڪرڻ جو فنڪشن (مڪمل محفوظ)
-    function openTab(tabId, btnElement) {
-        try {
-            var sections = document.querySelectorAll('.section');
-            for (var i = 0; i < sections.length; i++) {
-                sections[i].classList.remove('active');
-            }
-            var buttons = document.querySelectorAll('.menu-btn');
-            for (var j = 0; j < buttons.length; j++) {
-                buttons[j].classList.remove('active');
-            }
-            document.getElementById(tabId).classList.add('active');
-            if (btnElement) {
-                btnElement.classList.add('active');
-            }
-            if (tabId === 'weatherTab') {
-                fetchWeather();
-            }
-        } catch (e) {
-            console.error("Tab Error:", e);
-        }
-    }
-
-    // 2. زمين جو حساب سيو ڪرڻ (مستقل LocalStorage سان)
-    const STORAGE_KEY = 'sindh_zameen_records_v1';
-
-    function saveLandRecord() {
-        var name = document.getElementById('landName').value.trim();
-        var acres = parseFloat(document.getElementById('acres').value) || 0;
-        var ghuntas = parseFloat(document.getElementById('ghuntas').value) || 0;
-        var rate = parseFloat(document.getElementById('ratePerAcre').value) || 0;
-        var note = document.getElementById('landNote').value.trim();
-
-        if (!name && acres === 0 && ghuntas === 0) {
-            alert("مهرباني ڪري زمين جو نالو يا ايڪڙ/گهنٽا لکو!");
-            return;
-        }
-
-        // ڪل ايڪڙن ۾ تبديلي (1 ايڪڙ = 40 گهنٽا)
-        var totalAcres = acres + (ghuntas / 40);
-        var totalAmount = Math.round(totalAcres * rate);
-        var dateStr = new Date().toLocaleDateString('sd-PK');
-
-        var record = {
-            id: Date.now(),
-            name: name || "بغير نالي زمين",
-            acres: acres,
-            ghuntas: ghuntas,
-            totalAcres: totalAcres.toFixed(3),
-            rate: rate,
-            totalAmount: totalAmount,
-            note: note,
-            date: dateStr
-        };
-
-        var existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        existing.unshift(record);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
-
-        // ان پٽ صاف ڪرڻ
-        document.getElementById('landName').value = "";
-        document.getElementById('acres').value = "";
-        document.getElementById('ghuntas').value = "";
-        document.getElementById('ratePerAcre').value = "";
-        document.getElementById('landNote').value = "";
-
-        renderLandRecords();
-        alert("✅ زمين جو حساب مستقل سيو ٿي ويو آهي!");
-    }
-
-    function renderLandRecords() {
-        var listDiv = document.getElementById('landList');
-        var records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-
-        if (records.length === 0) {
-            listDiv.innerHTML = "<p style='text-align:center; color:#666;'>اڃا تائين ڪو به حساب سيو ٿيل ناهي.</p>";
-            return;
-        }
-
-        var html = "<h3>📋 سيو ٿيل حساب ڪتاب (" + records.length + ")</h3>";
-        for (var i = 0; i < records.length; i++) {
-            var r = records[i];
-            html += `
-                <div class="record-card">
-                    <div class="record-header">
-                        <span>📌 ${r.name}</span>
-                        <button class="btn-danger" onclick="deleteRecord(${r.id})">ڊاهيو</button>
-                    </div>
-                    <div><b>ماپ:</b> ${r.acres} ايڪڙ، ${r.ghuntas} گهنٽا (ڪل: ${r.totalAcres} ايڪڙ)</div>
-                    <div><b>في ايڪڙ ريٽ:</b> ${r.rate.toLocaleString()} رپيا</div>
-                    <div style="color:#1b5e20; font-size:17px; margin-top:4px;"><b>ڪل رقم: ${r.totalAmount.toLocaleString()} رپيا</b></div>
-                    ${r.note ? `<div style="font-size:13px; color:#555; margin-top:4px;">تفصيل: ${r.note}</div>` : ''}
-                    <div style="font-size:11px; color:#888; margin-top:5px;">تاريخ: ${r.date}</div>
-                </div>
-            `;
-        }
-        listDiv.innerHTML = html;
-    }
-
-    function deleteRecord(id) {
-        if (confirm("ڇا توهان پڪ هن حساب کي ختم ڪرڻ چاهيو ٿا؟")) {
-            var records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            records = records.filter(function(item) { return item.id !== id; });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-            renderLandRecords();
-        }
-    }
-
-    // 3. ايڪيوريٽ موسم (Open-Meteo مفت ۽ تيز API + آف لائن بيڪ اپ)
-    function fetchWeather() {
-        var coords = document.getElementById('citySelect').value.split(',');
-        var lat = coords[0];
-        var lon = coords[1];
-        var box = document.getElementById('weatherResult');
-
-        if (!navigator.onLine) {
-            var cached = localStorage.getItem('last_weather');
-            if (cached) {
-                box.innerHTML = cached + "<br><small>(آف لائن محفوظ ٿيل موسم)</small>";
-            } else {
-                box.innerHTML = "📵 انٽرنيٽ بند آهي. تازو موسم ڏسڻ لاءِ نيٽ آن ڪريو.";
-            }
-            return;
-        }
-
-        box.innerHTML = "⏳ موسم جي ڄاڻ حاصل ٿي رهي آهي...";
-
-        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`)
-            .then(res => res.json())
-            .then(data => {
-                var w = data.current_weather;
-                var temp = w.temperature;
-                var wind = w.windspeed;
-                var html = `
-                    <div style="font-size:36px; font-weight:bold;">🌡️ ${temp}°C</div>
-                    <div style="font-size:16px; margin-top:6px;">💨 هوا جي رفتار: ${wind} km/h</div>
-                    <div style="font-size:13px; margin-top:8px; opacity:0.9;">تازو اپڊيٽ ٿيل لائيو موسم</div>
-                `;
-                box.innerHTML = html;
-                localStorage.setItem('last_weather', html);
-            })
-            .catch(() => {
-                box.innerHTML = "⚠️ موسم لوڊ نه ٿي سگهي، ٻيهر ڪوشش ڪريو.";
-            });
-    }
-
-    // 4. ايپ اپڊيٽ ڪرڻ جو فنڪشن (بغير ڊيٽا وڃائڻ جي)
-    function updateApp() {
-        if (confirm("ڇا توهان ايپ کي نئين ورجن تي اپڊيٽ ڪرڻ چاهيو ٿا؟ (توهان جو سيو ٿيل زمين جو حساب محفوظ رهندو)")) {
-            // صرف پراڻو ڪيش صاف ڪبو، LocalStorage محفوظ رهندو
-            if ('caches' in window) {
-                caches.keys().then(function(names) {
-                    for (let name of names) caches.delete(name);
-                });
-            }
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                    for (let registration of registrations) {
-                        registration.unregister();
-                    }
-                });
-            }
-            alert("✅ ايپ ڪاميابي سان اپڊيٽ ٿي وئي آهي!");
-            window.location.reload(true);
-        }
-    }
-
-    // 5. آف لائن هلڻ لاءِ بلٽ-ان سروس ورڪر
-    if ('serviceWorker' in navigator) {
-        const swCode = `
-            const CACHE_NAME = 'zameen-app-v2';
-            self.addEventListener('install', e => {
-                self.skipWaiting();
-                e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['./'])));
-            });
-            self.addEventListener('fetch', e => {
-                e.respondWith(
-                    caches.match(e.request).then(res => res || fetch(e.request).catch(() => caches.match('./')))
-                );
-            });
-        `;
-        const blob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(blob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
-    }
-
-    // آن لائن / آف لائن اسٽيٽس ڏيکارڻ
-    function updateOnlineStatus() {
-        var statusEl = document.getElementById('netStatus');
-        if (navigator.onLine) {
-            statusEl.innerHTML = "🟢 آن لائن (سڀ فيچر چالو)";
-        } else {
-            statusEl.innerHTML = "🟠 آف لائن موڊ (حساب ۽ ڪتاب ڪم ڪندا)";
-        }
-    }
-    window.addEventListener('online', updateOnlineStatus);
-    window.addEventListener('offline', updateOnlineStatus);
-
-    // صفحو کلڻ تي پراڻو رڪارڊ لوڊ ڪرڻ
-    window.onload = function() {
-        renderLandRecords();
-        updateOnlineStatus();
-    };
-</script>
-
-</body>
-</html>
+    <!-- ڪتاب گهر -->
+    <section id="books" class="hidden">
+      <div class="panel">
+        <h2>📚 ڪتاب گهر</h2>
+        <div class="info-box">
+          <h3>📖 زمين جي ماپ جا بنيادي يونٽ</h3>
+          <div class="muted">• 1 ايڪڙ = 40 گهنٽا<br>• 1 گهنٽو = 1,
