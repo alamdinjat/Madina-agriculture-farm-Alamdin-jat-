@@ -1,4 +1,4 @@
-const CACHE_NAME = "madina-farm-v4";
+const CACHE_NAME = "madina-farm-v9";
 
 const FILES_TO_CACHE = [
   "./",
@@ -28,7 +28,11 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
-  if (event.request.mode === "navigate") {
+  const isHtmlRequest =
+    event.request.mode === "navigate" ||
+    (event.request.headers.get("accept") || "").includes("text/html");
+
+  if (isHtmlRequest) {
     event.respondWith(
       fetch(event.request)
         .then(response => {
