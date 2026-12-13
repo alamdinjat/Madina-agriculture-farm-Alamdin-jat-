@@ -1,9 +1,9 @@
-const CACHE_NAME = "madina-farm-v3";
+const CACHE_NAME = "madina-farm-v4";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
+  "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
 ];
@@ -58,7 +58,7 @@ self.addEventListener("fetch", event => {
           }
           return response;
         })
-        .catch(() => caches.match("./index.html"));
+        .catch(() => new Response("", { status: 503, statusText: "Offline" }));
     })
   );
 });
