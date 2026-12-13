@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>مدينه زرعي فارم • Madina Farm</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#176b3a" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -47,6 +49,11 @@
     .share-line{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #d8e6dc}
     .share-line:last-child{border-bottom:0}
     .share-highlight{font-weight:800;font-size:15px;padding-top:6px;margin-top:4px;border-top:1px solid #bcd4c2}
+
+    /* موسم ريڊار باڪس */
+    .radar-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#f8fbf9}
+    #radarMap{width:100%;height:300px;border-radius:12px;overflow:hidden;border:1px solid #cbd8ce;background:#1b2a20;margin-top:8px}
+    .radar-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
 
     /* فل اسڪرين زمين ماپ */
     section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#1b2a20;z-index:3000;overflow:hidden;touch-action:none}
@@ -92,7 +99,7 @@
 </head>
 <body>
   <header>
-    <div class="brand">🌱 مدينه زرعي فارم • Madina Farm <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v1.1</span></div>
+    <div class="brand">🌱 مدينه زرعي فارم • Madina Farm <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v1.2</span></div>
     <div class="tag">زمين جي ماپ • GPS سيٽلائيٽ نقشو • زرعي حساب ۽ رڪارڊ</div>
   </header>
 
@@ -113,7 +120,7 @@
         <button type="button" class="tile" onclick="show('land')"><span class="ico">📐</span><strong>زمين جي ماپ</strong><small>GPS + آف لائن نقشو</small></button>
         <button type="button" class="tile" onclick="show('records')"><span class="ico">📒</span><strong>زمين جو رڪارڊ</strong><small>کاتو، سروي، بلاڪ</small></button>
         <button type="button" class="tile" onclick="show('finance')"><span class="ico">💰</span><strong>خرچ ۽ آمدني</strong><small>فصل ۽ حساب ڪتاب</small></button>
-        <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong>موسم</strong><small>آٽو لوڪيشن، برسات ۽ وقت</small></button>
+        <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong>موسم</strong><small>آٽو لوڪيشن، ريڊار ۽ برسات</small></button>
         <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong>پاڻي جو وارو</strong><small>وٽ/شاخ ۽ شيڊول</small></button>
         <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوکڻ ۽ سار سنڀال</small></button>
         <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ ۽ زرعي گائيڊ</small></button>
@@ -289,10 +296,11 @@
           <button type="button" class="primary" onclick="autoLocateWeather()">📍 لوڪيشن آٽو سرچ</button>
           <button type="button" class="secondary" onclick="loadWeather()">🔄 تازو موسم</button>
           <button type="button" class="secondary" onclick="toggleLiveRainView()">🌧️ لائيو برسات</button>
+          <button type="button" class="secondary" onclick="toggleRadarView()">📡 ريڊار (Radar)</button>
         </div>
 
         <label style="margin-top:10px">علائقو چونڊيو</label>
-        <select id="weatherArea" onchange="loadWeather()">
+        <select id="weatherArea" onchange="onWeatherAreaChange()">
           <option value="24.3539,68.2672|جاتي (Jati)">جاتي (Jati)</option>
           <option value="24.6008,68.0719|سجاول (Sujawal)">سجاول (Sujawal)</option>
           <option value="24.6392,68.5419|گولاڙچي (Golarchi)">گولاڙچي (Golarchi)</option>
@@ -306,6 +314,22 @@
         </div>
 
         <div id="weatherBox" class="info-box" style="margin-top:12px">موسم جي ڄاڻ لوڊ ٿي رهي آهي...</div>
+
+        <div id="radarSection" class="radar-box hidden">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <b>📡 لائيو برسات ريڊار (Radar)</b>
+            <div class="row" style="flex:0 0 auto;gap:6px">
+              <button type="button" class="secondary" style="min-height:36px;padding:6px 10px;font-size:12px" onclick="stepRadarFrame(-1)">⏪ پوئتي</button>
+              <button type="button" class="secondary" style="min-height:36px;padding:6px 10px;font-size:12px" id="radarPlayBtn" onclick="toggleRadarPlay()">⏸ روڪيو</button>
+              <button type="button" class="secondary" style="min-height:36px;padding:6px 10px;font-size:12px" onclick="stepRadarFrame(1)">اڳتي ⏩</button>
+            </div>
+          </div>
+          <div id="radarMap"></div>
+          <div class="radar-meta">
+            <span id="radarTimeLabel">فريم: --</span>
+            <span>رنگ: سائي/پيلو/ڳاڙهو = برسات جي شدت</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -479,14 +503,14 @@
       <div class="panel">
         <h2>⚙️ وڌيڪ آپشن</h2>
         <div class="grid">
-          <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong>موسم</strong><small>آٽو لوڪيشن، برسات ۽ وقت</small></button>
+          <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong>موسم</strong><small>آٽو لوڪيشن، ريڊار ۽ برسات</small></button>
           <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong>پاڻي جو وارو</strong><small>واري جو رڪارڊ</small></button>
           <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوک ۽ سار سنڀال</small></button>
           <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ ۽ گائيڊ</small></button>
           <button type="button" class="tile" onclick="show('calc')"><span class="ico">💾</span><strong>ڪيلڪوليٽر ۽ بيڪ اپ</strong><small>حساب، فصل ورهاست ۽ بيڪ اپ</small></button>
-          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>نئون ورزن لوڊ ڪريو (v1.1)</small></button>
+          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>نئون ورزن لوڊ ڪريو (v1.2)</small></button>
         </div>
-        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v1.1</b> • اپڊيٽ ڪرڻ سان توهان جو محفوظ ڪيل ڊيٽا محفوظ رهندو.</div>
+        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v1.2</b> • اپڊيٽ ڪرڻ سان توهان جو محفوظ ڪيل ڊيٽا محفوظ رهندو.</div>
       </div>
     </section>
   </main>
@@ -501,13 +525,16 @@
 
   <script>
     'use strict';
-    const APP_VERSION="v1.1";
+    const APP_VERSION="v1.2";
     const ALL_KEYS=["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_last_weather","mf_last_weather_v2"];
     let pts=[],map=null,baseTile=null,polyLayer=null,rubberLine=null,overlayGroup=null;
     let measureMode='field',tapToAdd=true,isSatellite=true,selectedIdx=-1,mapAngle=0;
     let pinchStartAngle=null,pinchStartMapAngle=0;
     let offCenter=[24.3123,68.1684],offZoom=16,offDragLast=null,offTouchMoved=false;
     let customWeatherCoords=null,showLiveRainDetail=false;
+
+    /* ريڊار (RainViewer) متغيرات */
+    let showRadarPanel=false,radarMap=null,radarBaseLayer=null,radarFrames=[],radarLayers=[],radarIdx=0,radarTimer=null,radarPlaying=true;
 
     function updateNetBadge(){
       const el=document.getElementById("netStatusBadge");
@@ -520,30 +547,7 @@
     function registerOfflineWorker(){
       if(!("serviceWorker" in navigator))return;
       if(location.protocol!=="https:"&&location.hostname!=="localhost")return;
-      const swCode=`
-        const CACHE='madina-farm-v8';
-        self.addEventListener('install',e=>{self.skipWaiting()});
-        self.addEventListener('activate',e=>{
-          e.waitUntil(
-            caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())
-          );
-        });
-        self.addEventListener('fetch',e=>{
-          if(e.request.method!=='GET')return;
-          e.respondWith(
-            fetch(e.request).then(res=>{
-              if(res&&res.status===200){
-                const copy=res.clone();
-                caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});
-              }
-              return res;
-            }).catch(()=>caches.match(e.request).then(cached=>cached||new Response('',{status:503})))
-          );
-        });
-      `;
-      const blob=new Blob([swCode],{type:"application/javascript"});
-      const url=URL.createObjectURL(blob);
-      navigator.serviceWorker.register(url).catch(()=>{});
+      navigator.serviceWorker.register("./sw.js").catch(()=>{});
     }
 
     async function checkAndUpdateApp(){
@@ -589,7 +593,12 @@
       const activeNav=id==="more"?"more":(["home","land","records","finance"].includes(id)?id:"more");
       document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===activeNav));
       if(id==="land"){initMap();setTimeout(()=>{if(map)map.invalidateSize();redraw()},150)}
-      if(id==="weather")loadWeather();
+      if(id==="weather"){
+        loadWeather();
+        if(showRadarPanel)initOrRefreshRadar();
+      }else{
+        stopRadarTimer();
+      }
       if(id==="water")renderWater();
       if(id==="calc"){runCropShareCalc();renderCropShareHistory();}
       window.scrollTo(0,0);
@@ -979,11 +988,131 @@
       document.getElementById("financeList").innerHTML=`<div class="kpi-grid" style="margin-bottom:10px"><div class="kpi-box"><small>خرچ</small><div class="stat" style="color:#b91c1c">${exp.toLocaleString()}</div></div><div class="kpi-box"><small>آمدني</small><div class="stat">${inc.toLocaleString()}</div></div><div class="kpi-box"><small>بچت</small><div class="stat">${(inc-exp).toLocaleString()}</div></div></div>`+(l.length?l.map((x,i)=>`<div class="record"><b>${x.crop}</b> (${x.type==="income"?"آمدني":"خرچ"}) — <b>${x.amount.toLocaleString()} رپيا</b><div><small class="muted">${x.note||""}</small></div><button type="button" class="danger" style="margin-top:5px" onclick="delFinance(${i})">ڊليٽ</button></div>`).join(""):"اڃا ڪو حساب ناهي.");
     }
 
+    function getSelectedWeatherCoords(){
+      const selRaw=document.getElementById("weatherArea")?.value||"24.3539,68.2672|جاتي (Jati)";
+      const [coordPart,labelPart]=selRaw.split("|");
+      if(coordPart==="custom"&&customWeatherCoords){
+        return {lat:Number(customWeatherCoords.lat),lon:Number(customWeatherCoords.lon),name:customWeatherCoords.name};
+      }
+      const fallback=coordPart==="custom"?"24.3539,68.2672":coordPart;
+      const [latStr,lonStr]=fallback.split(",");
+      return {lat:Number(latStr),lon:Number(lonStr),name:coordPart==="custom"?"جاتي (Jati)":(labelPart||"علائقو")};
+    }
+
+    function onWeatherAreaChange(){
+      loadWeather();
+      if(showRadarPanel){
+        const c=getSelectedWeatherCoords();
+        if(radarMap&&!isNaN(c.lat)&&!isNaN(c.lon))radarMap.setView([c.lat,c.lon],7);
+      }
+    }
+
     function toggleLiveRainView(){
       showLiveRainDetail=!showLiveRainDetail;
       const banner=document.getElementById("liveRainBanner");
       if(banner)banner.classList.toggle("hidden",!showLiveRainDetail);
       loadWeather();
+    }
+
+    function toggleRadarView(){
+      showRadarPanel=!showRadarPanel;
+      const sec=document.getElementById("radarSection");
+      if(sec)sec.classList.toggle("hidden",!showRadarPanel);
+      if(showRadarPanel){
+        initOrRefreshRadar();
+      }else{
+        stopRadarTimer();
+      }
+    }
+
+    function stopRadarTimer(){
+      if(radarTimer){clearInterval(radarTimer);radarTimer=null;}
+    }
+
+    function startRadarTimer(){
+      stopRadarTimer();
+      if(!radarPlaying||!radarLayers.length||!showRadarPanel)return;
+      radarTimer=setInterval(()=>{
+        stepRadarFrame(1);
+      },750);
+    }
+
+    function toggleRadarPlay(){
+      radarPlaying=!radarPlaying;
+      const btn=document.getElementById("radarPlayBtn");
+      if(btn)btn.textContent=radarPlaying?"⏸ روڪيو":"▶ هلايو";
+      if(radarPlaying)startRadarTimer();else stopRadarTimer();
+    }
+
+    function showRadarFrame(idx){
+      if(!radarLayers.length)return;
+      radarIdx=((idx%radarLayers.length)+radarLayers.length)%radarLayers.length;
+      radarLayers.forEach((lyr,i)=>{
+        if(!radarMap)return;
+        if(i===radarIdx){
+          if(!radarMap.hasLayer(lyr))lyr.addTo(radarMap);
+        }else{
+          if(radarMap.hasLayer(lyr))radarMap.removeLayer(lyr);
+        }
+      });
+      const fr=radarFrames[radarIdx];
+      const lbl=document.getElementById("radarTimeLabel");
+      if(lbl&&fr){
+        const dt=new Date(fr.time*1000);
+        lbl.textContent=`فريم ${radarIdx+1}/${radarLayers.length} • وقت: ${dt.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}`;
+      }
+    }
+
+    function stepRadarFrame(delta){
+      if(!radarLayers.length)return;
+      showRadarFrame(radarIdx+delta);
+    }
+
+    async function initOrRefreshRadar(){
+      const lbl=document.getElementById("radarTimeLabel");
+      const c=getSelectedWeatherCoords();
+      if(!navigator.onLine){
+        stopRadarTimer();
+        if(lbl)lbl.textContent="آف لائن حالت ۾ لائيو ريڊار نقشو لوڊ نٿو ٿي سگهي.";
+        return;
+      }
+      if(typeof L==="undefined"){
+        if(lbl)lbl.textContent="نقشي جي لائبريري لوڊ ناهي ٿي سگهي.";
+        return;
+      }
+      setTimeout(()=>{
+        if(!radarMap){
+          radarMap=L.map("radarMap",{zoomControl:true}).setView([c.lat||24.3539,c.lon||68.2672],7);
+          radarBaseLayer=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12}).addTo(radarMap);
+        }else{
+          radarMap.invalidateSize();
+          if(!isNaN(c.lat)&&!isNaN(c.lon))radarMap.setView([c.lat,c.lon],7);
+        }
+      },60);
+
+      if(lbl)lbl.textContent="📡 ريڊار فريم حاصل ڪيا پيا وڃن...";
+      try{
+        const res=await fetch("https://api.rainviewer.com/public/weather-maps.json");
+        const data=await res.json();
+        const past=(data&&data.radar&&Array.isArray(data.radar.past))?data.radar.past:[];
+        const nowcast=(data&&data.radar&&Array.isArray(data.radar.nowcast))?data.radar.nowcast:[];
+        const host=data.host||"https://tilecache.rainviewer.com";
+        const frames=[...past.slice(-6),...nowcast.slice(0,3)];
+        if(!frames.length){
+          if(lbl)lbl.textContent="هن وقت ريڊار ڊيٽا دستياب ناهي.";
+          return;
+        }
+        setTimeout(()=>{
+          if(!radarMap)return;
+          radarLayers.forEach(lyr=>{ if(radarMap.hasLayer(lyr))radarMap.removeLayer(lyr); });
+          radarFrames=frames;
+          radarLayers=frames.map(f=>L.tileLayer(`${host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:0.72,maxZoom:12}));
+          showRadarFrame(Math.min(past.length-1,radarLayers.length-1));
+          if(radarPlaying)startRadarTimer();
+        },120);
+      }catch(_){
+        if(lbl)lbl.textContent="ريڊار لوڊ ڪرڻ ۾ مسئلو آيو؛ مهرباني ڪري ٻيهر ڪوشش ڪريو.";
+      }
     }
 
     function autoLocateWeather(){
@@ -998,6 +1127,7 @@
           const sel=document.getElementById("weatherArea");
           if(sel)sel.value="custom|منهنجي GPS لوڪيشن";
           loadWeather();
+          if(showRadarPanel&&radarMap)radarMap.setView([Number(lat),Number(lon)],8);
         },
         err=>{
           alert("لوڪيشن نه ملي سگهي ("+err.message+"). مهرباني ڪري فون جي Location آن ڪريو يا لسٽ مان علائقو چونڊيو.");
@@ -1016,19 +1146,7 @@
       const box=document.getElementById("weatherBox");
       const rainBanner=document.getElementById("liveRainBanner");
       if(!box)return;
-      const selRaw=document.getElementById("weatherArea")?.value||"24.3539,68.2672|جاتي (Jati)";
-      const [coordPart,labelPart]=selRaw.split("|");
-
-      let lat,lon,placeName;
-      if(coordPart==="custom"&&customWeatherCoords){
-        lat=customWeatherCoords.lat;
-        lon=customWeatherCoords.lon;
-        placeName=customWeatherCoords.name;
-      }else{
-        const fallback=coordPart==="custom"?"24.3539,68.2672":coordPart;
-        [lat,lon]=fallback.split(",");
-        placeName=coordPart==="custom"?"جاتي (Jati)":(labelPart||"علائقو");
-      }
+      const {lat,lon,name:placeName}=getSelectedWeatherCoords();
 
       const cacheKey=`${lat},${lon}`;
       const savedCache=JSON.parse(localStorage.getItem("mf_last_weather_v2")||"{}");
@@ -1309,4 +1427,4 @@
     }
   </script>
 </body>
-          </html>
+                                                                                                                                 </html>
