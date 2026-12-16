@@ -275,7 +275,7 @@ jobs:
 
           gradle -p madina-apk assembleDebug --no-daemon
 
-      - name: Publish APK directly to Release v5.5
+            - name: Publish APK directly to new Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -285,12 +285,13 @@ jobs:
             exit 1
           fi
           cp "$APK_FILE" ./madina-farm.apk
-          TAG_NAME="v5.5"
+          TAG_NAME="v5.6"
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
             gh release upload "$TAG_NAME" ./madina-farm.apk --clobber
           else
-            gh release create "$TAG_NAME" ./madina-farm.apk --title "Madina Farm v5.5" --notes "Madina Agriculture Farm APK"
+            gh release create "$TAG_NAME" ./madina-farm.apk --title "Madina Farm v5.6" --notes "Madina Agriculture Farm APK (v1.6) with custom icon and file chooser"
           fi
+
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
