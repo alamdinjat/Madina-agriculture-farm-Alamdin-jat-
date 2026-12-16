@@ -590,6 +590,12 @@
       updateNetBadge();
       window.addEventListener("online", updateNetBadge);
       window.addEventListener("offline", updateNetBadge);
+      window.addEventListener("resize", () => {
+        if(!document.getElementById("land")?.classList.contains("hidden")){
+          if(map) map.invalidateSize();
+          drawOfflineCanvas();
+        }
+      });
       registerOfflineWorker();
       const now = new Date();
       const todayEl = document.getElementById("today");
@@ -855,7 +861,6 @@
       }catch(_){ map = null; }
     }
 
-    /* ديهه جو نقشو / اوتارو + 3 GPS ڪنٽرول پوائنٽن جون نشانيون */
     function renderCalMarkers(){
       if(calMarkerGroup) calMarkerGroup.clearLayers();
       if(mapActionMode === "calibrate" && geoClicks.length > 0 && geoClicks.length < 3 && calMarkerGroup && typeof L !== "undefined"){
@@ -880,22 +885,30 @@
       if(!f) return;
       if(!f.type.startsWith("image/")) return alert("مهرباني ڪري JPG يا PNG تصوير چونڊيو.");
       if(dehUrl) URL.revokeObjectURL(dehUrl);
+      if(dehOverlay && map){ map.removeLayer(dehOverlay); dehOverlay = null; }
+      geoClicks = []; geoBaseClicks = []; overlayRotation = 0;
       dehUrl = URL.createObjectURL(f);
-      document.getElementById("overlayStatus").textContent = "تصوير لوڊ ٿي وئي. هاڻي 3 GPS پوائنٽ مقرر ڪريو.";
+      document.getElementById("overlayStatus").textContent = "تصوير لوڊ ٿي وئي. هاڻي '3 پوائنٽ مقرر ڪريو' دٻايو.";
     }
     function startGeoCalibrate(){
       if(!dehUrl) return alert("پهريان ديهه جو نقشو تصوير طور چونڊيو.");
+      initMap();
+      if(dehOverlay && map){ map.removeLayer(dehOverlay); dehOverlay = null; }
       geoClicks = [];
+      geoBaseClicks = [];
+      overlayRotation = 0;
       mapActionMode = "calibrate";
       renderCalMarkers();
       closeLandDrawer();
       alert("نقشي تي ٽي پوائنٽ ٽيپ ڪريو: 1) مٿيون کاٻو (TL)، 2) مٿيون ساڄو (TR)، 3) هيٺيون کاٻو (BL).");
     }
     function addGeoPoint(ll){
+      if(!map) return alert("اوورلي نقشي لاءِ انٽرنيٽ / نقشو لوڊ هجڻ ضروري آهي.");
       geoClicks.push(L.latLng(ll.lat, ll.lng));
       if(geoClicks.length < 3){
         renderCalMarkers();
-        document.getElementById("overlayStatus").textContent = `پوائنٽ ${geoClicks.length} محفوظ. باقي ${3 - geoClicks.length} پوائنٽ چونڊيو.`;
+        const nextNames = ["مٿيون ساڄو (TR)", "هيٺيون کاٻو (BL)"];
+        document.getElementById("overlayStatus").textContent = `پوائنٽ ${geoClicks.length} محفوظ. هاڻي ${nextNames[geoClicks.length - 1] || "اڳيون پوائنٽ"} چونڊيو.`;
         return;
       }
       if(dehOverlay && map) map.removeLayer(dehOverlay);
@@ -914,7 +927,9 @@
       setDehBrightness(document.getElementById("dehBrightness").value);
       mapActionMode = "measure";
       renderCalMarkers();
-      document.getElementById("overlayStatus").textContent = "ديهه جو نقشو بيهاريو ويو. تفصيل (📋) کولي شفافيت/روٽيشن/KMZ استعمال ڪريو.";
+      const msg = "ديهه جو نقشو نقشي مٿان بيهاريو ويو! شفافيت يا رخ ٺيڪ ڪرڻ لاءِ 'تفصيل' (📋) کوليو.";
+      document.getElementById("overlayStatus").textContent = msg;
+      alert(msg);
     }
     function setDehOpacity(v){
       document.getElementById("opacityLabel").textContent = v + "%";
@@ -956,6 +971,7 @@
     }
     function clearDehOverlay(){
       if(dehOverlay && map) map.removeLayer(dehOverlay);
+      if(dehUrl) URL.revokeObjectURL(dehUrl);
       dehOverlay = null; geoClicks = []; geoBaseClicks = []; overlayRotation = 0; dehUrl = null;
       const inp = document.getElementById("dehImage"); if(inp) inp.value = "";
       mapActionMode = "measure";
@@ -963,7 +979,6 @@
       document.getElementById("overlayStatus").textContent = "ديهه جو نقشو هٽايو ويو.";
     }
 
-    /* گڏيل دنگ جا گولا */
     function startBoundaryCircle(){
       mapActionMode = "circle";
       renderCalMarkers();
@@ -1000,7 +1015,6 @@
       ).join("");
     }
 
-    /* KMZ ايڪسپورٽ */
     function exportFarmKmz(){
       if(!window.JSZip) return alert("KMZ لائبريري لوڊ نه ٿي؛ انٽرنيٽ چيڪ ڪريو.");
       const zip = new JSZip();
@@ -1022,8 +1036,9 @@
         doc.push(`<Placemark><name>ديهن جو گڏيل دنگ ${i + 1}</name><Point><coordinates>${c.lng},${c.lat},0</coordinates></Point></Placemark>`);
       });
       const imgFile = document.getElementById("dehImage")?.files?.[0];
-      if(dehUrl && geoClicks.length === 3 && imgFile){
-        const a = geoClicks[0], b = geoClicks[1], c = geoClicks[2];
+      const activeGeo = (geoClicks && geoClicks.length === 3) ? geoClicks : geoBaseClicks;
+      if(dehUrl && activeGeo && activeGeo.length === 3 && imgFile){
+        const a = activeGeo[0], b = activeGeo[1], c = activeGeo[2];
         const dLat = c.lat + b.lat - a.lat, dLng = c.lng + b.lng - a.lng;
         const ext = (imgFile.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
         const alpha = Math.max(0, Math.min(255, Math.round(Number(document.getElementById("dehOpacity").value) * 2.55))).toString(16).padStart(2, "0");
@@ -1291,9 +1306,11 @@
       if(pts.length < 3) return alert("گهٽ ۾ گهٽ 3 پوائنٽ لڳايو");
       const ring = pts.map(([a, o]) => `${o},${a},0`).concat(`${pts[0][1]},${pts[0][0]},0`).join(" ");
       const k = `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Placemark><name>${esc(document.getElementById("plotName").value || "Madina Farm")}</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${ring}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></kml>`;
+      const u = URL.createObjectURL(new Blob([k], { type: "application/vnd.google-earth.kml+xml" }));
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([k], { type: "application/vnd.google-earth.kml+xml" }));
+      a.href = u;
       a.download = "madina-farm.kml"; a.click();
+      setTimeout(() => URL.revokeObjectURL(u), 1500);
     }
 
     function saveRecord(){
@@ -1696,11 +1713,12 @@
     }
     function exportBackup(){
       const json = JSON.stringify(buildBackupObject(), null, 2);
-      const blob = new Blob([json], { type: "application/json" });
+      const u = URL.createObjectURL(new Blob([json], { type: "application/json" }));
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      a.href = u;
       a.download = `madina-farm-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(u), 1500);
     }
     function copyBackupText(){
       const ta = document.getElementById("backupText");
@@ -1743,4 +1761,4 @@
     }
   </script>
 </body>
-  </html>
+              </html>
