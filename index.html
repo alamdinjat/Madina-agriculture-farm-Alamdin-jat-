@@ -96,7 +96,7 @@
 </head>
 <body>
   <header>
-    <div class="brand">🌱 مدينه زرعي فارم • مدينه فارم <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v1.5</span></div>
+    <div class="brand">🌱 مدينه زرعي فارم • مدينه فارم <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v1.6</span></div>
     <div class="tag">زمين جي ماپ • ديهه نقشو + KMZ • زرعي حساب، فصل ورهاست ۽ موسم</div>
   </header>
 
@@ -120,7 +120,7 @@
         <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong>پاڻي جو وارو</strong><small>شاخ/واهه ۽ شيڊول</small></button>
         <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوکڻ ۽ سار سنڀال</small></button>
         <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ جا يونٽ ۽ نوٽس</small></button>
-        <button type="button" class="tile tile-wide" onclick="show('calc')"><span class="ico">🧮</span><strong>فصل ورهاست، ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>هاري/زميندار ورهاست، پيداوار حساب ۽ JSON بيڪ اپ</small></button>
+        <button type="button" class="tile tile-wide" onclick="show('calc')"><span class="ico">🧮</span><strong>فصل ورهاست، ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>هاري/زميندار ورهاست، واپاري ڪٽوتي، ڊالڊا/ڀاڻ ۽ JSON بيڪ اپ</small></button>
       </div>
       <div class="note" style="margin-top:12px">
         توهان جا محفوظ رڪارڊ هن موبائل جي ايپ ۾ رهندا. ايپ ختم ڪرڻ يا موبائل جو ڊيٽا صاف ڪرڻ کان اڳ بيڪ اپ ضرور ڊائونلوڊ ڪريو.
@@ -409,15 +409,94 @@
       <div class="panel">
         <h2>🌾 فصل ورهاست ڪيلڪيوليٽر (هاري ۽ زميندار)</h2>
         <div class="formgrid">
-          <div><label>فصل جو نالو</label><input type="text" id="shareCropName" value="مرچ" oninput="runCropShareCalc()" /></div>
+          <div>
+            <label>فصل / آباديءَ جو نالو</label>
+            <input type="text" id="shareCropName" list="cropPresets" value="مرچ" oninput="runCropShareCalc()" />
+            <datalist id="cropPresets">
+              <option value="مرچ"></option>
+              <option value="ڪڻڪ"></option>
+              <option value="ساريون"></option>
+              <option value="سرهه"></option>
+              <option value="آهريا"></option>
+              <option value="ڪمند"></option>
+              <option value="ڪپهه"></option>
+              <option value="ٽماٽا"></option>
+              <option value="بصر"></option>
+            </datalist>
+          </div>
           <div><label>هاريءَ جو نالو (اختياري)</label><input type="text" id="shareHariName" placeholder="مثال: هاري جو نالو" oninput="runCropShareCalc()" /></div>
         </div>
+
         <div class="formgrid">
           <div><label>مڻ (1 مڻ = 40 ڪلو)</label><input type="number" id="shareMann" value="50" step="any" oninput="runCropShareCalc()" /></div>
           <div><label>ڪلو (اضافي ڪلو)</label><input type="number" id="shareKilo" value="10" step="any" oninput="runCropShareCalc()" /></div>
         </div>
+
         <div class="formgrid">
-          <div><label>فصل جو اگهه (في ڪلو رقم)</label><input type="number" id="shareCropRate" value="40" step="any" oninput="runCropShareCalc()" /></div>
+          <div>
+            <label>واپاري ڪٽوتي (في مڻ 0 کان 15 ڪلو)</label>
+            <select id="shareTraderCutPerMann" onchange="runCropShareCalc()">
+              <option value="0" selected>0 ڪلو (ڪٽوتي ناهي)</option>
+              <option value="1">1 ڪلو في مڻ</option>
+              <option value="2">2 ڪلو في مڻ</option>
+              <option value="3">3 ڪلو في مڻ</option>
+              <option value="4">4 ڪلو في مڻ</option>
+              <option value="5">5 ڪلو في مڻ</option>
+              <option value="6">6 ڪلو في مڻ</option>
+              <option value="7">7 ڪلو في مڻ</option>
+              <option value="8">8 ڪلو في مڻ</option>
+              <option value="9">9 ڪلو في مڻ</option>
+              <option value="10">10 ڪلو في مڻ</option>
+              <option value="11">11 ڪلو في مڻ</option>
+              <option value="12">12 ڪلو في مڻ</option>
+              <option value="13">13 ڪلو في مڻ</option>
+              <option value="14">14 ڪلو في مڻ</option>
+              <option value="15">15 ڪلو في مڻ</option>
+            </select>
+          </div>
+          <div>
+            <label>ڊالڊا / ڀاڻ (ڪڻڪ، ساريون، سرهه، آهريا في مڻ 0 کان 20 ڪلو)</label>
+            <select id="shareDaldaPerMann" onchange="runCropShareCalc()">
+              <option value="0" selected>0 ڪلو (ڊالڊا ناهي)</option>
+              <option value="1">1 ڪلو في مڻ</option>
+              <option value="2">2 ڪلو في مڻ</option>
+              <option value="3">3 ڪلو في مڻ</option>
+              <option value="4">4 ڪلو في مڻ</option>
+              <option value="5">5 ڪلو في مڻ</option>
+              <option value="6">6 ڪلو في مڻ</option>
+              <option value="7">7 ڪلو في مڻ</option>
+              <option value="8">8 ڪلو في مڻ</option>
+              <option value="9">9 ڪلو في مڻ</option>
+              <option value="10">10 ڪلو في مڻ</option>
+              <option value="11">11 ڪلو في مڻ</option>
+              <option value="12">12 ڪلو في مڻ</option>
+              <option value="13">13 ڪلو في مڻ</option>
+              <option value="14">14 ڪلو في مڻ</option>
+              <option value="15">15 ڪلو في مڻ</option>
+              <option value="16">16 ڪلو في مڻ</option>
+              <option value="17">17 ڪلو في مڻ</option>
+              <option value="18">18 ڪلو في مڻ</option>
+              <option value="19">19 ڪلو في مڻ</option>
+              <option value="20">20 ڪلو في مڻ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="formgrid">
+          <div>
+            <label>آباديءَ جي اگهه جو طريقو (مڻ يا ڪلو)</label>
+            <select id="shareRateBasis" onchange="updateRateBasisLabel();runCropShareCalc()">
+              <option value="kilo" selected>في ڪلو ريٽ (1 ڪلو)</option>
+              <option value="mann">في مڻ ريٽ (40 ڪلو)</option>
+            </select>
+          </div>
+          <div>
+            <label id="shareRateInputLabel">آباديءَ جو اگهه (في ڪلو رقم)</label>
+            <input type="number" id="shareCropRate" value="40" step="any" oninput="runCropShareCalc()" />
+          </div>
+        </div>
+
+        <div class="formgrid">
           <div>
             <label>چونڊائي ريٽ (في ڪلو 0 کان 20 رپيا)</label>
             <select id="shareChundaiRate" onchange="runCropShareCalc()">
@@ -437,8 +516,6 @@
               <option value="20">20 رپيا في ڪلو</option>
             </select>
           </div>
-        </div>
-        <div class="formgrid">
           <div>
             <label>هاريءَ جو حصو</label>
             <select id="shareHariRatio" onchange="toggleCustomHariPct();runCropShareCalc()">
@@ -448,6 +525,9 @@
               <option value="custom">ٻيو شرح (%)</option>
             </select>
           </div>
+        </div>
+
+        <div class="formgrid">
           <div id="customHariPctWrap" class="hidden">
             <label>هاريءَ جو شرح (%)</label>
             <input type="number" id="shareCustomHariPct" value="25" min="0" max="100" step="any" oninput="runCropShareCalc()" />
@@ -509,9 +589,9 @@
           <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوک ۽ سار سنڀال</small></button>
           <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ جا يونٽ</small></button>
           <button type="button" class="tile" onclick="show('calc')"><span class="ico">💾</span><strong>ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>ورهاست، حساب ۽ بيڪ اپ</small></button>
-          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v1.5)</small></button>
+          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v1.6)</small></button>
         </div>
-        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v1.5</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
+        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v1.6</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
       </div>
     </section>
   </main>
@@ -526,7 +606,7 @@
 
   <script>
     "use strict";
-    const APP_VERSION = "v1.5";
+    const APP_VERSION = "v1.6";
     const ALL_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","mf_last_weather","mf_last_weather_v2"];
     let pts = [], map = null, baseTile = null, polyLayer = null, rubberLine = null, overlayGroup = null, circleGroup = null, calMarkerGroup = null;
     let measureMode = "field", mapActionMode = "measure", tapToAdd = true, isSatellite = true, selectedIdx = -1, mapAngle = 0;
@@ -601,7 +681,7 @@
       const todayEl = document.getElementById("today");
       if(todayEl) todayEl.textContent = now.toISOString().slice(0, 10);
       renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCircles(); runCalc();
-      toggleCustomHariPct(); runCropShareCalc(); renderCropShareHistory();
+      toggleCustomHariPct(); updateRateBasisLabel(); runCropShareCalc(); renderCropShareHistory();
     });
 
     function show(id){
@@ -622,7 +702,7 @@
         stopRadarTimer();
       }
       if(id === "water") renderWater();
-      if(id === "calc"){ runCropShareCalc(); renderCropShareHistory(); runCalc(); }
+      if(id === "calc"){ updateRateBasisLabel(); runCropShareCalc(); renderCropShareHistory(); runCalc(); }
       window.scrollTo(0, 0);
     }
 
@@ -1583,6 +1663,20 @@
       const clean = Math.round((Number(n) + Number.EPSILON) * 100) / 100;
       return clean.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
     }
+    function fmtMannKilo(totalKg){
+      const sign = totalKg < 0 ? "-" : "";
+      const absKg = Math.abs(totalKg);
+      const m = Math.floor((absKg + 1e-9) / 40);
+      const k = Math.round(((absKg - (m * 40)) + Number.EPSILON) * 100) / 100;
+      return `${sign}${fmtNum(m)} مڻ + ${fmtNum(k)} ڪلو (${sign}${fmtNum(absKg)} ڪلو)`;
+    }
+    function updateRateBasisLabel(){
+      const basis = document.getElementById("shareRateBasis")?.value || "kilo";
+      const lbl = document.getElementById("shareRateInputLabel");
+      if(lbl){
+        lbl.textContent = basis === "mann" ? "آباديءَ جو اگهه (في مڻ 40 ڪلو رقم)" : "آباديءَ جو اگهه (في ڪلو رقم)";
+      }
+    }
     function toggleCustomHariPct(){
       const sel = document.getElementById("shareHariRatio")?.value;
       const wrap = document.getElementById("customHariPctWrap");
@@ -1601,14 +1695,24 @@
       const hariName = (document.getElementById("shareHariName")?.value || "").trim() || "هاري";
       const mann = parseFloat(document.getElementById("shareMann")?.value) || 0;
       const kilo = parseFloat(document.getElementById("shareKilo")?.value) || 0;
+      const traderCutPerMann = parseInt(document.getElementById("shareTraderCutPerMann")?.value || "0", 10) || 0;
+      const daldaPerMann = parseInt(document.getElementById("shareDaldaPerMann")?.value || "0", 10) || 0;
+      const rateBasis = document.getElementById("shareRateBasis")?.value || "kilo";
       const cropRate = parseFloat(document.getElementById("shareCropRate")?.value) || 0;
       const chundaiRate = parseInt(document.getElementById("shareChundaiRate")?.value || "0", 10) || 0;
       const hariRatio = getHariShareRatio();
       const totalExpense = parseFloat(document.getElementById("shareTotalExpense")?.value) || 0;
 
-      const totalKilos = (mann * 40) + kilo;
-      const grossAmount = totalKilos * cropRate;
-      const chundaiAmount = totalKilos * chundaiRate;
+      const grossKilos = (mann * 40) + kilo;
+      const effectiveMannForCut = grossKilos / 40;
+      const traderCutKilos = effectiveMannForCut * traderCutPerMann;
+      const afterTraderKilos = Math.max(0, grossKilos - traderCutKilos);
+      const daldaKilos = (afterTraderKilos / 40) * daldaPerMann;
+      const netPayableKilos = Math.max(0, afterTraderKilos - daldaKilos);
+
+      const perKiloRate = rateBasis === "mann" ? (cropRate / 40) : cropRate;
+      const grossAmount = netPayableKilos * perKiloRate;
+      const chundaiAmount = grossKilos * chundaiRate;
       const netAfterChundai = grossAmount - chundaiAmount;
 
       const hariGrossShare = netAfterChundai * hariRatio;
@@ -1621,8 +1725,12 @@
       const zamindarNetSaving = zamindarGrossShare - zamindarExpenseShare;
 
       return {
-        cropName, hariName, mann, kilo, totalKilos, cropRate, chundaiRate, hariRatio, totalExpense,
-        grossAmount, chundaiAmount, netAfterChundai, hariGrossShare, zamindarGrossShare,
+        cropName, hariName, mann, kilo, grossKilos,
+        traderCutPerMann, traderCutKilos, afterTraderKilos,
+        daldaPerMann, daldaKilos, netPayableKilos,
+        rateBasis, cropRate, perKiloRate,
+        chundaiRate, chundaiAmount, hariRatio, totalExpense,
+        grossAmount, netAfterChundai, hariGrossShare, zamindarGrossShare,
         hariExpenseShare, zamindarExpenseShare, hariNetSaving, zamindarNetSaving
       };
     }
@@ -1631,10 +1739,19 @@
       if(!box) return;
       const v = computeCropShareValues();
       const sharePctText = `${Math.round(v.hariRatio * 10000) / 100}%`;
+      const rateDetailText = v.rateBasis === "mann"
+        ? `${fmtNum(v.cropRate)} رپيا/مڻ (${fmtNum(v.perKiloRate)} رپيا/ڪلو)`
+        : `${fmtNum(v.cropRate)} رپيا/ڪلو (${fmtNum(v.cropRate * 40)} رپيا/مڻ)`;
+
       box.innerHTML = `
-        <div class="share-line"><span>ڪل وزن (1 مڻ = 40 ڪلو):</span><b>${fmtNum(v.totalKilos)} ڪلو (${fmtNum(v.mann)} مڻ + ${fmtNum(v.kilo)} ڪلو)</b></div>
-        <div class="share-line"><span>فصل جي ڪل رقم (${fmtNum(v.totalKilos)} × ${fmtNum(v.cropRate)}):</span><b>${fmtNum(v.grossAmount)} رپيا</b></div>
-        <div class="share-line"><span>چونڊائي ڪٽوتي (${v.chundaiRate} رپيا/ڪلو × ${fmtNum(v.totalKilos)}):</span><b style="color:#a62c20">-${fmtNum(v.chundaiAmount)} رپيا</b></div>
+        <div class="share-line"><span>شروعاتي ڪل وزن (1 مڻ = 40 ڪلو):</span><b>${fmtMannKilo(v.grossKilos)}</b></div>
+        <div class="share-line"><span>واپاري ڪٽوتي (${v.traderCutPerMann} ڪلو/مڻ):</span><b style="color:#a62c20">-${fmtMannKilo(v.traderCutKilos)}</b></div>
+        <div class="share-line"><span>واپاري ڪٽوتي کان پوءِ وزن:</span><b>${fmtMannKilo(v.afterTraderKilos)}</b></div>
+        <div class="share-line"><span>ڊالڊا / ڀاڻ ڪٽوتي (${v.daldaPerMann} ڪلو/مڻ):</span><b style="color:#a62c20">-${fmtMannKilo(v.daldaKilos)}</b></div>
+        <div class="share-line"><span>صافي حساب لائق وزن:</span><b style="color:#104b2a">${fmtMannKilo(v.netPayableKilos)}</b></div>
+        <div class="share-line"><span>لاڳو اگهه:</span><b>${rateDetailText}</b></div>
+        <div class="share-line"><span>آباديءَ جي ڪل رقم:</span><b>${fmtNum(v.grossAmount)} رپيا</b></div>
+        <div class="share-line"><span>چونڊائي ڪٽوتي (${v.chundaiRate} رپيا/ڪلو × ${fmtNum(v.grossKilos)} ڪلو):</span><b style="color:#a62c20">-${fmtNum(v.chundaiAmount)} رپيا</b></div>
         <div class="share-line"><span>چونڊائي کان پوءِ باقي رقم:</span><b>${fmtNum(v.netAfterChundai)} رپيا</b></div>
         <div class="share-line"><span>هاريءَ جو حصو (${sharePctText}):</span><b>${fmtNum(v.hariGrossShare)} رپيا</b></div>
         <div class="share-line"><span>زميندار جو حصو:</span><b>${fmtNum(v.zamindarGrossShare)} رپيا</b></div>
@@ -1649,23 +1766,32 @@
       document.getElementById("shareHariName").value = "";
       document.getElementById("shareMann").value = "50";
       document.getElementById("shareKilo").value = "10";
+      document.getElementById("shareTraderCutPerMann").value = "0";
+      document.getElementById("shareDaldaPerMann").value = "0";
+      document.getElementById("shareRateBasis").value = "kilo";
       document.getElementById("shareCropRate").value = "40";
       document.getElementById("shareChundaiRate").value = "5";
       document.getElementById("shareHariRatio").value = "0.25";
       document.getElementById("shareCustomHariPct").value = "25";
       document.getElementById("shareTotalExpense").value = "20000";
+      updateRateBasisLabel();
       toggleCustomHariPct();
       runCropShareCalc();
     }
     function saveCropShareRecord(){
       const v = computeCropShareValues();
-      if(v.totalKilos <= 0 && v.grossAmount <= 0) return alert("مهرباني ڪري مڻ يا ڪلو ۽ اگهه داخل ڪريو");
+      if(v.grossKilos <= 0 && v.grossAmount <= 0) return alert("مهرباني ڪري مڻ يا ڪلو ۽ اگهه داخل ڪريو");
       const list = JSON.parse(localStorage.getItem("mf_crop_shares") || "[]");
       list.unshift({
         date: new Date().toISOString().slice(0, 10),
         cropName: v.cropName,
         hariName: v.hariName,
-        totalKilos: v.totalKilos,
+        grossKilos: v.grossKilos,
+        traderCutPerMann: v.traderCutPerMann,
+        daldaPerMann: v.daldaPerMann,
+        netPayableKilos: v.netPayableKilos,
+        rateBasis: v.rateBasis,
+        cropRate: v.cropRate,
         chundaiRate: v.chundaiRate,
         chundaiAmount: v.chundaiAmount,
         hariNetSaving: v.hariNetSaving,
@@ -1685,14 +1811,20 @@
       if(!box) return;
       const list = JSON.parse(localStorage.getItem("mf_crop_shares") || "[]");
       if(!list.length){ box.innerHTML = "اڃا ڪو فصل ورهاست رڪارڊ محفوظ ناهي."; return; }
-      box.innerHTML = list.map((r, i) => `
+      box.innerHTML = list.map((r, i) => {
+        const gKg = r.grossKilos ?? r.totalKilos ?? 0;
+        const netKg = r.netPayableKilos ?? gKg;
+        const cutInfo = (r.traderCutPerMann || r.daldaPerMann)
+          ? ` | ڪٽوتي: ${r.traderCutPerMann || 0} ڪلو/مڻ | ڊالڊا: ${r.daldaPerMann || 0} ڪلو/مڻ | صافي وزن: ${fmtNum(netKg)} ڪلو`
+          : "";
+        return `
         <div class="record">
           <b>${esc(r.cropName)}</b> • ${esc(r.hariName)} <small class="muted">(${esc(r.date || "")})</small><br>
-          <small class="muted">وزن: ${fmtNum(r.totalKilos)} ڪلو | چونڊائي (${r.chundaiRate}/ڪلو): ${fmtNum(r.chundaiAmount)} | خرچ: ${fmtNum(r.totalExpense)}</small><br>
+          <small class="muted">وزن: ${fmtNum(gKg)} ڪلو${cutInfo} | چونڊائي (${r.chundaiRate}/ڪلو): ${fmtNum(r.chundaiAmount)} | خرچ: ${fmtNum(r.totalExpense)}</small><br>
           <span style="font-size:13px"><b style="color:#176b3a">هاري بچت: ${fmtNum(r.hariNetSaving)}</b> • <b style="color:#0d47a1">زميندار بچت: ${fmtNum(r.zamindarNetSaving)}</b></span>
           <div style="margin-top:6px"><button type="button" class="danger" onclick="delCropShareRecord(${i})">ڊليٽ</button></div>
-        </div>
-      `).join("");
+        </div>`;
+      }).join("");
     }
 
     function runCalc(){
@@ -1761,4 +1893,4 @@
     }
   </script>
 </body>
-              </html>
+                                                                                                         </html>
