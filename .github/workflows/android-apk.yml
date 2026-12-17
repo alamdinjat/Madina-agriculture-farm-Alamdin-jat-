@@ -285,7 +285,8 @@ jobs:
             exit 1
           fi
           cp "$APK_FILE" ./madina-farm.apk
-          TAG_NAME="v5.6"
+          TAG_NAME="v5.7"
+
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
             gh release upload "$TAG_NAME" ./madina-farm.apk --clobber
           else
