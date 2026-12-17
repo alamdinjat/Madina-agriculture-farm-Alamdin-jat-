@@ -289,7 +289,7 @@ jobs:
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
             gh release upload "$TAG_NAME" ./madina-farm.apk --clobber
           else
-            gh release create "$TAG_NAME" ./madina-farm.apk --title "Madina Farm v5.6" --notes "Madina Agriculture Farm APK (v1.6) with custom icon and file chooser"
+            gh release create "$TAG_NAME" ./madina-farm.apk --title "Madina Farm v5.7" --notes "Madina Agriculture Farm APK (v1.6) with custom icon and file chooser"
           fi
 
       - name: Upload APK Artifact
