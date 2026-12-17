@@ -25,10 +25,12 @@
     .tile{min-height:102px;text-align:right;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:center;margin-bottom:0;font-family:inherit}
     .tile .ico{font-size:24px}.tile strong{display:block;margin-top:6px;font-size:15px}.tile small{color:var(--muted);margin-top:2px}
     button{cursor:pointer;font-family:inherit}
-    .primary,.secondary,.danger{border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.3;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .primary,.secondary,.danger{border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.3;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
     .primary{background:var(--green);color:#fff;border:0}
     .secondary{background:var(--light);color:var(--dark);border:1px solid #cce2d1}
     .danger{background:#fff0ee;color:#a62c20;border:1px solid #f3d0cc}
+    .apk-banner{background:linear-gradient(135deg,#104b2a,#176b3a);color:#fff;border-radius:16px;padding:14px 16px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 4px 12px rgba(16,75,42,.18)}
+    .apk-btn{background:#ffd700;color:#104b2a;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
     input,select,textarea{width:100%;padding:10px;border:1px solid #cbd8ce;border-radius:10px;background:#fff;font-family:inherit;font-size:14px;margin:4px 0 10px;color:var(--ink)}
     input[type=range]{padding:0}
     textarea{min-height:80px;resize:vertical}
@@ -96,7 +98,7 @@
 </head>
 <body>
   <header>
-    <div class="brand">🌱 مدينه زرعي فارم • مدينه فارم <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v1.6</span></div>
+    <div class="brand">🌱 مدينه زرعي فارم • مدينه فارم <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v5.6</span></div>
     <div class="tag">زمين جي ماپ • ديهه نقشو + KMZ • زرعي حساب، فصل ورهاست ۽ موسم</div>
   </header>
 
@@ -122,6 +124,16 @@
         <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ جا يونٽ ۽ نوٽس</small></button>
         <button type="button" class="tile tile-wide" onclick="show('calc')"><span class="ico">🧮</span><strong>فصل ورهاست، ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>هاري/زميندار ورهاست، واپاري ڪٽوتي، ڊالڊا/ڀاڻ ۽ JSON بيڪ اپ</small></button>
       </div>
+
+      <!-- اینڊرائيڊ ايپ ڊائونلوڊ ڪارڊ -->
+      <div class="apk-banner">
+        <div>
+          <strong style="font-size:15px;display:block">📱 اینڊرائيڊ ايپ ڊائونلوڊ ڪريو (v5.6)</strong>
+          <small style="opacity:.9;font-size:12px">موبائل ۾ انسٽال ڪري آف لائن به استعمال ڪريو</small>
+        </div>
+        <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/download/v5.6/madina-farm.apk" class="apk-btn">📥 APK ڊائونلوڊ</a>
+      </div>
+
       <div class="note" style="margin-top:12px">
         توهان جا محفوظ رڪارڊ هن موبائل جي ايپ ۾ رهندا. ايپ ختم ڪرڻ يا موبائل جو ڊيٽا صاف ڪرڻ کان اڳ بيڪ اپ ضرور ڊائونلوڊ ڪريو.
       </div>
@@ -589,9 +601,10 @@
           <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوک ۽ سار سنڀال</small></button>
           <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ جا يونٽ</small></button>
           <button type="button" class="tile" onclick="show('calc')"><span class="ico">💾</span><strong>ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>ورهاست، حساب ۽ بيڪ اپ</small></button>
-          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v1.6)</small></button>
+          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v5.6)</small></button>
+          <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/download/v5.6/madina-farm.apk" class="tile" style="text-decoration:none"><span class="ico">📥</span><strong>ايپ ڊائونلوڊ (APK)</strong><small>اینڊرائيڊ فائل ڊائونلوڊ ڪريو</small></a>
         </div>
-        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v1.6</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
+        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v5.6</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
       </div>
     </section>
   </main>
@@ -606,7 +619,7 @@
 
   <script>
     "use strict";
-    const APP_VERSION = "v1.6";
+    const APP_VERSION = "v5.6";
     const ALL_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","mf_last_weather","mf_last_weather_v2"];
     let pts = [], map = null, baseTile = null, polyLayer = null, rubberLine = null, overlayGroup = null, circleGroup = null, calMarkerGroup = null;
     let measureMode = "field", mapActionMode = "measure", tapToAdd = true, isSatellite = true, selectedIdx = -1, mapAngle = 0;
@@ -1893,4 +1906,4 @@
     }
   </script>
 </body>
-                                                                                                         </html>
+                                                                   </html>
