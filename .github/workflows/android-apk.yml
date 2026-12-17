@@ -33,11 +33,9 @@ jobs:
           mkdir -p madina-apk/app/src/main/java/com/alamdin/madinaagriculturefarm
           mkdir -p madina-apk/app/src/main/assets
 
-          for f in index.html manifest.json manifest.webmanifest sw.js service-worker.js icon-192.png icon-512.png; do
-            if [ -f "$f" ]; then
-              cp "$f" "madina-apk/app/src/main/assets/$f"
-            fi
-          done
+          # Copy all app files and folders into APK assets for 100% offline support
+          cp -r ./* madina-apk/app/src/main/assets/ 2>/dev/null || true
+          rm -rf madina-apk/app/src/main/assets/madina-apk madina-apk/app/src/main/assets/.git madina-apk/app/src/main/assets/.github
 
           cat << 'EOF' > madina-apk/gradle/wrapper/gradle-wrapper.properties
           distributionBase=GRADLE_USER_HOME
@@ -90,8 +88,8 @@ jobs:
                   applicationId "com.alamdin.madinaagriculturefarm"
                   minSdk 24
                   targetSdk 34
-                  versionCode 9
-                  versionName "1.6"
+                  versionCode 11
+                  versionName "1.8"
               }
 
               buildTypes {
@@ -110,6 +108,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
               <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
               <application
@@ -164,8 +163,13 @@ jobs:
           package com.alamdin.madinaagriculturefarm;
 
           import android.Manifest;
+          import android.content.Context;
           import android.content.Intent;
           import android.content.pm.PackageManager;
+          import android.net.ConnectivityManager;
+          import android.net.Network;
+          import android.net.NetworkCapabilities;
+          import android.net.NetworkInfo;
           import android.net.Uri;
           import android.os.Build;
           import android.os.Bundle;
@@ -188,6 +192,25 @@ jobs:
               private static final int REQ_FILE_CHOOSER = 102;
               private boolean loadedOfflineFallback = false;
               private ValueCallback<Uri[]> filePathCallback;
+              private WebView webView;
+
+              private boolean isNetworkAvailable() {
+                  ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                  if (cm == null) return false;
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                      Network network = cm.getActiveNetwork();
+                      if (network == null) return false;
+                      NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+                      return caps != null && (
+                          caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
+                          caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
+                          caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
+                      );
+                  } else {
+                      NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+                      return activeNetwork != null && activeNetwork.isConnected();
+                  }
+              }
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
@@ -206,12 +229,15 @@ jobs:
                       }
                   }
 
-                  WebView webView = new WebView(this);
+                  webView = new WebView(this);
                   WebSettings settings = webView.getSettings();
                   settings.setJavaScriptEnabled(true);
                   settings.setDomStorageEnabled(true);
                   settings.setGeolocationEnabled(true);
                   settings.setAllowFileAccess(true);
+                  settings.setAllowFileAccessFromFileURLs(true);
+                  settings.setAllowUniversalAccessFromFileURLs(true);
+                  settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
                   webView.setWebChromeClient(new WebChromeClient() {
                       @Override
@@ -255,8 +281,23 @@ jobs:
                       }
                   });
 
-                  webView.loadUrl(ONLINE_URL);
+                  if (isNetworkAvailable()) {
+                      webView.loadUrl(ONLINE_URL);
+                  } else {
+                      loadedOfflineFallback = true;
+                      webView.loadUrl(OFFLINE_URL);
+                  }
+
                   setContentView(webView);
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (webView != null && webView.canGoBack()) {
+                      webView.goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
               }
 
               @Override
@@ -285,12 +326,12 @@ jobs:
             exit 1
           fi
           cp "$APK_FILE" ./madina-farm.apk
-          TAG_NAME="v5.7"
+          TAG_NAME="v5.8"
 
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
             gh release upload "$TAG_NAME" ./madina-farm.apk --clobber
           else
-            gh release create "$TAG_NAME" ./madina-farm.apk --title "Madina Farm v5.7" --notes "Madina Agriculture Farm APK (v1.6) with custom icon and file chooser"
+            gh release create "$TAG_NAME" ./madina-farm.apk --title "Madina Farm v5.8" --notes "Madina Agriculture Farm APK (v1.8) with full offline support and Firebase Analytics"
           fi
 
       - name: Upload APK Artifact
