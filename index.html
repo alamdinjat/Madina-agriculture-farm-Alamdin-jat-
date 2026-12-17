@@ -1905,5 +1905,29 @@
       try{ applyBackupData(JSON.parse(raw)); }catch(_){ alert("ٽيڪسٽ صحيح JSON فارميٽ ۾ ناهي"); }
     }
   </script>
+</script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAZ-PMjlYeuZ0gOIkPGi4_6PgqAYxLnUyw",
+    authDomain: "madina-farm-app.firebaseapp.com",
+    projectId: "madina-farm-app",
+    storageBucket: "madina-farm-app.firebasestorage.app",
+    messagingSenderId: "275802002029",
+    appId: "1:275802002029:web:69e72d6e5d26882d7fe564",
+    measurementId: "G-EQN3P1WEWN"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+</body>
+</html>
+
 </body>
                                                                    </html>
