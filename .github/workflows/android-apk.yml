@@ -1,6 +1,8 @@
 name: Build Madina Farm APK
 
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -9,283 +11,46 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          distribution: temurin
-          java-version: 17
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK licenses and build APK
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
-          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      - name: Build Android APK
         run: |
-          mkdir -p "$ANDROID_HOME/licenses"
-          printf "\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n24333f8a63b6825ea9c5514f83c2829b004d1fe" > "$ANDROID_HOME/licenses/android-sdk-license"
-          printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n504667f4c0de7af1a06de9f4b1727b84351f2910" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
+          mkdir -p www
+          cp index.html www/
+          [ -f manifest.json ] && cp manifest.json www/ || true
+          [ -f sw.js ] && cp sw.js www/ || true
+          [ -f icon.png ] && cp icon.png www/ || true
+          [ -f icon-192.png ] && cp icon-192.png www/ || true
+          [ -f icon-512.png ] && cp icon-512.png www/ || true
+          [ ! -f package.json ] && npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          [ ! -f capacitor.config.json ] && npx cap init "Madina Farm" "com.alamdinjat.madinafarm" --web-dir=www
+          [ ! -d "android" ] && npx cap add android
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../madina-farm.apk
 
-          mkdir -p madina-apk/gradle/wrapper
-          mkdir -p madina-apk/app/src/main/java/com/alamdin/madinaagriculturefarm
-          mkdir -p madina-apk/app/src/main/assets
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: madina-farm-apk
+          path: madina-farm.apk
 
-          # Copy all app files and folders into APK assets for 100% offline support
-          cp -r ./* madina-apk/app/src/main/assets/ 2>/dev/null || true
-          rm -rf madina-apk/app/src/main/assets/madina-apk madina-apk/app/src/main/assets/.git madina-apk/app/src/main/assets/.github
-
-          cat << 'EOF' > madina-apk/gradle/wrapper/gradle-wrapper.properties
-          distributionBase=GRADLE_USER_HOME
-          distributionPath=wrapper/dists
-          distributionUrl=https\://services.gradle.org/distributions/gradle-8.9-bin.zip
-          zipStoreBase=GRADLE_USER_HOME
-          zipStorePath=wrapper/dists
-          EOF
-
-          cat << 'EOF' > madina-apk/gradle.properties
-          android.useAndroidX=true
-          android.enableJetifier=true
-          android.nonTransitiveRClass=true
-          org.gradle.configuration-cache=false
-          EOF
-
-          cat << 'EOF' > madina-apk/settings.gradle
-          rootProject.name = "MadinaFarm"
-          include ':app'
-          EOF
-
-          cat << 'EOF' > madina-apk/build.gradle
-          buildscript {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-              dependencies {
-                  classpath 'com.android.tools.build:gradle:8.4.2'
-              }
-          }
-          allprojects {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-          }
-          EOF
-
-          cat << 'EOF' > madina-apk/app/build.gradle
-          plugins {
-              id 'com.android.application'
-          }
-
-          android {
-              namespace "com.alamdin.madinaagriculturefarm"
-              compileSdk 34
-
-              defaultConfig {
-                  applicationId "com.alamdin.madinaagriculturefarm"
-                  minSdk 24
-                  targetSdk 34
-                  versionCode 11
-                  versionName "1.8"
-              }
-
-              buildTypes {
-                  release {
-                      minifyEnabled false
-                  }
-              }
-          }
-
-          dependencies {
-              implementation 'androidx.appcompat:appcompat:1.6.1'
-          }
-          EOF
-
-          cat << 'EOF' > madina-apk/app/src/main/AndroidManifest.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-              <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-              <application
-                  android:allowBackup="true"
-                  android:icon="@mipmap/ic_launcher"
-                  android:roundIcon="@mipmap/ic_launcher_round"
-                  android:label="Madina Farm"
-                  android:usesCleartextTraffic="true"
-                  android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          EOF
-
-          ICON_SRC=""
-          for candidate in \
-            icon-512.png icon-192.png icon.png logo.png \
-            icon-512.jpg icon-192.jpg icon.jpg logo.jpg \
-            icon-512.jpeg icon-192.jpeg icon.jpeg logo.jpeg \
-            icon-512.webp icon-192.webp icon.webp logo.webp \
-            assets/icon-512.png assets/icon-192.png images/icon-512.png images/icon-192.png; do
-            if [ -f "$candidate" ]; then
-              ICON_SRC="$candidate"
-              break
-            fi
-          done
-
-          if [ -z "$ICON_SRC" ]; then
-            ICON_SRC=$(find . -maxdepth 4 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) ! -path "./madina-apk/*" ! -path "./.git/*" | head -n 1)
-          fi
-
-          if [ -n "$ICON_SRC" ] && [ -f "$ICON_SRC" ]; then
-            echo "Using icon file: $ICON_SRC"
-            for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
-              mkdir -p "madina-apk/app/src/main/res/$dir"
-              cp "$ICON_SRC" "madina-apk/app/src/main/res/$dir/ic_launcher.png"
-              cp "$ICON_SRC" "madina-apk/app/src/main/res/$dir/ic_launcher_round.png"
-            done
-          else
-            echo "No image file found, removing mipmap icon attributes from manifest"
-            sed -i '/android:icon="@mipmap\/ic_launcher"/d;/android:roundIcon="@mipmap\/ic_launcher_round"/d' madina-apk/app/src/main/AndroidManifest.xml
-          fi
-
-          cat << 'EOF' > madina-apk/app/src/main/java/com/alamdin/madinaagriculturefarm/MainActivity.java
-          package com.alamdin.madinaagriculturefarm;
-
-          import android.Manifest;
-          import android.content.Context;
-          import android.content.Intent;
-          import android.content.pm.PackageManager;
-          import android.net.ConnectivityManager;
-          import android.net.Network;
-          import android.net.NetworkCapabilities;
-          import android.net.NetworkInfo;
-          import android.net.Uri;
-          import android.os.Build;
-          import android.os.Bundle;
-          import android.webkit.GeolocationPermissions;
-          import android.webkit.ValueCallback;
-          import android.webkit.WebChromeClient;
-          import android.webkit.WebResourceError;
-          import android.webkit.WebResourceRequest;
-          import android.webkit.WebSettings;
-          import android.webkit.WebView;
-          import android.webkit.WebViewClient;
-          import androidx.appcompat.app.AppCompatActivity;
-          import androidx.core.app.ActivityCompat;
-          import androidx.core.content.ContextCompat;
-
-          public class MainActivity extends AppCompatActivity {
-              private static final String ONLINE_URL = "https://alamdinjat.github.io/Madina-agriculture-farm-Alamdin-jat-/";
-              private static final String OFFLINE_URL = "file:///android_asset/index.html";
-              private static final int REQ_LOCATION = 101;
-              private static final int REQ_FILE_CHOOSER = 102;
-              private boolean loadedOfflineFallback = false;
-              private ValueCallback<Uri[]> filePathCallback;
-              private WebView webView;
-
-              private boolean isNetworkAvailable() {
-                  ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-                  if (cm == null) return false;
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                      Network network = cm.getActiveNetwork();
-                      if (network == null) return false;
-                      NetworkCapabilities caps = cm.getNetworkCapabilities(network);
-                      return caps != null && (
-                          caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
-                          caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
-                          caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
-                      );
-                  } else {
-                      NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
-                      return activeNetwork != null && activeNetwork.isConnected();
-                  }
-              }
-
-              @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
-
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                      if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                          ActivityCompat.requestPermissions(
-                              this,
-                              new String[]{
-                                  Manifest.permission.ACCESS_FINE_LOCATION,
-                                  Manifest.permission.ACCESS_COARSE_LOCATION
-                              },
-                              REQ_LOCATION
-                          );
-                      }
-                  }
-
-                  webView = new WebView(this);
-                  WebSettings settings = webView.getSettings();
-                  settings.setJavaScriptEnabled(true);
-                  settings.setDomStorageEnabled(true);
-                  settings.setGeolocationEnabled(true);
-                  settings.setAllowFileAccess(true);
-                  settings.setAllowFileAccessFromFileURLs(true);
-                  settings.setAllowUniversalAccessFromFileURLs(true);
-                  settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-
-                  webView.setWebChromeClient(new WebChromeClient() {
-                      @Override
-                      public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
-                          callback.invoke(origin, true, true);
-                      }
-
-                      @Override
-                      public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams fileChooserParams) {
-                          if (filePathCallback != null) {
-                              filePathCallback.onReceiveValue(null);
-                          }
-                          filePathCallback = callback;
-                          try {
-                              Intent intent = fileChooserParams.createIntent();
-                              startActivityForResult(intent, REQ_FILE_CHOOSER);
-                          } catch (Exception e) {
-                              filePathCallback = null;
-                              return false;
-                          }
-                          return true;
-                      }
-                  });
-
-                  webView.setWebViewClient(new WebViewClient() {
-                      @Override
-                      public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                          if (request.isForMainFrame() && !loadedOfflineFallback) {
-                              loadedOfflineFallback = true;
-                              view.loadUrl(OFFLINE_URL);
-                          }
-                      }
-
-                      @Override
-                      @SuppressWarnings("deprecation")
-                      public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                          if (!loadedOfflineFallback && ONLINE_URL.equals(failingUrl)) {
-                              loadedOfflineFallback = true;
-                              view.loadUrl(OFFLINE_URL);
-                          }
-                      }
-                  });
-
-                  if (isNetworkAvailable()) {
-                      webView.loadUrl(ONLINE_URL);
-                  } else {
-                      loadedOfflineFallback = true;
-                      webView.loadUrl(OFFLINE_URL);
-                  }
-
-                  setContentView(webView);
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v5.9
+          name: Madina Farm v5.9
+          body: "Madina Agriculture Farm APK (v5.9) with Email Login & Cloud Sync"
+          files: madina-farm.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
