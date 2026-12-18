@@ -55,6 +55,14 @@
     #radarMap{width:100%;height:290px;border-radius:12px;overflow:hidden;border:1px solid #cbd8ce;background:#1b2a20;margin-top:8px}
     .radar-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
 
+    /* Cloud Account & Login Styles */
+    .auth-card{background:linear-gradient(135deg,#f0fdf4,#ffffff);border:1.5px solid #86efac;border-radius:16px;padding:14px;margin-bottom:12px}
+    .auth-pill{display:inline-flex;align-items:center;gap:5px;background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
+    .sync-status{font-size:12px;color:#15803d;font-weight:700;margin-top:6px}
+    .auth-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:4500;display:none;align-items:center;justify-content:center;padding:14px}
+    .auth-modal-bg.open{display:flex}
+    .auth-modal-box{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:400px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+
     /* New Madina Eazy Area Fullscreen Section */
     section#eazyAreaSec:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#0d131a;color:#fff;z-index:3500;overflow:hidden;touch-action:none;direction:ltr;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
     .ea-top-hud{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(13,19,26,.96);border-bottom:1px solid #263241;padding:5px 8px;display:flex;flex-direction:column;gap:4px}
@@ -166,12 +174,31 @@
 </head>
 <body>
   <header>
-    <div class="brand">🌱 مدينه زرعي فارم • مدينه فارم <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v5.8</span></div>
-    <div class="tag">زمين جي ماپ • ديهه نقشو + KMZ • زرعي حساب، فصل ورهاست ۽ موسم</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="brand">🌱 مدينه زرعي فارم <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v5.9</span></div>
+      <button type="button" id="headerAuthBtn" onclick="openAuthModal()" style="background:#ffd700;color:#104b2a;border:0;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800">👤 لاگ ان</button>
+    </div>
+    <div class="tag">زمين جي ماپ • ديهه نقشو + KMZ • زرعي حساب، فصل ورهاست ۽ ڪلائوڊ بيڪ اپ</div>
   </header>
 
   <main>
     <section id="home">
+      <!-- Cloud Account Status Card -->
+      <div class="auth-card" id="cloudAccountCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <div style="font-weight:800;font-size:15px;color:#104b2a" id="authCardTitle">☁️ آن لائن اڪائونٽ (اي ميل لاگ ان)</div>
+            <div class="muted" id="authCardDesc">لاگ ان ٿيو ته توهان جو سمورو ريڪارڊ ڪلائوڊ ۾ محفوظ رهي؛ ايپ ٻيهر انسٽال ڪرڻ تي به پاڻمرادو واپس ايندو!</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="primary" id="btnOpenLogin" style="min-height:38px;padding:7px 13px;font-size:13px" onclick="openAuthModal()">🔐 لاگ ان / اڪائونٽ</button>
+            <button type="button" class="secondary hidden" id="btnSyncNow" style="min-height:38px;padding:7px 11px;font-size:12px" onclick="manualCloudSync()">🔄 سنڪ</button>
+            <button type="button" class="danger hidden" id="btnLogout" style="min-height:38px;padding:7px 11px;font-size:12px" onclick="logoutCloudUser()">🚪 لاگ آئوٽ</button>
+          </div>
+        </div>
+        <div class="sync-status hidden" id="cloudSyncStatus">✅ توهان جو ريڪارڊ ڪلائوڊ سان جڙيل آهي</div>
+      </div>
+
       <div class="panel">
         <div class="row" style="justify-content:space-between;align-items:flex-start">
           <div>
@@ -180,7 +207,7 @@
           </div>
           <button type="button" class="secondary" style="flex:0 0 auto;min-height:38px;padding:7px 11px;font-size:12px" onclick="checkAndUpdateApp()">🔄 اپ ڊيٽ</button>
         </div>
-        <p class="muted" style="margin-bottom:0">سمورو رڪارڊ هن موبائل ۾ محفوظ رهندو.</p>
+        <p class="muted" style="margin-bottom:0">سمورو رڪارڊ هن موبائل ۽ توهان جي اي ميل اڪائونٽ ۾ محفوظ رهندو.</p>
       </div>
       <div class="grid">
         <button type="button" class="tile" style="border:2px solid #16a34a;background:#f0fdf4" onclick="show('eazyAreaSec')"><span class="ico">📐</span><strong>زمين جي ماپ (Eazy Area)</strong><small>GPS + اوتارو فوٽو + ليڪ ڪٽيو</small></button>
@@ -196,14 +223,14 @@
 
       <div class="apk-banner">
         <div>
-          <strong style="font-size:15px;display:block">📱 اینڊرائيڊ ايپ ڊائونلوڊ ڪريو (v5.6)</strong>
-          <small style="opacity:.9;font-size:12px">موبائل ۾ انسٽال ڪري آف لائن به استعمال ڪريو</small>
+          <strong style="font-size:15px;display:block">📱 اینڊرائيڊ ايپ ڊائونلوڊ ڪريو</strong>
+          <small style="opacity:.9;font-size:12px">موبائل ۾ انسٽال ڪري آف لائن ۽ آن لائن استعمال ڪريو</small>
         </div>
-        <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/download/v5.6/madina-farm.apk" class="apk-btn">📥 APK ڊائونلوڊ</a>
+        <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/latest/download/madina-farm.apk" class="apk-btn">📥 APK ڊائونلوڊ</a>
       </div>
 
       <div class="note" style="margin-top:12px">
-        توهان جا محفوظ رڪارڊ هن موبائل جي ايپ ۾ رهندا. ايپ ختم ڪرڻ يا موبائل جو ڊيٽا صاف ڪرڻ کان اڳ بيڪ اپ ضرور ڊائونلوڊ ڪريو.
+        مٿي پنهنجي اي ميل سان لاگ ان ٿيڻ کان پوءِ توهان جا سمورا کاتا، خرچ، زمين جا پلاٽ ۽ فصل ورهاست جا رڪارڊ پاڻمرادو آن لائن محفوظ رهندا.
       </div>
     </section>
 
@@ -826,18 +853,46 @@
       <div class="panel">
         <h2>⚙️ وڌيڪ آپشن</h2>
         <div class="grid">
+          <button type="button" class="tile" onclick="openAuthModal()"><span class="ico">🔐</span><strong>اي ميل اڪائونٽ</strong><small>لاگ ان، رجسٽر ۽ ڪلائوڊ سنڪ</small></button>
           <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong>موسم</strong><small>آٽو لوڪيشن، برسات ۽ ريڊار</small></button>
           <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong>پاڻي جو وارو</strong><small>وارن جو شيڊول</small></button>
           <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوک ۽ سار سنڀال</small></button>
           <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ جا يونٽ</small></button>
           <button type="button" class="tile" onclick="show('calc')"><span class="ico">💾</span><strong>ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>ورهاست، حساب ۽ بيڪ اپ</small></button>
-          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v5.8)</small></button>
-          <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/download/v5.6/madina-farm.apk" class="tile" style="text-decoration:none"><span class="ico">📥</span><strong>ايپ ڊائونلوڊ (APK)</strong><small>اینڊرائيڊ فائل ڊائونلوڊ ڪريو</small></a>
+          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v5.9)</small></button>
+          <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/latest/download/madina-farm.apk" class="tile" style="text-decoration:none"><span class="ico">📥</span><strong>ايپ ڊائونلوڊ (APK)</strong><small>اینڊرائيڊ فائل ڊائونلوڊ ڪريو</small></a>
         </div>
-        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v5.8</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
+        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v5.9</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
       </div>
     </section>
   </main>
+
+  <!-- Email Login / Signup Modal -->
+  <div id="authModal" class="auth-modal-bg" onclick="if(event.target===this)closeAuthModal()">
+    <div class="auth-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h2 style="margin:0">🔐 اي ميل اڪائونٽ لاگ ان</h2>
+        <button type="button" class="secondary" style="min-height:34px;padding:4px 10px" onclick="closeAuthModal()">✕</button>
+      </div>
+      <p class="muted" style="margin-top:0">پنهنجو اي ميل ۽ پاسورڊ لکو ته توهان جو سمورو ريڪارڊ آن لائن محفوظ رهي.</p>
+      
+      <div id="authErrorMsg" class="note hidden" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;margin-bottom:10px"></div>
+
+      <label>اي ميل ايڊريس (Email)</label>
+      <input type="email" id="authEmailInput" placeholder="example@gmail.com" dir="ltr" />
+      
+      <label>پاسورڊ (Password - گهٽ ۾ گهٽ 6 اکر)</label>
+      <input type="password" id="authPasswordInput" placeholder="••••••" dir="ltr" />
+
+      <div class="row" style="margin-top:6px">
+        <button type="button" class="primary" id="btnDoLogin" onclick="handleEmailLogin()">✅ لاگ ان ٿيو</button>
+        <button type="button" class="secondary" id="btnDoSignup" onclick="handleEmailSignup()">🆕 نئون اڪائونٽ ٺاهيو</button>
+      </div>
+      <div style="margin-top:10px;text-align:center">
+        <button type="button" style="background:none;border:0;color:#176b3a;font-size:12px;font-weight:700;text-decoration:underline" onclick="handlePasswordReset()">پاسورڊ وسري ويو؟ اي ميل تي ري سيٽ لنڪ موڪليو</button>
+      </div>
+    </div>
+  </div>
 
   <nav>
     <button type="button" data-tab="home" class="active" onclick="show('home')"><b>🏠</b>گهر</button>
@@ -849,8 +904,9 @@
 
   <script>
     "use strict";
-    const APP_VERSION = "v5.8";
+    const APP_VERSION = "v5.9";
     const ALL_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","mf_last_weather","mf_last_weather_v2","madina_eazy_area_v6_data"];
+    const SYNC_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","madina_eazy_area_v6_data"];
     let pts = [], map = null, baseTile = null, polyLayer = null, rubberLine = null, overlayGroup = null, circleGroup = null, calMarkerGroup = null;
     let measureMode = "field", mapActionMode = "measure", tapToAdd = true, isSatellite = true, selectedIdx = -1, mapAngle = 0;
     let pinchStartAngle = null, pinchStartMapAngle = 0;
@@ -860,6 +916,21 @@
     let customWeatherCoords = null, showLiveRainDetail = false;
     let showRadarPanel = false, radarMap = null, radarBaseLayer = null, radarFrames = [], radarLayers = [], radarIdx = 0, radarTimer = null, radarPlaying = true;
 
+    function triggerCloudSave(){
+      if(typeof window.syncLocalToFirebase === "function"){
+        window.syncLocalToFirebase();
+      }
+    }
+
+    function openAuthModal(){
+      const errBox = document.getElementById("authErrorMsg");
+      if(errBox) errBox.classList.add("hidden");
+      document.getElementById("authModal").classList.add("open");
+    }
+    function closeAuthModal(){
+      document.getElementById("authModal").classList.remove("open");
+    }
+
     function esc(s){
       return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
@@ -868,6 +939,7 @@
     }
     function writeCircles(arr){
       localStorage.setItem("mf_deh_circles", JSON.stringify(arr));
+      triggerCloudSave();
     }
 
     function updateNetBadge(){
@@ -876,6 +948,7 @@
       const online = navigator.onLine !== false;
       el.textContent = online ? "آن لائن" : "آف لائن";
       el.className = "net-badge " + (online ? "net-on" : "net-off");
+      if(online) triggerCloudSave();
     }
 
     function registerOfflineWorker(){
@@ -993,7 +1066,10 @@
       requestAnimationFrame(() => { eaRenderQueued = false; eaDraw(); });
     }
     function eaSaveData() {
-      try { localStorage.setItem(EA_STORAGE_KEY, JSON.stringify({ plots: eaPlots, activePlotId: eaActivePlotId, mapLat: eaMapLat, mapLng: eaMapLng, mapZoom: eaMapZoom, scaleFtPerPx: eaScaleFtPerPx, userGps: eaUserGps })); } catch (e) {}
+      try {
+        localStorage.setItem(EA_STORAGE_KEY, JSON.stringify({ plots: eaPlots, activePlotId: eaActivePlotId, mapLat: eaMapLat, mapLng: eaMapLng, mapZoom: eaMapZoom, scaleFtPerPx: eaScaleFtPerPx, userGps: eaUserGps }));
+        triggerCloudSave();
+      } catch (e) {}
     }
     function eaLoadData() {
       try {
@@ -2170,6 +2246,7 @@
         points: pts.map(p => p.slice())
       });
       localStorage.setItem("mf_plots", JSON.stringify(plots));
+      triggerCloudSave();
       renderPlots(); closeLandDrawer(); alert("محفوظ ٿي ويو");
     }
     function renderPlots(){
@@ -2195,7 +2272,9 @@
     }
     function delPlot(i){
       const a = JSON.parse(localStorage.getItem("mf_plots") || "[]");
-      a.splice(i, 1); localStorage.setItem("mf_plots", JSON.stringify(a)); renderPlots();
+      a.splice(i, 1); localStorage.setItem("mf_plots", JSON.stringify(a));
+      triggerCloudSave();
+      renderPlots();
     }
     function exportKML(){
       if(pts.length < 3) return alert("گهٽ ۾ گهٽ 3 پوائنٽ لڳايو");
@@ -2218,11 +2297,14 @@
         owner: document.getElementById("recOwner").value
       });
       localStorage.setItem("mf_records", JSON.stringify(l));
+      triggerCloudSave();
       renderRecords(); alert("رڪارڊ محفوظ ٿي ويو");
     }
     function delRecord(i){
       const l = JSON.parse(localStorage.getItem("mf_records") || "[]");
-      l.splice(i, 1); localStorage.setItem("mf_records", JSON.stringify(l)); renderRecords();
+      l.splice(i, 1); localStorage.setItem("mf_records", JSON.stringify(l));
+      triggerCloudSave();
+      renderRecords();
     }
     function renderRecords(){
       const l = JSON.parse(localStorage.getItem("mf_records") || "[]");
@@ -2240,11 +2322,14 @@
         note: document.getElementById("cropNote").value.trim()
       });
       localStorage.setItem("mf_finance", JSON.stringify(l));
+      triggerCloudSave();
       renderFinance();
     }
     function delFinance(i){
       const l = JSON.parse(localStorage.getItem("mf_finance") || "[]");
-      l.splice(i, 1); localStorage.setItem("mf_finance", JSON.stringify(l)); renderFinance();
+      l.splice(i, 1); localStorage.setItem("mf_finance", JSON.stringify(l));
+      triggerCloudSave();
+      renderFinance();
     }
     function renderFinance(){
       const l = JSON.parse(localStorage.getItem("mf_finance") || "[]");
@@ -2458,12 +2543,15 @@
         note: document.getElementById("waterNote").value.trim()
       });
       localStorage.setItem("mf_water", JSON.stringify(l));
+      triggerCloudSave();
       ["waterCanal","waterDay","waterTime","waterPlot","waterNote"].forEach(id => document.getElementById(id).value = "");
       renderWater(); alert("پاڻي جو وارو محفوظ ٿي ويو");
     }
     function delWaterTurn(i){
       const l = JSON.parse(localStorage.getItem("mf_water") || "[]");
-      l.splice(i, 1); localStorage.setItem("mf_water", JSON.stringify(l)); renderWater();
+      l.splice(i, 1); localStorage.setItem("mf_water", JSON.stringify(l));
+      triggerCloudSave();
+      renderWater();
     }
     function renderWater(){
       const box = document.getElementById("waterList");
@@ -2614,12 +2702,15 @@
         totalExpense: v.totalExpense
       });
       localStorage.setItem("mf_crop_shares", JSON.stringify(list));
+      triggerCloudSave();
       renderCropShareHistory();
       alert("فصل ورهاست جو رڪارڊ محفوظ ٿي ويو");
     }
     function delCropShareRecord(i){
       const list = JSON.parse(localStorage.getItem("mf_crop_shares") || "[]");
-      list.splice(i, 1); localStorage.setItem("mf_crop_shares", JSON.stringify(list)); renderCropShareHistory();
+      list.splice(i, 1); localStorage.setItem("mf_crop_shares", JSON.stringify(list));
+      triggerCloudSave();
+      renderCropShareHistory();
     }
     function renderCropShareHistory(){
       const box = document.getElementById("cropShareHistory");
@@ -2686,6 +2777,7 @@
       boundaryCircles = readCircles();
       eaLoadData();
       renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCropShareHistory(); renderCircles(); drawOfflineCanvas();
+      triggerCloudSave();
       alert("بيڪ اپ ڪاميابيءَ سان بحال ٿي ويو");
     }
     function importBackup(ev){
@@ -2709,9 +2801,24 @@
     }
   </script>
 
+  <!-- Firebase Auth & Cloud Firestore Sync Module -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAZ-PMjlYeuZ0gOIkPGi4_6PgqAYxLnUyw",
@@ -2724,8 +2831,207 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
+    try { getAnalytics(app); } catch (_) {}
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentCloudUser = null;
+    let isRestoringFromCloud = false;
+
+    function showAuthError(msg) {
+      const box = document.getElementById("authErrorMsg");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function translateAuthError(code) {
+      if (code === "auth/invalid-email") return "اي ميل ايڊريس صحيح ناهي.";
+      if (code === "auth/user-not-found" || code === "auth/invalid-credential") return "اي ميل يا پاسورڊ غلط آهي، يا نئون اڪائونٽ ٺاهيو.";
+      if (code === "auth/wrong-password") return "پاسورڊ غلط آهي.";
+      if (code === "auth/email-already-in-use") return "هي اي ميل اڳ ئي رجسٽرڊ آهي، مھرباني ڪري 'لاگ ان ٿيو' دٻايو.";
+      if (code === "auth/weak-password") return "پاسورڊ گهٽ ۾ گهٽ 6 اکرن جو هجڻ گهرجي.";
+      if (code === "auth/network-request-failed") return "انٽرنيٽ ڪنيڪشن چيڪ ڪريو.";
+      return "لاگ ان ۾ مسئلو آيو: " + code;
+    }
+
+    window.handleEmailLogin = async function() {
+      const email = document.getElementById("authEmailInput").value.trim();
+      const pass = document.getElementById("authPasswordInput").value;
+      if (!email || !pass) return showAuthError("مھرباني ڪري اي ميل ۽ پاسورڊ ٻئي لکو.");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        closeAuthModal();
+      } catch (e) {
+        showAuthError(translateAuthError(e.code || e.message));
+      }
+    };
+
+    window.handleEmailSignup = async function() {
+      const email = document.getElementById("authEmailInput").value.trim();
+      const pass = document.getElementById("authPasswordInput").value;
+      if (!email || !pass) return showAuthError("مھرباني ڪري اي ميل ۽ پاسورڊ ٻئي لکو.");
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        closeAuthModal();
+        alert("مبارڪون! توهان جو اڪائونٽ ٺهي ويو آهي ۽ توهان جو ريڪارڊ هاڻي محفوظ آهي.");
+      } catch (e) {
+        showAuthError(translateAuthError(e.code || e.message));
+      }
+    };
+
+    window.handlePasswordReset = async function() {
+      const email = document.getElementById("authEmailInput").value.trim();
+      if (!email) return showAuthError("پاسورڊ ري سيٽ ڪرڻ لاءِ مٿي پنهنجو اي ميل لکو.");
+      try {
+        await sendPasswordResetEmail(auth, email);
+        alert("پاسورڊ تبديل ڪرڻ جي لنڪ توهان جي اي ميل (" + email + ") تي موڪلي وئي آهي.");
+      } catch (e) {
+        showAuthError(translateAuthError(e.code || e.message));
+      }
+    };
+
+    window.logoutCloudUser = async function() {
+      if (!confirm("ڇا توهان اڪائونٽ مان لاگ آئوٽ ٿيڻ چاهيو ٿا؟")) return;
+      await signOut(auth);
+    };
+
+    function hasAnyLocalData() {
+      return SYNC_KEYS.some(k => {
+        const raw = localStorage.getItem(k);
+        if (!raw) return false;
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed.length > 0;
+          if (k === "madina_eazy_area_v6_data" && parsed.plots) {
+            return parsed.plots.some(p => (p.mapPoints && p.mapPoints.length > 0) || (p.utaroPoints && p.utaroPoints.length > 0));
+          }
+          return true;
+        } catch (_) { return false; }
+      });
+    }
+
+    function collectSyncData() {
+      const obj = {};
+      SYNC_KEYS.forEach(k => {
+        const raw = localStorage.getItem(k);
+        if (raw !== null) obj[k] = raw;
+      });
+      return obj;
+    }
+
+    function applyCloudDataToLocal(cloudData) {
+      if (!cloudData || typeof cloudData !== "object") return;
+      isRestoringFromCloud = true;
+      try {
+        SYNC_KEYS.forEach(k => {
+          if (typeof cloudData[k] === "string") {
+            localStorage.setItem(k, cloudData[k]);
+          }
+        });
+        boundaryCircles = readCircles();
+        eaLoadData();
+        renderPlots();
+        renderRecords();
+        renderFinance();
+        renderWater();
+        renderCropShareHistory();
+        renderCircles();
+        drawOfflineCanvas();
+        if (!document.getElementById("eazyAreaSec")?.classList.contains("hidden")) {
+          eaScheduleDraw();
+        }
+      } finally {
+        isRestoringFromCloud = false;
+      }
+    }
+
+    window.syncLocalToFirebase = async function() {
+      if (!currentCloudUser || isRestoringFromCloud || !navigator.onLine) return;
+      const statusEl = document.getElementById("cloudSyncStatus");
+      if (statusEl) statusEl.textContent = "⏳ ڪلائوڊ تي ريڪارڊ محفوظ ٿي رهيو آهي...";
+      try {
+        const userRef = doc(db, "users", currentCloudUser.uid);
+        await setDoc(userRef, {
+          email: currentCloudUser.email,
+          updatedAt: new Date().toISOString(),
+          recordsData: collectSyncData()
+        }, { merge: true });
+        if (statusEl) {
+          const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          statusEl.textContent = `✅ آن لائن محفوظ ٿيل (${timeStr})`;
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "⚠️ آن لائن سنڪ ۾ دير (موبائل ۾ محفوظ آهي)";
+      }
+    };
+
+    window.manualCloudSync = async function() {
+      if (!currentCloudUser) return openAuthModal();
+      const statusEl = document.getElementById("cloudSyncStatus");
+      if (statusEl) statusEl.textContent = "🔄 ڪلائوڊ تان ڊيٽا چيڪ ٿي رهي آهي...";
+      try {
+        const userRef = doc(db, "users", currentCloudUser.uid);
+        const snap = await getDoc(userRef);
+        if (snap.exists() && snap.data().recordsData) {
+          applyCloudDataToLocal(snap.data().recordsData);
+          if (statusEl) statusEl.textContent = "✅ سمورو ريڪارڊ ڪلائوڊ تان تازو ٿي ويو!";
+        } else {
+          await window.syncLocalToFirebase();
+        }
+      } catch (_) {
+        await window.syncLocalToFirebase();
+      }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentCloudUser = user;
+      const hdrBtn = document.getElementById("headerAuthBtn");
+      const titleEl = document.getElementById("authCardTitle");
+      const descEl = document.getElementById("authCardDesc");
+      const loginBtn = document.getElementById("btnOpenLogin");
+      const syncBtn = document.getElementById("btnSyncNow");
+      const logoutBtn = document.getElementById("btnLogout");
+      const statusEl = document.getElementById("cloudSyncStatus");
+
+      if (user) {
+        const shortMail = user.email || "اڪائونٽ";
+        if (hdrBtn) hdrBtn.textContent = "👤 " + shortMail.split("@")[0];
+        if (titleEl) titleEl.innerHTML = `✅ لاگ ان: <span style="direction:ltr;display:inline-block">${esc(shortMail)}</span>`;
+        if (descEl) descEl.textContent = "توهان جو سمورو ريڪارڊ هن اي ميل تي آن لائن محفوظ آهي (ٻيهر انسٽال ڪرڻ تي به واپس ايندو).";
+        if (loginBtn) loginBtn.classList.add("hidden");
+        if (syncBtn) syncBtn.classList.remove("hidden");
+        if (logoutBtn) logoutBtn.classList.remove("hidden");
+        if (statusEl) {
+          statusEl.classList.remove("hidden");
+          statusEl.textContent = "⏳ توهان جو پراڻو ريڪارڊ ڪلائوڊ تان لوڊ ٿي رهيو آهي...";
+        }
+
+        try {
+          const userRef = doc(db, "users", user.uid);
+          const snap = await getDoc(userRef);
+          if (snap.exists() && snap.data().recordsData && Object.keys(snap.data().recordsData).length > 0) {
+            applyCloudDataToLocal(snap.data().recordsData);
+            if (statusEl) statusEl.textContent = "✅ توهان جو سمورو پراڻو ريڪارڊ ڪلائوڊ تان واپس اچي ويو!";
+          } else if (hasAnyLocalData()) {
+            await window.syncLocalToFirebase();
+          } else {
+            if (statusEl) statusEl.textContent = "✅ اڪائونٽ تيار آهي؛ هاڻي جيڪو به ريڪارڊ لکندا اهو آن لائن محفوظ رهندو.";
+          }
+        } catch (err) {
+          if (statusEl) statusEl.textContent = "⚠️ ڪلائوڊ ڊيٽابيس رولز چيڪ ڪريو (Firestore Test Mode).";
+        }
+      } else {
+        if (hdrBtn) hdrBtn.textContent = "👤 لاگ ان";
+        if (titleEl) titleEl.textContent = "☁️ آن لائن اڪائونٽ (اي ميل لاگ ان)";
+        if (descEl) descEl.textContent = "لاگ ان ٿيو ته توهان جو سمورو ريڪارڊ ڪلائوڊ ۾ محفوظ رهي؛ ايپ ٻيهر انسٽال ڪرڻ تي به پاڻمرادو واپس ايندو!";
+        if (loginBtn) loginBtn.classList.remove("hidden");
+        if (syncBtn) syncBtn.classList.add("hidden");
+        if (logoutBtn) logoutBtn.classList.add("hidden");
+        if (statusEl) statusEl.classList.add("hidden");
+      }
+    });
   </script>
 
 </body>
-            </html>
+          </html>
