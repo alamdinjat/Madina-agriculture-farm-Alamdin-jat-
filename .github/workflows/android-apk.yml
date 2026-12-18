@@ -24,7 +24,7 @@ jobs:
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Build Android APK
+      - name: Build Android APK with Custom Icon
         run: |
           mkdir -p www
           cp index.html www/
@@ -38,6 +38,22 @@ jobs:
           [ ! -f capacitor.config.json ] && npx cap init "Madina Farm" "com.alamdinjat.madinafarm" --web-dir=www
           [ ! -d "android" ] && npx cap add android
           npx cap sync android
+
+          ICON_SRC=""
+          for f in icon-512.png icon.png icon-192.png logo.png; do
+            if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
+          done
+          if [ -n "$ICON_SRC" ]; then
+            rm -f android/app/src/main/res/mipmap-anydpi-v26/*.xml
+            for d in android/app/src/main/res/mipmap-*; do
+              if [ -d "$d" ]; then
+                cp "$ICON_SRC" "$d/ic_launcher.png"
+                cp "$ICON_SRC" "$d/ic_launcher_round.png"
+                cp "$ICON_SRC" "$d/ic_launcher_foreground.png"
+              fi
+            done
+          fi
+
           cd android && chmod +x gradlew && ./gradlew assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk ../madina-farm.apk
 
@@ -50,9 +66,9 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v5.9
-          name: Madina Farm v5.9
-          body: "Madina Agriculture Farm APK (v5.9) with Email Login & Cloud Sync"
+          tag_name: v5.9.${{ github.run_number }}
+          name: Madina Farm v5.9.${{ github.run_number }}
+          body: "Madina Agriculture Farm APK with Custom Icon, Email Login & Cloud Sync"
           files: madina-farm.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
