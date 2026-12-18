@@ -55,6 +55,74 @@
     #radarMap{width:100%;height:290px;border-radius:12px;overflow:hidden;border:1px solid #cbd8ce;background:#1b2a20;margin-top:8px}
     .radar-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
 
+    /* New Madina Eazy Area Fullscreen Section */
+    section#eazyAreaSec:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#0d131a;color:#fff;z-index:3500;overflow:hidden;touch-action:none;direction:ltr;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+    .ea-top-hud{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(13,19,26,.96);border-bottom:1px solid #263241;padding:5px 8px;display:flex;flex-direction:column;gap:4px}
+    .ea-hud-row1{display:flex;align-items:center;justify-content:space-between;gap:4px}
+    .ea-back-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .ea-survey-pill{background:#17222f;border:1px solid #38bdf8;border-radius:8px;padding:4px 7px;font-size:12px;font-weight:800;color:#38bdf8;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+    .ea-arrow-live{background:#1c1917;border:1px solid #f59e0b;border-radius:8px;padding:4px 6px;font-size:10px;font-weight:700;color:#fbbf24;white-space:nowrap}
+    .ea-top-actions{display:flex;gap:4px;align-items:center}
+    .ea-search-btn{background:#0284c7;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:800;cursor:pointer}
+    .ea-opt-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .ea-units-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+    .ea-unit-box{background:#151e29;border:1px solid #253344;border-radius:6px;padding:2px}
+    .ea-unit-lbl{font-size:9px;color:#94a3b8}
+    .ea-unit-val{font-size:12px;font-weight:800;color:#34d399}
+    .ea-total-strip{display:flex;justify-content:space-between;align-items:center;background:#111b27;border:1px solid #1e3a5f;border-radius:6px;padding:2px 8px;font-size:11px;color:#93c5fd;cursor:pointer}
+    .ea-compass-box{position:fixed;top:102px;left:10px;z-index:22;width:64px;height:64px;border-radius:50%;background:rgba(13,19,26,.92);border:2px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .ea-compass-dial{position:relative;width:54px;height:54px;border-radius:50%;transition:transform .1s ease-out}
+    .ea-c-dir{position:absolute;font-size:9px;font-weight:900}
+    .ea-c-n{top:1px;left:50%;transform:translateX(-50%);color:#ef4444}
+    .ea-c-s{bottom:1px;left:50%;transform:translateX(-50%);color:#cbd5e1}
+    .ea-c-e{right:3px;top:50%;transform:translateY(-50%);color:#cbd5e1}
+    .ea-c-w{left:3px;top:50%;transform:translateY(-50%);color:#cbd5e1}
+    .ea-compass-needle{position:absolute;top:12px;left:25px;width:4px;height:30px;background:linear-gradient(to bottom,#ef4444 50%,#38bdf8 50%);border-radius:2px}
+    .ea-compass-deg{position:fixed;top:168px;left:10px;z-index:22;width:64px;text-align:center;background:rgba(13,19,26,.9);border:1px solid #334155;border-radius:6px;font-size:10px;font-weight:800;color:#fbbf24;padding:1px 0}
+    .ea-search-overlay{display:none;position:fixed;top:98px;left:10px;right:10px;z-index:45;background:#111827;border:1.5px solid #38bdf8;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.9);flex-direction:column;gap:8px}
+    .ea-search-overlay.open{display:flex}
+    .ea-search-row{display:flex;gap:6px}
+    .ea-search-results{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+    .ea-sr-item{background:#1f2937;padding:9px 10px;border-radius:8px;font-size:12px;color:#f8fafc;cursor:pointer;border:1px solid #374151}
+    #eaCanvasWrap{position:relative;width:100%;height:100%;background:#111827;touch-action:none}
+    #eaSurveyCanvas{display:block;width:100%;height:100%;touch-action:none}
+    .ea-crosshair{position:absolute;top:50%;left:50%;width:36px;height:36px;transform:translate(-50%,-50%);pointer-events:none;z-index:15}
+    .ea-crosshair::before,.ea-crosshair::after{content:'';position:absolute;background:#ef4444}
+    .ea-crosshair::before{top:17px;left:0;right:0;height:2px}.ea-crosshair::after{left:17px;top:0;bottom:0;width:2px}
+    .ea-crosshair-ring{position:absolute;inset:4px;border:2px solid #fbbf24;border-radius:50%}
+    .ea-side-tools{position:fixed;right:10px;top:52%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:8px}
+    .ea-s-btn{width:42px;height:42px;border-radius:11px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#fff;font-size:17px;font-weight:bold;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+    .ea-s-btn.active{background:#dc2626;border-color:#f87171}
+    .ea-s-btn.gps-on{background:#0284c7;border-color:#38bdf8}
+    .ea-coords-pill{position:fixed;bottom:64px;left:10px;z-index:20;background:rgba(13,19,26,.92);border:1px solid #38bdf8;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;color:#e0f2fe;cursor:pointer}
+    .ea-bottom-bar{position:fixed;bottom:10px;left:10px;right:10px;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:5px;background:rgba(13,19,26,.95);border:1px solid #263241;border-radius:14px;padding:6px 7px}
+    .ea-b-btn{flex:1;background:#1e293b;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:8px 3px;font-size:11px;font-weight:700;text-align:center;cursor:pointer}
+    .ea-b-btn.pin{flex:1.35;background:linear-gradient(135deg,#10b981,#059669);color:#000;font-size:13px;font-weight:900;border:none}
+    .ea-b-btn.newp{background:#0369a1;border-color:#38bdf8;color:#fff}
+    .ea-b-btn.cut.active{background:#f59e0b;border-color:#fef08a;color:#000;font-weight:900;box-shadow:0 0 12px rgba(245,158,11,.7)}
+    .ea-drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:50}
+    .ea-drawer-backdrop.open{display:flex;justify-content:flex-end;align-items:flex-start;padding:54px 10px 10px}
+    .ea-menu-card{width:315px;max-height:84vh;overflow-y:auto;background:#111827;border:1px solid #374151;border-radius:14px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:10px}
+    .ea-menu-title{font-size:15px;font-weight:800;color:#fbbf24;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2937;padding-bottom:6px}
+    .ea-m-section{background:#1f2937;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+    .ea-m-lbl{font-size:12px;color:#9ca3af;font-weight:700}
+    .ea-m-row{display:flex;gap:6px;flex-wrap:wrap}
+    .ea-m-btn{flex:1;background:#374151;color:#fff;border:1px solid #4b5563;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:700;cursor:pointer;text-align:center}
+    .ea-m-btn.primary{background:#f59e0b;color:#000;border:none}
+    .ea-m-btn.blue{background:#0284c7;color:#fff;border:none}
+    .ea-m-btn.green{background:#10b981;color:#000;border:none}
+    .ea-m-btn.danger{background:#7f1d1d;color:#fecaca;border:1px solid #991b1b}
+    .ea-dark-inp{width:100%;background:#0f172a;border:1px solid #475569;color:#fff;padding:8px 9px;border-radius:8px;font-size:13px;margin:0}
+    .ea-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:60;align-items:center;justify-content:center;padding:14px}
+    .ea-modal.open{display:flex}
+    .ea-modal-box{background:#111827;border:1px solid #374151;border-radius:14px;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;padding:14px}
+    .ea-step-card{background:#1f2937;border:1px solid #374151;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;line-height:1.65}
+    .ea-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+    .ea-table th,.ea-table td{border:1px solid #374151;padding:6px 4px;text-align:center}
+    .ea-table th{background:#1f2937;color:#fbbf24}
+    .ea-toast{position:fixed;top:102px;left:50%;transform:translateX(-50%);background:#0284c7;color:#fff;padding:7px 14px;border-radius:16px;font-size:12px;font-weight:700;z-index:55;display:none;max-width:92vw;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.65)}
+
+    /* Original Deh Map + KMZ Section */
     section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#1b2a20;z-index:3000;overflow:hidden;touch-action:none}
     body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
     #mapStage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;transform-origin:50% 50%;transition:transform .05s linear;background:radial-gradient(circle,#243b2b 0%,#142219 100%)}
@@ -98,7 +166,7 @@
 </head>
 <body>
   <header>
-    <div class="brand">🌱 مدينه زرعي فارم • مدينه فارم <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v5.6</span></div>
+    <div class="brand">🌱 مدينه زرعي فارم • مدينه فارم <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v5.8</span></div>
     <div class="tag">زمين جي ماپ • ديهه نقشو + KMZ • زرعي حساب، فصل ورهاست ۽ موسم</div>
   </header>
 
@@ -115,7 +183,8 @@
         <p class="muted" style="margin-bottom:0">سمورو رڪارڊ هن موبائل ۾ محفوظ رهندو.</p>
       </div>
       <div class="grid">
-        <button type="button" class="tile" onclick="show('land')"><span class="ico">📐</span><strong>زمين جي ماپ</strong><small>GPS + ديهه نقشو + KMZ</small></button>
+        <button type="button" class="tile" style="border:2px solid #16a34a;background:#f0fdf4" onclick="show('eazyAreaSec')"><span class="ico">📐</span><strong>زمين جي ماپ (Eazy Area)</strong><small>GPS + اوتارو فوٽو + ليڪ ڪٽيو</small></button>
+        <button type="button" class="tile" onclick="show('land')"><span class="ico">🗺️</span><strong>ديهه نقشو + KMZ</strong><small>3 پوائنٽ اوورلي + KMZ</small></button>
         <button type="button" class="tile" onclick="show('records')"><span class="ico">📒</span><strong>زمين جو رڪارڊ</strong><small>کاتو، سروي، بلاڪ</small></button>
         <button type="button" class="tile" onclick="show('finance')"><span class="ico">💰</span><strong>خرچ ۽ آمدني</strong><small>فصل ۽ حساب ڪتاب</small></button>
         <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong>موسم</strong><small>آٽو لوڪيشن، برسات ۽ ريڊار</small></button>
@@ -125,7 +194,6 @@
         <button type="button" class="tile tile-wide" onclick="show('calc')"><span class="ico">🧮</span><strong>فصل ورهاست، ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>هاري/زميندار ورهاست، واپاري ڪٽوتي، ڊالڊا/ڀاڻ ۽ JSON بيڪ اپ</small></button>
       </div>
 
-      <!-- اینڊرائيڊ ايپ ڊائونلوڊ ڪارڊ -->
       <div class="apk-banner">
         <div>
           <strong style="font-size:15px;display:block">📱 اینڊرائيڊ ايپ ڊائونلوڊ ڪريو (v5.6)</strong>
@@ -137,6 +205,168 @@
       <div class="note" style="margin-top:12px">
         توهان جا محفوظ رڪارڊ هن موبائل جي ايپ ۾ رهندا. ايپ ختم ڪرڻ يا موبائل جو ڊيٽا صاف ڪرڻ کان اڳ بيڪ اپ ضرور ڊائونلوڊ ڪريو.
       </div>
+    </section>
+
+    <!-- NEW MADINA EAZY AREA SECTION -->
+    <section id="eazyAreaSec" class="hidden">
+      <div class="ea-top-hud">
+        <div class="ea-hud-row1">
+          <button type="button" class="ea-back-btn" onclick="show('home')">🏠 گهر</button>
+          <div class="ea-survey-pill" onclick="eaToggleMenu()">📍 <span id="eaActivePlotName">نمبر 361</span></div>
+          <div class="ea-arrow-live" id="eaLiveArrowTxt">0.0 ft | 0° N</div>
+          <div class="ea-top-actions">
+            <button type="button" class="ea-search-btn" onclick="eaToggleSearchBar()">🔍</button>
+            <button type="button" class="ea-opt-btn" onclick="eaToggleMenu()">⚙️</button>
+          </div>
+        </div>
+        <div class="ea-units-grid">
+          <div class="ea-unit-box"><div class="ea-unit-lbl">بلاڪ (Block)</div><div class="ea-unit-val" id="eaValBlock">0.0000</div></div>
+          <div class="ea-unit-box"><div class="ea-unit-lbl">ايڪڙ (Acre)</div><div class="ea-unit-val" id="eaValAcre">0.000</div></div>
+          <div class="ea-unit-box"><div class="ea-unit-lbl">گهنٽا (Ghunta)</div><div class="ea-unit-val" id="eaValGhunta">0.00</div></div>
+          <div class="ea-unit-box"><div class="ea-unit-lbl">چورس فوٽ</div><div class="ea-unit-val" id="eaValSqft">0</div></div>
+        </div>
+        <div class="ea-total-strip" onclick="eaOpenReportModal()">
+          <span>📊 سڀني نمبرن جو ڪُل جوڙ (<span id="eaPlotCountTxt">1</span>):</span>
+          <span id="eaTotalAllTxt" style="font-weight:800;color:#34d399;">0.00 ايڪڙ (0.0 گهنٽا)</span>
+        </div>
+      </div>
+
+      <div class="ea-compass-box" onclick="eaStepCompassManual()">
+        <div class="ea-compass-dial" id="eaCompassDial">
+          <span class="ea-c-dir ea-c-n">N</span>
+          <span class="ea-c-dir ea-c-e">E</span>
+          <span class="ea-c-dir ea-c-s">S</span>
+          <span class="ea-c-dir ea-c-w">W</span>
+          <div class="ea-compass-needle"></div>
+        </div>
+      </div>
+      <div class="ea-compass-deg" id="eaCompassDegTxt">🧭 0° N</div>
+
+      <div class="ea-search-overlay" id="eaSearchBarOverlay">
+        <div style="font-size:12px;color:#93c5fd;">جاءِ چونڊيو يا Google Maps جا ڪوآرڊينيٽس (24.3139, 68.1702) پيسٽ ڪريو:</div>
+        <div class="ea-search-row">
+          <input type="text" class="ea-dark-inp" id="eaLocSearchInput" placeholder="ڳوٺ، شهر يا ڪوآرڊينيٽس..." oninput="eaFilterQuickPlaces()">
+          <button type="button" class="ea-m-btn blue" style="flex:0 0 60px;" onclick="eaPerformLocationSearch()">وڃو</button>
+          <button type="button" class="ea-m-btn danger" style="flex:0 0 36px;" onclick="eaToggleSearchBar()">✕</button>
+        </div>
+        <div class="ea-search-results" id="eaSearchResultsList"></div>
+      </div>
+
+      <div id="eaCanvasWrap">
+        <canvas id="eaSurveyCanvas"></canvas>
+        <div class="ea-crosshair"><div class="ea-crosshair-ring"></div></div>
+      </div>
+
+      <div class="ea-side-tools">
+        <button type="button" class="ea-s-btn" onclick="eaZoomBy(1)">+</button>
+        <button type="button" class="ea-s-btn" onclick="eaZoomBy(-1)">−</button>
+        <button type="button" class="ea-s-btn" id="eaGpsBtn" onclick="eaLocateUserGPS(true)">🔵</button>
+        <button type="button" class="ea-s-btn" id="eaLockBtn" onclick="eaToggleLock()">🔓</button>
+      </div>
+
+      <div class="ea-coords-pill" id="eaCoordsDisplay" onclick="eaManualPinBlueDot()">🎯 24.31390, 68.17020</div>
+
+      <div class="ea-bottom-bar">
+        <button type="button" class="ea-b-btn" onclick="eaUndoPoint()">↩ واپس</button>
+        <button type="button" class="ea-b-btn cut" id="eaCutModeBtn" onclick="eaToggleCutMode()">✂️ ليڪ ڪٽيو</button>
+        <button type="button" class="ea-b-btn pin" onclick="eaAddPinAtCrosshair()">+ نشان هڻو</button>
+        <button type="button" class="ea-b-btn newp" onclick="eaPromptNewPlot()">➕ نئون نمبر</button>
+      </div>
+
+      <div class="ea-drawer-backdrop" id="eaMenuDrawer" onclick="eaCloseMenuOnBg(event)">
+        <div class="ea-menu-card">
+          <div class="ea-menu-title">
+            <span>Madina Eazy Area</span>
+            <button type="button" class="ea-m-btn danger" style="flex:0 0 32px;padding:4px;" onclick="eaToggleMenu()">✕</button>
+          </div>
+
+          <div class="ea-m-section">
+            <div class="ea-m-lbl">1. موڊ چونڊيو (نقشو يا اوتارو)</div>
+            <div class="ea-m-row">
+              <button type="button" class="ea-m-btn primary" id="eaBtnModeMap" onclick="eaSwitchMode('map')">🛰 سيٽلائيٽ نقشو</button>
+              <button type="button" class="ea-m-btn" id="eaBtnModeUtaro" onclick="eaSwitchMode('utaro')">📄 اوتارو فوٽو</button>
+            </div>
+            <div class="ea-m-row" id="eaMapLayerRow">
+              <button type="button" class="ea-m-btn" onclick="eaSetMapStyle('sat')">سيٽلائيٽ (Satellite)</button>
+              <button type="button" class="ea-m-btn" onclick="eaSetMapStyle('street')">روڊ نقشو (Street)</button>
+            </div>
+          </div>
+
+          <div class="ea-m-section">
+            <div class="ea-m-lbl">2. لائيو GPS ۽ لوڪيشن</div>
+            <div class="ea-m-row">
+              <button type="button" class="ea-m-btn blue" onclick="eaToggleMenu();eaLocateUserGPS(true)">🔵 لائيو GPS</button>
+              <button type="button" class="ea-m-btn" onclick="eaToggleMenu();eaToggleSearchBar()">🔍 لوڪيشن سرچ</button>
+            </div>
+            <div class="ea-m-row">
+              <button type="button" class="ea-m-btn" onclick="eaToggleMenu();eaManualPinBlueDot()">📍 هتي نيرو نقطو رکو</button>
+              <button type="button" class="ea-m-btn green" onclick="eaToggleMenu();show('home')">🏠 مدينه فارم واپس</button>
+            </div>
+          </div>
+
+          <div class="ea-m-section" id="eaUtaroControlsSec" style="display:none;">
+            <div class="ea-m-lbl">3. اوتارو فوٽو ۽ ماپ اسڪيل (Utaro Scale)</div>
+            <input type="file" id="eaUtaroFileInput" accept="image/*" style="display:none;" onchange="eaLoadUtaroImage(event)">
+            <div class="ea-m-row">
+              <button type="button" class="ea-m-btn blue" onclick="document.getElementById('eaUtaroFileInput').click()">🖼 اوتارو فوٽو وجهو</button>
+              <button type="button" class="ea-m-btn primary" onclick="eaToggleMenu();eaStartScaleCalibration()">📏 ماپ سيٽ (Scale)</button>
+            </div>
+            <div id="eaScaleStatus" style="font-size:11px;color:#34d399;">موجوده اسڪيل: 1 px = 1.00 ft</div>
+          </div>
+
+          <div class="ea-m-section">
+            <div class="ea-m-lbl">4. محفوظ ٿيل سروي نمبر (سڀ گڏيل)</div>
+            <div class="ea-m-row" id="eaPlotListContainer"></div>
+            <div class="ea-m-row">
+              <input type="text" class="ea-dark-inp" id="eaNewPlotInput" placeholder="نئون نمبر (مثال: 362)">
+              <button type="button" class="ea-m-btn green" style="flex:0 0 70px;" onclick="eaCreateNewPlot()">+ ٺاهيو</button>
+            </div>
+            <div class="ea-m-row">
+              <button type="button" class="ea-m-btn" onclick="eaClearCurrentPlot()">🗑 موجوده نمبر صاف</button>
+              <button type="button" class="ea-m-btn danger" onclick="eaDeleteAllPlots()">⚠️ سڀ نمبر ڊاهيو</button>
+            </div>
+          </div>
+
+          <div class="ea-m-section">
+            <div class="ea-m-lbl">5. ڊبل چيڪ رپورٽ ۽ ڪيلڪيوليٽر</div>
+            <div class="ea-m-row">
+              <button type="button" class="ea-m-btn blue" onclick="eaToggleMenu();eaOpenReportModal()">📋 سڀ نمبر ڊبل چيڪ</button>
+              <button type="button" class="ea-m-btn" onclick="eaToggleMenu();eaOpenCalcModal()">🧮 ايڪڙ ڪيلڪيوليٽر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ea-modal" id="eaReportModal">
+        <div class="ea-modal-box">
+          <div class="ea-menu-title">
+            <span>📋 سڀني نمبرن جي ڊبل چيڪ رپورٽ</span>
+            <button type="button" class="ea-m-btn danger" style="flex:0 0 32px;padding:4px;" onclick="document.getElementById('eaReportModal').classList.remove('open')">✕</button>
+          </div>
+          <div id="eaReportContent"></div>
+        </div>
+      </div>
+
+      <div class="ea-modal" id="eaCalcModal">
+        <div class="ea-modal-box">
+          <div class="ea-menu-title">
+            <span>🧮 سنڌي زمين ماپ ڪيلڪيوليٽر</span>
+            <button type="button" class="ea-m-btn danger" style="flex:0 0 32px;padding:4px;" onclick="document.getElementById('eaCalcModal').classList.remove('open')">✕</button>
+          </div>
+          <div class="ea-step-card">
+            <div style="margin-bottom:6px;">چورس فوٽ (Sq. Feet) لکو:</div>
+            <input type="number" class="ea-dark-inp" id="eaCalcSqftInput" placeholder="مثال: 43560" oninput="eaRunQuickCalc()">
+            <div id="eaCalcOutput" style="margin-top:10px;line-height:1.8;color:#34d399;"></div>
+          </div>
+          <div class="ea-step-card" style="font-size:12px;color:#cbd5e1;">
+            1 گهنٽو = 1,089 چورس فوٽ<br>
+            40 گهنٽا = 1 ايڪڙ (43,560 چورس فوٽ)<br>
+            16 ايڪڙ = 1 بلاڪ (696,960 چورس فوٽ)
+          </div>
+        </div>
+      </div>
+
+      <div class="ea-toast" id="eaToastMsg"></div>
     </section>
 
     <section id="land" class="hidden">
@@ -601,17 +831,17 @@
           <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوک ۽ سار سنڀال</small></button>
           <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ جا يونٽ</small></button>
           <button type="button" class="tile" onclick="show('calc')"><span class="ico">💾</span><strong>ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>ورهاست، حساب ۽ بيڪ اپ</small></button>
-          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v5.6)</small></button>
+          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v5.8)</small></button>
           <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/download/v5.6/madina-farm.apk" class="tile" style="text-decoration:none"><span class="ico">📥</span><strong>ايپ ڊائونلوڊ (APK)</strong><small>اینڊرائيڊ فائل ڊائونلوڊ ڪريو</small></a>
         </div>
-        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v5.6</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
+        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v5.8</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
       </div>
     </section>
   </main>
 
   <nav>
     <button type="button" data-tab="home" class="active" onclick="show('home')"><b>🏠</b>گهر</button>
-    <button type="button" data-tab="land" onclick="show('land')"><b>📍</b>ماپ</button>
+    <button type="button" data-tab="eazyAreaSec" onclick="show('eazyAreaSec')"><b>📐</b>ماپ</button>
     <button type="button" data-tab="records" onclick="show('records')"><b>📒</b>رڪارڊ</button>
     <button type="button" data-tab="finance" onclick="show('finance')"><b>💰</b>حساب</button>
     <button type="button" data-tab="more" onclick="show('more')"><b>⚙️</b>وڌيڪ</button>
@@ -619,8 +849,8 @@
 
   <script>
     "use strict";
-    const APP_VERSION = "v5.7";
-    const ALL_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","mf_last_weather","mf_last_weather_v2"];
+    const APP_VERSION = "v5.8";
+    const ALL_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","mf_last_weather","mf_last_weather_v2","madina_eazy_area_v6_data"];
     let pts = [], map = null, baseTile = null, polyLayer = null, rubberLine = null, overlayGroup = null, circleGroup = null, calMarkerGroup = null;
     let measureMode = "field", mapActionMode = "measure", tapToAdd = true, isSatellite = true, selectedIdx = -1, mapAngle = 0;
     let pinchStartAngle = null, pinchStartMapAngle = 0;
@@ -688,6 +918,9 @@
           if(map) map.invalidateSize();
           drawOfflineCanvas();
         }
+        if(!document.getElementById("eazyAreaSec")?.classList.contains("hidden")){
+          eaResizeCanvas();
+        }
       });
       registerOfflineWorker();
       const now = new Date();
@@ -695,15 +928,20 @@
       if(todayEl) todayEl.textContent = now.toISOString().slice(0, 10);
       renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCircles(); runCalc();
       toggleCustomHariPct(); updateRateBasisLabel(); runCropShareCalc(); renderCropShareHistory();
+      eaLoadData(); eaStartOrientationListener();
     });
 
     function show(id){
       document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
       const t = document.getElementById(id);
       if(t) t.classList.remove("hidden");
-      document.body.classList.toggle("land-fullscreen", id === "land");
-      const activeNav = id === "more" ? "more" : (["home","land","records","finance"].includes(id) ? id : "more");
+      const isFull = (id === "land" || id === "eazyAreaSec");
+      document.body.classList.toggle("land-fullscreen", isFull);
+      const activeNav = id === "more" ? "more" : (["home","eazyAreaSec","records","finance"].includes(id) ? id : "more");
       document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === activeNav));
+      if(id === "eazyAreaSec"){
+        setTimeout(() => { eaResizeCanvas(); eaLocateUserGPS(false); }, 60);
+      }
       if(id === "land"){
         initMap();
         setTimeout(() => { if(map) map.invalidateSize(); redraw(); renderCircles(); renderCalMarkers(); }, 150);
@@ -719,6 +957,570 @@
       window.scrollTo(0, 0);
     }
 
+    /* ================= NEW MADINA EAZY AREA ENGINE ================= */
+    const EA_GHUNTA_SQFT = 1089, EA_ACRE_SQFT = 43560, EA_BLOCK_SQFT = 696960, EA_EARTH_R = 6378137;
+    const EA_STORAGE_KEY = 'madina_eazy_area_v6_data';
+    const EA_SINDH_PLACES = [
+      { name: 'Kothi / Warai Area (ڪوٺي / وارائي)', lat: 24.3139, lng: 68.1702 },
+      { name: 'Jati Town (جاتي - ضلعو سجاول)', lat: 24.3540, lng: 68.2670 },
+      { name: 'Sujawal (سجاول)', lat: 24.6064, lng: 68.0719 },
+      { name: 'Golarchi / S.F. Rahu (گولاڙچي)', lat: 24.6465, lng: 68.5414 },
+      { name: 'Badin (بدين)', lat: 24.6558, lng: 68.8383 },
+      { name: 'Thatta (ٺٽو)', lat: 24.7461, lng: 67.9243 },
+      { name: 'Chuhar Jamali (چوهڙ جمالي)', lat: 24.4267, lng: 67.9922 },
+      { name: 'Mirpur Bathoro (ميرپور بٺورو)', lat: 24.7281, lng: 68.2528 },
+      { name: 'Daro (دڙو)', lat: 24.7936, lng: 68.1806 },
+      { name: 'Belo (ٻيلو)', lat: 24.6392, lng: 67.9686 },
+      { name: 'Matli (ماتلي)', lat: 25.0428, lng: 68.6558 },
+      { name: 'Tando Muhammad Khan (ٽنڊو محمد خان)', lat: 25.1239, lng: 68.5389 },
+      { name: 'Hyderabad (حيدرآباد)', lat: 25.3960, lng: 68.3578 }
+    ];
+
+    const eaCanvas = document.getElementById('eaSurveyCanvas');
+    const eaCtx = eaCanvas.getContext('2d', { alpha: false });
+    let eaAppMode = 'map', eaMapStyle = 'sat', eaIsLocked = false, eaCutMode = false, eaCutStart = null, eaCutCurrentPos = null, eaRenderQueued = false;
+    let eaMapLat = 24.3139, eaMapLng = 68.1702, eaMapZoom = 16;
+    const eaTileCache = new Map();
+    let eaUserGps = null, eaGpsWatchId = null, eaCompassHeading = 0;
+    let eaBgImage = null, eaScaleFtPerPx = 1.0, eaCamX = 0, eaCamY = 0, eaCamZoom = 1.0, eaCalibratingScale = false, eaCalibPoints = [];
+    const eaColors = ['#10b981', '#38bdf8', '#f59e0b', '#f43f5e', '#a855f7', '#eab308', '#14b8a6', '#fb7185'];
+    let eaPlots = [{ id: 1, name: '361', color: eaColors[0], mapPoints: [], utaroPoints: [] }];
+    let eaActivePlotId = 1, eaDraggingVertex = null, eaIsPanning = false, eaLastTouch = null, eaPinchDist = null;
+
+    function eaScheduleDraw() {
+      if (eaRenderQueued) return;
+      eaRenderQueued = true;
+      requestAnimationFrame(() => { eaRenderQueued = false; eaDraw(); });
+    }
+    function eaSaveData() {
+      try { localStorage.setItem(EA_STORAGE_KEY, JSON.stringify({ plots: eaPlots, activePlotId: eaActivePlotId, mapLat: eaMapLat, mapLng: eaMapLng, mapZoom: eaMapZoom, scaleFtPerPx: eaScaleFtPerPx, userGps: eaUserGps })); } catch (e) {}
+    }
+    function eaLoadData() {
+      try {
+        const raw = localStorage.getItem(EA_STORAGE_KEY);
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        if (Array.isArray(st.plots) && st.plots.length > 0) { eaPlots = st.plots; eaActivePlotId = st.activePlotId || eaPlots[0].id; }
+        if (typeof st.mapLat === 'number') eaMapLat = st.mapLat;
+        if (typeof st.mapLng === 'number') eaMapLng = st.mapLng;
+        if (typeof st.mapZoom === 'number') eaMapZoom = st.mapZoom;
+        if (typeof st.scaleFtPerPx === 'number') eaScaleFtPerPx = st.scaleFtPerPx;
+        if (st.userGps && typeof st.userGps.lat === 'number') eaUserGps = st.userGps;
+      } catch (e) {}
+    }
+    function eaShowToast(msg) {
+      const t = document.getElementById('eaToastMsg');
+      t.textContent = msg; t.style.display = 'block';
+      clearTimeout(window._eaToastTimer);
+      window._eaToastTimer = setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+    function eaResizeCanvas() {
+      eaCanvas.width = window.innerWidth; eaCanvas.height = window.innerHeight;
+      eaScheduleDraw();
+    }
+    function eaGetActivePlot() { return eaPlots.find(p => p.id === eaActivePlotId) || eaPlots[0]; }
+    function eaGetActivePoints(plot = eaGetActivePlot()) { return eaAppMode === 'map' ? plot.mapPoints : plot.utaroPoints; }
+    function eaGetCardinal(deg) { return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8]; }
+    function eaUpdateCompassUI(deg) {
+      eaCompassHeading = (deg + 360) % 360;
+      document.getElementById('eaCompassDial').style.transform = `rotate(${-eaCompassHeading}deg)`;
+      document.getElementById('eaCompassDegTxt').textContent = `🧭 ${Math.round(eaCompassHeading)}° ${eaGetCardinal(eaCompassHeading)}`;
+    }
+    function eaStepCompassManual() {
+      eaEnableCompassSensor(); eaUpdateCompassUI(eaCompassHeading + 45);
+      eaShowToast(`🧭 قطب نما: ${Math.round(eaCompassHeading)}° ${eaGetCardinal(eaCompassHeading)}`);
+    }
+    function eaEnableCompassSensor() {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission().then(st => { if (st === 'granted') eaStartOrientationListener(); }).catch(() => {});
+      } else eaStartOrientationListener();
+    }
+    function eaStartOrientationListener() {
+      window.addEventListener('deviceorientationabsolute', e => { if (e.alpha !== null) eaUpdateCompassUI(360 - e.alpha); }, true);
+      window.addEventListener('deviceorientation', e => {
+        if (e.webkitCompassHeading !== undefined) eaUpdateCompassUI(e.webkitCompassHeading);
+        else if (e.alpha !== null) eaUpdateCompassUI(360 - e.alpha);
+      }, true);
+    }
+    function eaLatLngToWorldPx(lat, lng, zoom) {
+      const scale = 256 * Math.pow(2, zoom), x = (lng + 180) / 360 * scale;
+      const siny = Math.sin(lat * Math.PI / 180), clamped = Math.min(Math.max(siny, -0.9999), 0.9999);
+      return { x, y: (0.5 - Math.log((1 + clamped) / (1 - clamped)) / (4 * Math.PI)) * scale };
+    }
+    function eaWorldPxToLatLng(x, y, zoom) {
+      const scale = 256 * Math.pow(2, zoom), lng = (x / scale) * 360 - 180, n = Math.PI - 2 * Math.PI * y / scale;
+      return { lat: 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), lng };
+    }
+    function eaLatLngToScreen(lat, lng) {
+      const cPx = eaLatLngToWorldPx(eaMapLat, eaMapLng, eaMapZoom), pPx = eaLatLngToWorldPx(lat, lng, eaMapZoom);
+      return { x: eaCanvas.width / 2 + (pPx.x - cPx.x), y: eaCanvas.height / 2 + (pPx.y - cPx.y) };
+    }
+    function eaScreenToLatLng(sx, sy) {
+      const cPx = eaLatLngToWorldPx(eaMapLat, eaMapLng, eaMapZoom);
+      return eaWorldPxToLatLng(cPx.x + (sx - eaCanvas.width / 2), cPx.y + (sy - eaCanvas.height / 2), eaMapZoom);
+    }
+    function eaGeoDistFt(p1, p2) {
+      const toRad = d => d * Math.PI / 180, dLat = toRad(p2.lat - p1.lat), dLng = toRad(p2.lng - p1.lng);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(p1.lat)) * Math.cos(toRad(p2.lat)) * Math.sin(dLng / 2) ** 2;
+      return EA_EARTH_R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 3.280839895;
+    }
+    function eaGeoAreaSqFt(pts) {
+      if (pts.length < 3) return 0;
+      const toRad = d => d * Math.PI / 180;
+      let total = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const p1 = pts[i], p2 = pts[(i + 1) % pts.length];
+        total += toRad(p2.lng - p1.lng) * (2 + Math.sin(toRad(p1.lat)) + Math.sin(toRad(p2.lat)));
+      }
+      return Math.abs(total * EA_EARTH_R * EA_EARTH_R / 2) * 10.7639104167;
+    }
+    function eaGetTileImage(z, x, y, style) {
+      const maxTile = Math.pow(2, z), wrappedX = ((x % maxTile) + maxTile) % maxTile;
+      if (y < 0 || y >= maxTile) return null;
+      const key = `${style}_${z}_${wrappedX}_${y}`;
+      if (eaTileCache.has(key)) return eaTileCache.get(key);
+      if (eaTileCache.size > 400) eaTileCache.delete(eaTileCache.keys().next().value);
+      const img = new Image(); img.crossOrigin = 'anonymous';
+      img.src = style === 'sat' ? `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${wrappedX}` : `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`;
+      img.onload = () => eaScheduleDraw();
+      eaTileCache.set(key, img);
+      return img;
+    }
+    function eaScreenToWorld(sx, sy) { return { x: (sx - eaCanvas.width / 2 - eaCamX) / eaCamZoom, y: (sy - eaCanvas.height / 2 - eaCamY) / eaCamZoom }; }
+    function eaWorldToScreen(wx, wy) { return { x: wx * eaCamZoom + eaCanvas.width / 2 + eaCamX, y: wy * eaCamZoom + eaCanvas.height / 2 + eaCamY }; }
+    function eaUtaroDistFt(p1, p2) { return Math.hypot(p2.x - p1.x, p2.y - p1.y) * eaScaleFtPerPx; }
+    function eaUtaroAreaSqFt(pts) {
+      if (pts.length < 3) return 0;
+      let areaPx = 0;
+      for (let i = 0; i < pts.length; i++) { const j = (i + 1) % pts.length; areaPx += pts[i].x * pts[j].y - pts[j].x * pts[i].y; }
+      return (Math.abs(areaPx) / 2) * (eaScaleFtPerPx * eaScaleFtPerPx);
+    }
+    function eaUpdateHUD() {
+      const plot = eaGetActivePlot();
+      document.getElementById('eaActivePlotName').textContent = 'نمبر ' + plot.name;
+      const pts = eaGetActivePoints(plot);
+      const sqft = eaAppMode === 'map' ? eaGeoAreaSqFt(pts) : eaUtaroAreaSqFt(pts);
+      document.getElementById('eaValSqft').textContent = Math.round(sqft).toLocaleString();
+      document.getElementById('eaValGhunta').textContent = (sqft / EA_GHUNTA_SQFT).toFixed(2);
+      document.getElementById('eaValAcre').textContent = (sqft / EA_ACRE_SQFT).toFixed(3);
+      document.getElementById('eaValBlock').textContent = (sqft / EA_BLOCK_SQFT).toFixed(4);
+
+      let allSqft = 0;
+      eaPlots.forEach(p => { const pPts = eaGetActivePoints(p); allSqft += eaAppMode === 'map' ? eaGeoAreaSqFt(pPts) : eaUtaroAreaSqFt(pPts); });
+      document.getElementById('eaPlotCountTxt').textContent = eaPlots.length;
+      document.getElementById('eaTotalAllTxt').textContent = `${(allSqft / EA_ACRE_SQFT).toFixed(2)} ايڪڙ (${(allSqft / EA_GHUNTA_SQFT).toFixed(1)} گهنٽا)`;
+
+      if (eaAppMode === 'map') {
+        document.getElementById('eaCoordsDisplay').textContent = `${eaUserGps ? '🔵 GPS' : '📍 ٽارگيٽ'}: ${eaMapLat.toFixed(5)}, ${eaMapLng.toFixed(5)}`;
+        if (pts.length > 0) {
+          const last = pts[pts.length - 1], d = eaGeoDistFt(last, { lat: eaMapLat, lng: eaMapLng }), lastSc = eaLatLngToScreen(last.lat, last.lng);
+          const angle = (Math.atan2(eaCanvas.width / 2 - lastSc.x, lastSc.y - eaCanvas.height / 2) * 180 / Math.PI + 360) % 360;
+          document.getElementById('eaLiveArrowTxt').textContent = `${d.toFixed(1)} ft | ${Math.round(angle)}° ${eaGetCardinal(angle)}`;
+          eaUpdateCompassUI(angle);
+        } else document.getElementById('eaLiveArrowTxt').textContent = `0.0 ft | 0° N`;
+      } else {
+        document.getElementById('eaCoordsDisplay').textContent = `Utaro • 1px = ${eaScaleFtPerPx.toFixed(2)}ft`;
+        const cw = eaScreenToWorld(eaCanvas.width / 2, eaCanvas.height / 2);
+        if (eaCalibratingScale && eaCalibPoints.length === 1) {
+          document.getElementById('eaLiveArrowTxt').textContent = `اسڪيل: ${Math.hypot(cw.x - eaCalibPoints[0].x, cw.y - eaCalibPoints[0].y).toFixed(1)} px`;
+        } else if (pts.length > 0) {
+          const last = pts[pts.length - 1], d = eaUtaroDistFt(last, cw);
+          const angle = (Math.atan2(cw.x - last.x, last.y - cw.y) * 180 / Math.PI + 360) % 360;
+          document.getElementById('eaLiveArrowTxt').textContent = `${d.toFixed(1)} ft | ${Math.round(angle)}° ${eaGetCardinal(angle)}`;
+          eaUpdateCompassUI(angle);
+        } else document.getElementById('eaLiveArrowTxt').textContent = `0.0 ft | 0° N`;
+      }
+    }
+    function eaDraw() {
+      eaCtx.fillStyle = '#111827'; eaCtx.fillRect(0, 0, eaCanvas.width, eaCanvas.height);
+      if (eaAppMode === 'map') {
+        const z = Math.round(eaMapZoom), cPx = eaLatLngToWorldPx(eaMapLat, eaMapLng, z);
+        const startX = Math.floor((cPx.x - eaCanvas.width / 2) / 256), endX = Math.floor((cPx.x + eaCanvas.width / 2) / 256);
+        const startY = Math.floor((cPx.y - eaCanvas.height / 2) / 256), endY = Math.floor((cPx.y + eaCanvas.height / 2) / 256);
+        for (let tx = startX; tx <= endX; tx++) {
+          for (let ty = startY; ty <= endY; ty++) {
+            const sx = Math.round(eaCanvas.width / 2 + (tx * 256 - cPx.x)), sy = Math.round(eaCanvas.height / 2 + (ty * 256 - cPx.y));
+            const tile = eaGetTileImage(z, tx, ty, eaMapStyle);
+            if (tile && tile.complete && tile.naturalWidth > 0) eaCtx.drawImage(tile, sx, sy, 256, 256);
+            else { eaCtx.fillStyle = '#16202e'; eaCtx.fillRect(sx, sy, 256, 256); eaCtx.strokeStyle = '#1f2d40'; eaCtx.strokeRect(sx, sy, 256, 256); }
+          }
+        }
+        if (eaUserGps) {
+          const gSc = eaLatLngToScreen(eaUserGps.lat, eaUserGps.lng);
+          eaCtx.beginPath(); eaCtx.arc(gSc.x, gSc.y, 18, 0, Math.PI * 2); eaCtx.fillStyle = 'rgba(56,189,248,.28)'; eaCtx.fill();
+          eaCtx.beginPath(); eaCtx.arc(gSc.x, gSc.y, 8, 0, Math.PI * 2); eaCtx.fillStyle = '#0284c7'; eaCtx.fill();
+          eaCtx.lineWidth = 2.5; eaCtx.strokeStyle = '#fff'; eaCtx.stroke();
+        }
+      } else {
+        eaCtx.save(); eaCtx.translate(eaCanvas.width / 2 + eaCamX, eaCanvas.height / 2 + eaCamY); eaCtx.scale(eaCamZoom, eaCamZoom);
+        if (eaBgImage) eaCtx.drawImage(eaBgImage, -eaBgImage.width / 2, -eaBgImage.height / 2);
+        else {
+          eaCtx.strokeStyle = '#1e293b'; eaCtx.lineWidth = 1 / eaCamZoom;
+          for (let x = -2000; x <= 2000; x += 60) { eaCtx.beginPath(); eaCtx.moveTo(x, -2000); eaCtx.lineTo(x, 2000); eaCtx.stroke(); }
+          for (let y = -2000; y <= 2000; y += 60) { eaCtx.beginPath(); eaCtx.moveTo(-2000, y); eaCtx.lineTo(2000, y); eaCtx.stroke(); }
+        }
+        eaCtx.restore();
+      }
+      eaPlots.forEach(plot => {
+        const isCurrent = plot.id === eaActivePlotId, rawPts = eaGetActivePoints(plot);
+        if (rawPts.length === 0) return;
+        const scPts = rawPts.map(p => eaAppMode === 'map' ? eaLatLngToScreen(p.lat, p.lng) : eaWorldToScreen(p.x, p.y));
+        eaCtx.beginPath(); eaCtx.moveTo(scPts[0].x, scPts[0].y);
+        for (let i = 1; i < scPts.length; i++) eaCtx.lineTo(scPts[i].x, scPts[i].y);
+        if (scPts.length >= 3) { eaCtx.closePath(); eaCtx.fillStyle = isCurrent ? plot.color + '44' : plot.color + '26'; eaCtx.fill(); }
+        eaCtx.strokeStyle = plot.color; eaCtx.lineWidth = isCurrent ? 3 : 2.2; eaCtx.stroke();
+        const segCount = scPts.length >= 3 ? scPts.length : scPts.length - 1;
+        for (let i = 0; i < segCount; i++) {
+          const a = scPts[i], b = scPts[(i + 1) % scPts.length], ftVal = eaAppMode === 'map' ? eaGeoDistFt(rawPts[i], rawPts[(i + 1) % rawPts.length]) : eaUtaroDistFt(rawPts[i], rawPts[(i + 1) % rawPts.length]);
+          const label = ftVal.toFixed(1) + "'", mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+          eaCtx.font = 'bold 11px sans-serif'; const w = eaCtx.measureText(label).width + 8;
+          eaCtx.fillStyle = 'rgba(13,19,26,0.9)'; eaCtx.fillRect(mx - w / 2, my - 8, w, 16);
+          eaCtx.fillStyle = isCurrent ? '#fbbf24' : '#e2e8f0'; eaCtx.textAlign = 'center'; eaCtx.textBaseline = 'middle';
+          eaCtx.fillText(label, mx, my);
+        }
+        if (scPts.length >= 3) {
+          let cx = 0, cy = 0; scPts.forEach(p => { cx += p.x; cy += p.y; }); cx /= scPts.length; cy /= scPts.length;
+          const sq = eaAppMode === 'map' ? eaGeoAreaSqFt(rawPts) : eaUtaroAreaSqFt(rawPts);
+          eaCtx.font = '900 13px sans-serif'; eaCtx.fillStyle = '#fff'; eaCtx.textAlign = 'center';
+          eaCtx.fillText(`#${plot.name} (${(sq / EA_ACRE_SQFT).toFixed(2)} Ac)`, cx, cy);
+        }
+        if (isCurrent && !eaCutMode) {
+          scPts.forEach((p, idx) => {
+            eaCtx.beginPath(); eaCtx.arc(p.x, p.y, 7.5, 0, Math.PI * 2);
+            eaCtx.fillStyle = idx === scPts.length - 1 ? '#fbbf24' : '#fff'; eaCtx.fill();
+            eaCtx.lineWidth = 2; eaCtx.strokeStyle = '#000'; eaCtx.stroke();
+          });
+        }
+      });
+      if (eaCutMode && eaCutStart && eaCutCurrentPos) {
+        eaCtx.beginPath(); eaCtx.moveTo(eaCutStart.screenPos.x, eaCutStart.screenPos.y); eaCtx.lineTo(eaCutCurrentPos.x, eaCutCurrentPos.y);
+        eaCtx.strokeStyle = '#ef4444'; eaCtx.lineWidth = 3.5; eaCtx.setLineDash([8, 5]); eaCtx.stroke(); eaCtx.setLineDash([]);
+        eaCtx.beginPath(); eaCtx.arc(eaCutStart.screenPos.x, eaCutStart.screenPos.y, 8, 0, Math.PI * 2); eaCtx.fillStyle = '#ef4444'; eaCtx.fill(); eaCtx.strokeStyle = '#fff'; eaCtx.lineWidth = 2; eaCtx.stroke();
+        eaCtx.beginPath(); eaCtx.arc(eaCutCurrentPos.x, eaCutCurrentPos.y, 8, 0, Math.PI * 2); eaCtx.fillStyle = '#fbbf24'; eaCtx.fill(); eaCtx.strokeStyle = '#000'; eaCtx.lineWidth = 2; eaCtx.stroke();
+      }
+      const activePts = eaGetActivePoints(), cx = eaCanvas.width / 2, cy = eaCanvas.height / 2;
+      if (eaAppMode === 'utaro' && eaCalibratingScale && eaCalibPoints.length === 1) {
+        const p0 = eaWorldToScreen(eaCalibPoints[0].x, eaCalibPoints[0].y);
+        eaCtx.beginPath(); eaCtx.moveTo(p0.x, p0.y); eaCtx.lineTo(cx, cy); eaCtx.strokeStyle = '#38bdf8'; eaCtx.setLineDash([6, 4]); eaCtx.lineWidth = 2.5; eaCtx.stroke(); eaCtx.setLineDash([]);
+      } else if (activePts.length > 0 && !eaCutMode) {
+        const lastRaw = activePts[activePts.length - 1], lastSc = eaAppMode === 'map' ? eaLatLngToScreen(lastRaw.lat, lastRaw.lng) : eaWorldToScreen(lastRaw.x, lastRaw.y);
+        const liveFt = eaAppMode === 'map' ? eaGeoDistFt(lastRaw, { lat: eaMapLat, lng: eaMapLng }) : eaUtaroDistFt(lastRaw, eaScreenToWorld(cx, cy));
+        eaCtx.beginPath(); eaCtx.moveTo(lastSc.x, lastSc.y); eaCtx.lineTo(cx, cy); eaCtx.strokeStyle = '#fbbf24'; eaCtx.setLineDash([7, 4]); eaCtx.lineWidth = 2.5; eaCtx.stroke(); eaCtx.setLineDash([]);
+        const midX = (lastSc.x + cx) / 2, midY = (lastSc.y + cy) / 2, badgeTxt = `${liveFt.toFixed(1)} ft`;
+        eaCtx.font = '900 13px sans-serif'; const bw = eaCtx.measureText(badgeTxt).width + 14;
+        eaCtx.fillStyle = '#f59e0b'; eaCtx.fillRect(midX - bw / 2, midY - 11, bw, 22);
+        eaCtx.strokeStyle = '#000'; eaCtx.lineWidth = 1.5; eaCtx.strokeRect(midX - bw / 2, midY - 11, bw, 22);
+        eaCtx.fillStyle = '#000'; eaCtx.textAlign = 'center'; eaCtx.textBaseline = 'middle'; eaCtx.fillText(badgeTxt, midX, midY);
+      }
+      eaUpdateHUD();
+    }
+    function eaAddPinAtCrosshair() {
+      if (eaCutMode) eaToggleCutMode(false);
+      if (eaAppMode === 'utaro' && eaCalibratingScale) {
+        const pt = eaScreenToWorld(eaCanvas.width / 2, eaCanvas.height / 2); eaCalibPoints.push(pt);
+        if (eaCalibPoints.length === 1) eaShowToast('هاڻي دنگ جي ٻي ڪنڊ تي وڃي (+) دٻايو');
+        else if (eaCalibPoints.length === 2) {
+          const pxDist = Math.hypot(eaCalibPoints[1].x - eaCalibPoints[0].x, eaCalibPoints[1].y - eaCalibPoints[0].y);
+          const realFt = prompt('هن دنگ جا اصل فوٽ لکو (مثال: 619):');
+          if (realFt && !isNaN(realFt) && Number(realFt) > 0 && pxDist > 0) {
+            eaScaleFtPerPx = Number(realFt) / pxDist;
+            document.getElementById('eaScaleStatus').textContent = `موجوده اسڪيل: 1 px = ${eaScaleFtPerPx.toFixed(3)} ft`;
+            eaSaveData(); eaShowToast('ماپ (Scale) ڪاميابي سان سيٽ ٿي ويو!');
+          }
+          eaCalibratingScale = false; eaCalibPoints = [];
+        }
+        eaScheduleDraw(); return;
+      }
+      const pts = eaGetActivePoints();
+      if (eaAppMode === 'map') pts.push({ lat: eaMapLat, lng: eaMapLng });
+      else pts.push(eaScreenToWorld(eaCanvas.width / 2, eaCanvas.height / 2));
+      eaSaveData(); eaScheduleDraw();
+    }
+    function eaUndoPoint() { const pts = eaGetActivePoints(); if (pts.length > 0) { pts.pop(); eaSaveData(); eaScheduleDraw(); } }
+    function eaClearCurrentPlot() {
+      const plot = eaGetActivePlot();
+      if (confirm(`ڇا توهان سروي نمبر ${plot.name} جي ماپ صاف ڪرڻ چاهيو ٿا؟`)) {
+        if (eaAppMode === 'map') plot.mapPoints = []; else plot.utaroPoints = [];
+        eaSaveData(); eaScheduleDraw(); eaToggleMenu();
+      }
+    }
+    function eaDeleteAllPlots() {
+      if (confirm('ڇا توهان سڀ محفوظ ٿيل سروي نمبر ڊاهي نئين سر شروع ڪرڻ چاهيو ٿا؟')) {
+        eaPlots = [{ id: Date.now(), name: '361', color: eaColors[0], mapPoints: [], utaroPoints: [] }];
+        eaActivePlotId = eaPlots[0].id; eaSaveData(); eaScheduleDraw(); eaToggleMenu(); eaShowToast('سڀ نمبر صاف ٿي ويا');
+      }
+    }
+    function eaToggleCutMode(forceState) {
+      const pts = eaGetActivePoints();
+      if (typeof forceState === 'boolean') eaCutMode = forceState;
+      else {
+        if (!eaCutMode && pts.length < 3) { eaShowToast('پلاٽ ڪٽڻ لاءِ پهرين گهٽ ۾ گهٽ 3 يا 4 ڪنڊن وارو پلاٽ ٺاهيو!'); return; }
+        eaCutMode = !eaCutMode;
+      }
+      eaCutStart = null; eaCutCurrentPos = null;
+      document.getElementById('eaCutModeBtn').classList.toggle('active', eaCutMode);
+      eaShowToast(eaCutMode ? '✂️ ڪٽڻ وارو موڊ آن: پلاٽ جي هڪ ليڪ کان ٻي ليڪ تائين آڱر ڇڪي ڪٽيو' : 'ليڪ ڪٽيو موڊ بند ٿي ويو');
+      eaScheduleDraw();
+    }
+    function eaPointToSegmentDist(p, a, b) {
+      const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+      if (len2 === 0) return { dist: Math.hypot(p.x - a.x, p.y - a.y), t: 0, proj: { x: a.x, y: a.y } };
+      let t = Math.max(0.02, Math.min(0.98, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2));
+      const proj = { x: a.x + t * dx, y: a.y + t * dy };
+      return { dist: Math.hypot(p.x - proj.x, p.y - proj.y), t, proj };
+    }
+    function eaFindNearestEdgeHit(pos, scPts, maxDist = 28) {
+      let best = null;
+      for (let i = 0; i < scPts.length; i++) {
+        const res = eaPointToSegmentDist(pos, scPts[i], scPts[(i + 1) % scPts.length]);
+        if (res.dist <= maxDist && (!best || res.dist < best.dist)) best = { edgeIdx: i, t: res.t, screenPos: res.proj, dist: res.dist };
+      }
+      return best;
+    }
+    function eaLerpRawPoint(p1, p2, t) {
+      return eaAppMode === 'map' ? { lat: p1.lat + t * (p2.lat - p1.lat), lng: p1.lng + t * (p2.lng - p1.lng) } : { x: p1.x + t * (p2.x - p1.x), y: p1.y + t * (p2.y - p1.y) };
+    }
+    function eaSplitActivePolygon(hit1, hit2) {
+      if (hit1.edgeIdx === hit2.edgeIdx) { eaShowToast('⚠️ ساڳي ليڪ تي نه، پلاٽ جي ٻي سامهون واري ليڪ تائين ڇڪيو!'); return; }
+      const plot = eaGetActivePlot(), rawPts = eaGetActivePoints(plot), n = rawPts.length;
+      let first = hit1, second = hit2;
+      if (first.edgeIdx > second.edgeIdx) { first = hit2; second = hit1; }
+      const ptA = eaLerpRawPoint(rawPts[first.edgeIdx], rawPts[(first.edgeIdx + 1) % n], first.t);
+      const ptB = eaLerpRawPoint(rawPts[second.edgeIdx], rawPts[(second.edgeIdx + 1) % n], second.t);
+      const poly1 = [ptA];
+      for (let i = first.edgeIdx + 1; i <= second.edgeIdx; i++) poly1.push({ ...rawPts[i] });
+      poly1.push(ptB);
+      const poly2 = [ptB];
+      let idx = (second.edgeIdx + 1) % n;
+      while (idx !== (first.edgeIdx + 1) % n) { poly2.push({ ...rawPts[idx] }); idx = (idx + 1) % n; }
+      poly2.push(ptA);
+      if (poly1.length < 3 || poly2.length < 3) return;
+      const baseName = plot.name.replace(/-\d+$/, '');
+      plot.name = `${baseName}-1`;
+      if (eaAppMode === 'map') plot.mapPoints = poly1; else plot.utaroPoints = poly1;
+      const newPlot = { id: Date.now(), name: `${baseName}-2`, color: eaColors[eaPlots.length % eaColors.length], mapPoints: eaAppMode === 'map' ? poly2 : [], utaroPoints: eaAppMode === 'utaro' ? poly2 : [] };
+      eaPlots.push(newPlot); eaActivePlotId = newPlot.id;
+      eaSaveData(); eaToggleCutMode(false);
+      eaShowToast(`✅ پلاٽ ڪٽجي ٻن حصن (${plot.name} ۽ ${newPlot.name}) ۾ ورهائجي ويو!`);
+    }
+
+    eaCanvas.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const pos = { x: e.clientX, y: e.clientY }, rawPts = eaGetActivePoints();
+      const scPts = rawPts.map(p => eaAppMode === 'map' ? eaLatLngToScreen(p.lat, p.lng) : eaWorldToScreen(p.x, p.y));
+      if (eaCutMode) {
+        if (scPts.length >= 3) {
+          const hit = eaFindNearestEdgeHit(pos, scPts, 32);
+          if (hit) { eaCutStart = hit; eaCutCurrentPos = hit.screenPos; eaScheduleDraw(); }
+          else eaShowToast('پهرين پلاٽ جي ڪنهن هڪ ليڪ (دنگ) تي آڱر رکو');
+        }
+        return;
+      }
+      eaDraggingVertex = null;
+      for (let i = 0; i < scPts.length; i++) {
+        if (Math.hypot(scPts[i].x - pos.x, scPts[i].y - pos.y) <= 22) { eaDraggingVertex = i; return; }
+      }
+      if (!eaIsLocked) { eaIsPanning = true; eaLastTouch = pos; }
+    });
+    eaCanvas.addEventListener('pointermove', e => {
+      e.preventDefault();
+      const pos = { x: e.clientX, y: e.clientY };
+      if (eaCutMode && eaCutStart) { eaCutCurrentPos = pos; eaScheduleDraw(); return; }
+      if (eaDraggingVertex !== null) {
+        const rawPts = eaGetActivePoints();
+        rawPts[eaDraggingVertex] = eaAppMode === 'map' ? eaScreenToLatLng(pos.x, pos.y) : eaScreenToWorld(pos.x, pos.y);
+        eaScheduleDraw(); return;
+      }
+      if (eaIsPanning && eaLastTouch && !eaIsLocked) {
+        const dx = pos.x - eaLastTouch.x, dy = pos.y - eaLastTouch.y;
+        if (eaAppMode === 'map') {
+          const cPx = eaLatLngToWorldPx(eaMapLat, eaMapLng, Math.round(eaMapZoom));
+          const newGeo = eaWorldPxToLatLng(cPx.x - dx, cPx.y - dy, Math.round(eaMapZoom));
+          eaMapLat = newGeo.lat; eaMapLng = newGeo.lng;
+        } else { eaCamX += dx; eaCamY += dy; }
+        eaLastTouch = pos; eaScheduleDraw();
+      }
+    });
+    eaCanvas.addEventListener('pointerup', e => {
+      if (eaCutMode && eaCutStart) {
+        const pos = { x: e.clientX, y: e.clientY }, rawPts = eaGetActivePoints();
+        const scPts = rawPts.map(p => eaAppMode === 'map' ? eaLatLngToScreen(p.lat, p.lng) : eaWorldToScreen(p.x, p.y));
+        const endHit = eaFindNearestEdgeHit(pos, scPts, 36);
+        if (endHit) eaSplitActivePolygon(eaCutStart, endHit);
+        else { eaShowToast('⚠️ آڱر پلاٽ جي ٻي سامهون واري ليڪ تائين ڇڪي ڇڏيو'); eaCutStart = null; eaCutCurrentPos = null; eaScheduleDraw(); }
+        return;
+      }
+      if (eaDraggingVertex !== null || eaIsPanning) eaSaveData();
+      eaDraggingVertex = null; eaIsPanning = false; eaLastTouch = null;
+    });
+    eaCanvas.addEventListener('pointercancel', () => {
+      eaCutStart = null; eaCutCurrentPos = null;
+      if (eaDraggingVertex !== null || eaIsPanning) eaSaveData();
+      eaDraggingVertex = null; eaIsPanning = false; eaLastTouch = null; eaScheduleDraw();
+    });
+    eaCanvas.addEventListener('touchmove', e => {
+      if (e.touches.length === 2 && !eaIsLocked && !eaCutMode) {
+        eaIsPanning = false;
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        if (eaPinchDist) {
+          if (eaAppMode === 'map') {
+            if (d > eaPinchDist + 18) { eaZoomBy(1); eaPinchDist = d; }
+            else if (d < eaPinchDist - 18) { eaZoomBy(-1); eaPinchDist = d; }
+          } else { eaCamZoom = Math.max(0.15, Math.min(12, eaCamZoom * (d / eaPinchDist))); eaPinchDist = d; eaScheduleDraw(); }
+        } else eaPinchDist = d;
+      }
+    }, { passive: true });
+    eaCanvas.addEventListener('touchend', () => { eaPinchDist = null; });
+
+    function eaZoomBy(dir) {
+      if (eaAppMode === 'map') eaMapZoom = Math.max(4, Math.min(19, Math.round(eaMapZoom) + dir));
+      else eaCamZoom = Math.max(0.15, Math.min(12, eaCamZoom * (dir > 0 ? 1.25 : 0.8)));
+      eaSaveData(); eaScheduleDraw();
+    }
+    function eaToggleLock() {
+      eaIsLocked = !eaIsLocked;
+      const btn = document.getElementById('eaLockBtn');
+      btn.textContent = eaIsLocked ? '🔒' : '🔓';
+      btn.classList.toggle('active', eaIsLocked);
+      eaShowToast(eaIsLocked ? 'اسڪرين لاڪ ٿي وئي' : 'اسڪرين ان لاڪ ٿي وئي');
+    }
+    function eaToggleSearchBar() {
+      const sb = document.getElementById('eaSearchBarOverlay');
+      sb.classList.toggle('open');
+      if (sb.classList.contains('open')) { eaFilterQuickPlaces(); document.getElementById('eaLocSearchInput').focus(); }
+    }
+    function eaFilterQuickPlaces() {
+      const q = document.getElementById('eaLocSearchInput').value.trim().toLowerCase();
+      const list = document.getElementById('eaSearchResultsList'); list.innerHTML = '';
+      EA_SINDH_PLACES.filter(p => !q || p.name.toLowerCase().includes(q)).forEach(place => {
+        const div = document.createElement('div'); div.className = 'ea-sr-item'; div.textContent = '📍 ' + place.name;
+        div.onclick = () => { eaSwitchMode('map'); eaMapLat = place.lat; eaMapLng = place.lng; eaMapZoom = 16; eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast('نقشو چونڊيل جاءِ تي پهچي ويو!'); };
+        list.appendChild(div);
+      });
+    }
+    async function eaPerformLocationSearch() {
+      const q = document.getElementById('eaLocSearchInput').value.trim(), list = document.getElementById('eaSearchResultsList');
+      if (!q) return;
+      const coordMatch = q.match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);
+      if (coordMatch) {
+        eaSwitchMode('map'); eaMapLat = parseFloat(coordMatch[1]); eaMapLng = parseFloat(coordMatch[2]); eaMapZoom = 17;
+        eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast(`لوڪيشن تي پهچي ويا: ${eaMapLat.toFixed(4)}, ${eaMapLng.toFixed(4)}`);
+        return;
+      }
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        if (data && data.length > 0) {
+          list.innerHTML = '';
+          data.forEach(item => {
+            const div = document.createElement('div'); div.className = 'ea-sr-item'; div.textContent = '🌍 ' + item.display_name;
+            div.onclick = () => { eaSwitchMode('map'); eaMapLat = parseFloat(item.lat); eaMapLng = parseFloat(item.lon); eaMapZoom = 16; eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast('لوڪيشن ملي وئي!'); };
+            list.appendChild(div);
+          });
+        }
+      } catch (e) {}
+    }
+    function eaManualPinBlueDot() {
+      eaSwitchMode('map'); eaUserGps = { lat: eaMapLat, lng: eaMapLng };
+      document.getElementById('eaGpsBtn').classList.add('gps-on');
+      eaSaveData(); eaScheduleDraw(); eaShowToast('🔵 نيرو نقطو هن هنڌ تي سيٽ ٿي ويو!');
+    }
+    function eaLocateUserGPS(centerMap = true) {
+      if (!navigator.geolocation) { if (centerMap) eaShowToast('GPS سپورٽ موجود ناهي'); return; }
+      if (centerMap) eaShowToast('لائيو GPS لوڪيشن حاصل ڪري رهيا آهيون...');
+      if (eaGpsWatchId !== null) navigator.geolocation.clearWatch(eaGpsWatchId);
+      eaGpsWatchId = navigator.geolocation.watchPosition(pos => {
+        eaUserGps = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        document.getElementById('eaGpsBtn').classList.add('gps-on');
+        if (centerMap) { eaSwitchMode('map'); eaMapLat = eaUserGps.lat; eaMapLng = eaUserGps.lng; eaMapZoom = 17; centerMap = false; eaSaveData(); eaShowToast('🔵 توهان جي لائيو لوڪيشن آن ٿي وئي!'); }
+        eaScheduleDraw();
+      }, () => { if (centerMap) eaShowToast('موبائيل جي Location آن ڪريو، يا آپشن مان "هتي نيرو نقطو رکو" چونڊيو'); },
+      { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 });
+    }
+    function eaSwitchMode(mode) {
+      eaAppMode = mode;
+      document.getElementById('eaBtnModeMap').classList.toggle('primary', mode === 'map');
+      document.getElementById('eaBtnModeUtaro').classList.toggle('primary', mode === 'utaro');
+      document.getElementById('eaMapLayerRow').style.display = mode === 'map' ? 'flex' : 'none';
+      document.getElementById('eaUtaroControlsSec').style.display = mode === 'utaro' ? 'flex' : 'none';
+      eaScheduleDraw();
+    }
+    function eaSetMapStyle(st) { eaMapStyle = st; eaScheduleDraw(); }
+    function eaLoadUtaroImage(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          eaBgImage = img; eaSwitchMode('utaro'); eaCamX = 0; eaCamY = 0;
+          eaCamZoom = Math.min(eaCanvas.width / img.width, eaCanvas.height / img.height) * 0.9;
+          eaScheduleDraw(); eaShowToast('اوتارو فوٽو لوڊ ٿي ويو! هاڻي Scale سيٽ ڪريو');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function eaStartScaleCalibration() {
+      eaSwitchMode('utaro'); eaCalibratingScale = true; eaCalibPoints = [];
+      eaShowToast('معلوم دنگ جي پهرين ڪنڊ تي (+) دٻايو'); eaScheduleDraw();
+    }
+    function eaToggleMenu() { eaRenderPlotList(); document.getElementById('eaMenuDrawer').classList.toggle('open'); }
+    function eaCloseMenuOnBg(e) { if (e.target.id === 'eaMenuDrawer') eaToggleMenu(); }
+    function eaPromptNewPlot() {
+      if (eaCutMode) eaToggleCutMode(false);
+      const nextNum = String((parseInt(eaGetActivePlot().name) || 360) + 1);
+      const name = prompt('نئين سروي نمبر جو نالو لکو:', nextNum);
+      if (name === null) return;
+      const cleanName = name.trim() || nextNum, newId = Date.now();
+      eaPlots.push({ id: newId, name: cleanName, color: eaColors[eaPlots.length % eaColors.length], mapPoints: [], utaroPoints: [] });
+      eaActivePlotId = newId; eaSaveData(); eaScheduleDraw();
+      eaShowToast(`سروي نمبر #${cleanName} شروع ڪيو ويو`);
+    }
+    function eaCreateNewPlot() {
+      const inp = document.getElementById('eaNewPlotInput');
+      const nextNum = String((parseInt(eaGetActivePlot().name) || 360) + 1);
+      const name = inp.value.trim() || nextNum, newId = Date.now();
+      eaPlots.push({ id: newId, name, color: eaColors[eaPlots.length % eaColors.length], mapPoints: [], utaroPoints: [] });
+      eaActivePlotId = newId; inp.value = ''; eaRenderPlotList(); eaSaveData(); eaScheduleDraw(); eaToggleMenu();
+      eaShowToast('سروي نمبر #' + name + ' تيار آهي');
+    }
+    function eaRenderPlotList() {
+      const box = document.getElementById('eaPlotListContainer'); box.innerHTML = '';
+      eaPlots.forEach(p => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'ea-m-btn' + (p.id === eaActivePlotId ? ' primary' : '');
+        b.style.flex = '0 0 auto'; b.textContent = '#' + p.name;
+        b.onclick = () => { eaActivePlotId = p.id; eaSaveData(); eaScheduleDraw(); eaToggleMenu(); };
+        box.appendChild(b);
+      });
+    }
+    function eaOpenReportModal() {
+      let totalSqft = 0, rows = '';
+      eaPlots.forEach(p => {
+        const pts = eaGetActivePoints(p), sq = eaAppMode === 'map' ? eaGeoAreaSqFt(pts) : eaUtaroAreaSqFt(pts);
+        totalSqft += sq;
+        let sides = [];
+        const sc = pts.length >= 3 ? pts.length : Math.max(0, pts.length - 1);
+        for (let i = 0; i < sc; i++) {
+          const d = eaAppMode === 'map' ? eaGeoDistFt(pts[i], pts[(i + 1) % pts.length]) : eaUtaroDistFt(pts[i], pts[(i + 1) % pts.length]);
+          sides.push(d.toFixed(1) + "'");
+        }
+        rows += `<tr><td><b>#${esc(p.name)}</b><br><span style="font-size:10px;color:#9ca3af;">${sides.join(' × ') || '-'}</span></td><td>${(sq / EA_GHUNTA_SQFT).toFixed(2)}</td><td>${(sq / EA_ACRE_SQFT).toFixed(3)}</td><td>${Math.round(sq).toLocaleString()}</td></tr>`;
+      });
+      document.getElementById('eaReportContent').innerHTML = `
+        <div style="font-size:11px;color:#38bdf8;margin-top:4px;">موڊ: ${eaAppMode === 'map' ? 'سيٽلائيٽ نقشو' : 'اوتارو شيٽ'} • ڪُل نمبر: ${eaPlots.length}</div>
+        <table class="ea-table"><thead><tr><th>نمبر / دنگ</th><th>گهنٽا</th><th>ايڪڙ</th><th>چورس فوٽ</th></tr></thead><tbody>${rows}</tbody>
+        <tfoot><tr style="background:#1f2937;font-weight:bold;color:#34d399;"><td>ڪُل جوڙ</td><td>${(totalSqft / EA_GHUNTA_SQFT).toFixed(2)}</td><td>${(totalSqft / EA_ACRE_SQFT).toFixed(3)}</td><td>${Math.round(totalSqft).toLocaleString()}</td></tr></tfoot></table>
+        <div style="margin-top:8px;font-size:12px;color:#fbbf24;text-align:center;">ڪُل بلاڪ: <b>${(totalSqft / EA_BLOCK_SQFT).toFixed(4)} بلاڪ</b></div>`;
+      document.getElementById('eaReportModal').classList.add('open');
+    }
+    function eaOpenCalcModal() { document.getElementById('eaCalcModal').classList.add('open'); }
+    function eaRunQuickCalc() {
+      const sq = Number(document.getElementById('eaCalcSqftInput').value) || 0;
+      document.getElementById('eaCalcOutput').innerHTML = `• <b>گهنٽا (1089):</b> ${(sq / EA_GHUNTA_SQFT).toFixed(2)}<br>• <b>ايڪڙ (40 گهنٽا):</b> ${(sq / EA_ACRE_SQFT).toFixed(4)}<br>• <b>بلاڪ (16 ايڪڙ):</b> ${(sq / EA_BLOCK_SQFT).toFixed(5)}`;
+    }
+
+    /* ================= ORIGINAL DEH MAP + KMZ + FARM FUNCTIONS ================= */
     function applyRotation(){
       const stage = document.getElementById("mapStage");
       if(stage) stage.style.transform = `rotate(${mapAngle}deg)`;
@@ -1882,6 +2684,7 @@
         }
       });
       boundaryCircles = readCircles();
+      eaLoadData();
       renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCropShareHistory(); renderCircles(); drawOfflineCanvas();
       alert("بيڪ اپ ڪاميابيءَ سان بحال ٿي ويو");
     }
@@ -1905,27 +2708,24 @@
       try{ applyBackupData(JSON.parse(raw)); }catch(_){ alert("ٽيڪسٽ صحيح JSON فارميٽ ۾ ناهي"); }
     }
   </script>
-</script>
 
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAZ-PMjlYeuZ0gOIkPGi4_6PgqAYxLnUyw",
-    authDomain: "madina-farm-app.firebaseapp.com",
-    projectId: "madina-farm-app",
-    storageBucket: "madina-farm-app.firebasestorage.app",
-    messagingSenderId: "275802002029",
-    appId: "1:275802002029:web:69e72d6e5d26882d7fe564",
-    measurementId: "G-EQN3P1WEWN"
-  };
+    const firebaseConfig = {
+      apiKey: "AIzaSyAZ-PMjlYeuZ0gOIkPGi4_6PgqAYxLnUyw",
+      authDomain: "madina-farm-app.firebaseapp.com",
+      projectId: "madina-farm-app",
+      storageBucket: "madina-farm-app.firebasestorage.app",
+      messagingSenderId: "275802002029",
+      appId: "1:275802002029:web:69e72d6e5d26882d7fe564",
+      measurementId: "G-EQN3P1WEWN"
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
 
 </body>
-</html>
-                                                                   
+            </html>
