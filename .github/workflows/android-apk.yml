@@ -30,7 +30,21 @@ jobs:
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Build Android APK with Custom Icon
+      - name: Ensure Permanent Keystore Exists
+        run: |
+          if [ ! -f "madina-release.keystore" ]; then
+            keytool -genkey -v -keystore madina-release.keystore \
+              -alias madina -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass madina123 -keypass madina123 \
+              -dname "CN=Alamdin Jat, OU=Madina Farm, O=Madina Agriculture Farm, L=Jati, S=Sindh, C=PK"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add madina-release.keystore
+            git commit -m "Add permanent release keystore [skip ci]"
+            git push
+          fi
+
+      - name: Build Signed Android APK with Custom Icon & Location
         run: |
           mkdir -p www
           cp index.html www/
@@ -45,6 +59,8 @@ jobs:
           [ ! -d "android" ] && npx cap add android
           npx cap sync android
 
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" />|' android/app/src/main/AndroidManifest.xml
+
           find android -name "*.gradle" -exec sed -i "s|mavenCentral()|maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }|g" {} +
 
           ICON_SRC=""
@@ -52,41 +68,4 @@ jobs:
             if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
           done
 
-          if [ -n "$ICON_SRC" ]; then
-            rm -f android/app/src/main/res/mipmap-anydpi-v26/*.xml
-            rm -f android/app/src/main/res/mipmap-*/*.webp
-
-            convert "$ICON_SRC" -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher.png
-            convert "$ICON_SRC" -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
-
-            convert "$ICON_SRC" -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher.png
-            convert "$ICON_SRC" -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
-
-            convert "$ICON_SRC" -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-            convert "$ICON_SRC" -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
-
-            convert "$ICON_SRC" -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-            convert "$ICON_SRC" -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
-
-            convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-            convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
-          fi
-
-          cd android && chmod +x gradlew && ./gradlew assembleDebug --max-workers=2
-          cp app/build/outputs/apk/debug/app-debug.apk ../madina-farm.apk
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: madina-farm-apk
-          path: madina-farm.apk
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v5.9.${{ github.run_number }}
-          name: Madina Farm v5.9.${{ github.run_number }}
-          body: "Madina Agriculture Farm APK with Custom Icon, Email Login & Cloud Sync"
-          files: madina-farm.apk
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          if
