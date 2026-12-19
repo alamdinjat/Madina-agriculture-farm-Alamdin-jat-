@@ -45,6 +45,8 @@ jobs:
           [ ! -d "android" ] && npx cap add android
           npx cap sync android
 
+          find android -name "*.gradle" -exec sed -i "s|mavenCentral()|maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }|g" {} +
+
           ICON_SRC=""
           for f in icon-512.png icon.png icon-192.png logo.png; do
             if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
@@ -70,7 +72,7 @@ jobs:
             convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
           fi
 
-          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --max-workers=2
           cp app/build/outputs/apk/debug/app-debug.apk ../madina-farm.apk
 
       - name: Upload APK Artifact
