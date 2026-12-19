@@ -68,4 +68,55 @@ jobs:
             if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
           done
 
-          if
+          if [ -n "$ICON_SRC" ]; then
+            rm -f android/app/src/main/res/mipmap-anydpi-v26/*.xml
+            rm -f android/app/src/main/res/mipmap-*/*.webp
+
+            convert "$ICON_SRC" -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
+
+            convert "$ICON_SRC" -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
+
+            convert "$ICON_SRC" -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+
+            convert "$ICON_SRC" -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+
+            convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+          fi
+
+          cd android && chmod +x gradlew && ./gradlew assembleRelease --max-workers=2
+
+          BUILD_TOOLS=$(ls $ANDROID_HOME/build-tools | sort -V | tail -n 1)
+          $ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign -f -p 4 \
+            app/build/outputs/apk/release/app-release-unsigned.apk \
+            app-release-aligned.apk
+
+          $ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner sign \
+            --ks ../madina-release.keystore \
+            --ks-key-alias madina \
+            --ks-pass pass:madina123 \
+            --key-pass pass:madina123 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --out ../madina-farm.apk \
+            app-release-aligned.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: madina-farm-apk
+          path: madina-farm.apk
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v5.9.${{ github.run_number }}
+          name: Madina Farm v5.9.${{ github.run_number }}
+          body: "Madina Agriculture Farm Signed Release APK (HD Icon, GPS Location & Cloud Sync)"
+          files: madina-farm.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
