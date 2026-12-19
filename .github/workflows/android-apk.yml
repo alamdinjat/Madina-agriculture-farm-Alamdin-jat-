@@ -43,15 +43,25 @@ jobs:
           for f in icon-512.png icon.png icon-192.png logo.png; do
             if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
           done
+
           if [ -n "$ICON_SRC" ]; then
             rm -f android/app/src/main/res/mipmap-anydpi-v26/*.xml
-            for d in android/app/src/main/res/mipmap-*; do
-              if [ -d "$d" ]; then
-                cp "$ICON_SRC" "$d/ic_launcher.png"
-                cp "$ICON_SRC" "$d/ic_launcher_round.png"
-                cp "$ICON_SRC" "$d/ic_launcher_foreground.png"
-              fi
-            done
+            rm -f android/app/src/main/res/mipmap-*/*.webp
+
+            convert "$ICON_SRC" -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
+
+            convert "$ICON_SRC" -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
+
+            convert "$ICON_SRC" -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+
+            convert "$ICON_SRC" -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+
+            convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
           fi
 
           cd android && chmod +x gradlew && ./gradlew assembleDebug
