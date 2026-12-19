@@ -27,6 +27,7 @@
     button{cursor:pointer;font-family:inherit}
     .primary,.secondary,.danger{border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.3;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
     .primary{background:var(--green);color:#fff;border:0}
+    .primary:disabled,.secondary:disabled{opacity:.6;cursor:not-allowed}
     .secondary{background:var(--light);color:var(--dark);border:1px solid #cce2d1}
     .danger{background:#fff0ee;color:#a62c20;border:1px solid #f3d0cc}
     .apk-banner{background:linear-gradient(135deg,#104b2a,#176b3a);color:#fff;border-radius:16px;padding:14px 16px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 4px 12px rgba(16,75,42,.18)}
@@ -2801,12 +2802,13 @@
     }
   </script>
 
-  <!-- Firebase Auth & Cloud Firestore Sync Module -->
+  <!-- Firebase Auth & Cloud Firestore Sync Module (Android APK Optimized) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
     import {
-      getAuth,
+      initializeAuth,
+      browserLocalPersistence,
       onAuthStateChanged,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
@@ -2832,7 +2834,9 @@
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
-    const auth = getAuth(app);
+    const auth = initializeAuth(app, {
+      persistence: browserLocalPersistence
+    });
     const db = getFirestore(app);
 
     let currentCloudUser = null;
@@ -2845,6 +2849,16 @@
       box.classList.remove("hidden");
     }
 
+    function setAuthButtonsBusy(busy, label) {
+      const b1 = document.getElementById("btnDoLogin");
+      const b2 = document.getElementById("btnDoSignup");
+      if (b1) {
+        b1.disabled = busy;
+        b1.textContent = busy ? label : "✅ لاگ ان ٿيو";
+      }
+      if (b2) b2.disabled = busy;
+    }
+
     function translateAuthError(code) {
       if (code === "auth/invalid-email") return "اي ميل ايڊريس صحيح ناهي.";
       if (code === "auth/user-not-found" || code === "auth/invalid-credential") return "اي ميل يا پاسورڊ غلط آهي، يا نئون اڪائونٽ ٺاهيو.";
@@ -2852,6 +2866,7 @@
       if (code === "auth/email-already-in-use") return "هي اي ميل اڳ ئي رجسٽرڊ آهي، مھرباني ڪري 'لاگ ان ٿيو' دٻايو.";
       if (code === "auth/weak-password") return "پاسورڊ گهٽ ۾ گهٽ 6 اکرن جو هجڻ گهرجي.";
       if (code === "auth/network-request-failed") return "انٽرنيٽ ڪنيڪشن چيڪ ڪريو.";
+      if (code === "auth/unauthorized-domain") return "Firebase Console جي Authorized Domains ۾ 'localhost' شامل ڪريو.";
       return "لاگ ان ۾ مسئلو آيو: " + code;
     }
 
@@ -2859,11 +2874,15 @@
       const email = document.getElementById("authEmailInput").value.trim();
       const pass = document.getElementById("authPasswordInput").value;
       if (!email || !pass) return showAuthError("مھرباني ڪري اي ميل ۽ پاسورڊ ٻئي لکو.");
+      if (!navigator.onLine) return showAuthError("انٽرنيٽ بند آهي؛ لاگ ان لاءِ انٽرنيٽ آن ڪريو.");
+      setAuthButtonsBusy(true, "⏳ لاگ ان ٿي رهيو آهي...");
       try {
         await signInWithEmailAndPassword(auth, email, pass);
         closeAuthModal();
       } catch (e) {
         showAuthError(translateAuthError(e.code || e.message));
+      } finally {
+        setAuthButtonsBusy(false);
       }
     };
 
@@ -2871,12 +2890,16 @@
       const email = document.getElementById("authEmailInput").value.trim();
       const pass = document.getElementById("authPasswordInput").value;
       if (!email || !pass) return showAuthError("مھرباني ڪري اي ميل ۽ پاسورڊ ٻئي لکو.");
+      if (!navigator.onLine) return showAuthError("انٽرنيٽ بند آهي؛ اڪائونٽ ٺاهڻ لاءِ انٽرنيٽ آن ڪريو.");
+      setAuthButtonsBusy(true, "⏳ اڪائونٽ ٺهي رهيو آهي...");
       try {
         await createUserWithEmailAndPassword(auth, email, pass);
         closeAuthModal();
         alert("مبارڪون! توهان جو اڪائونٽ ٺهي ويو آهي ۽ توهان جو ريڪارڊ هاڻي محفوظ آهي.");
       } catch (e) {
         showAuthError(translateAuthError(e.code || e.message));
+      } finally {
+        setAuthButtonsBusy(false);
       }
     };
 
@@ -3034,4 +3057,4 @@
   </script>
 
 </body>
-          </html>
+</html>
