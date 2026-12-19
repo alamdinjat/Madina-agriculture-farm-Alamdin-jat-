@@ -102,8 +102,11 @@ jobs:
             --key-pass pass:madina123 \
             --v1-signing-enabled true \
             --v2-signing-enabled true \
+            --v3-signing-enabled true \
             --out ../madina-farm.apk \
             app-release-aligned.apk
+
+          $ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner verify --verbose ../madina-farm.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
