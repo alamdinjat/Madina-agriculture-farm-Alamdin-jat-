@@ -13,16 +13,16 @@
     :root{--green:#176b3a;--dark:#104b2a;--light:#eaf5ed;--bg:#f4f7f4;--ink:#17251b;--muted:#68766c;--line:#dce6de}
     *{box-sizing:border-box}
     html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif}
-    header{background:linear-gradient(135deg,var(--dark),#279653);color:#fff;padding:18px 16px;border-radius:0 0 22px 22px}
-    .brand{font-size:20px;font-weight:800}.tag{font-size:13px;margin-top:4px;opacity:.92}
+    header{background:linear-gradient(135deg,var(--dark),#279653);color:#fff;padding:16px 15px;border-radius:0 0 22px 22px}
+    .brand{font-size:19px;font-weight:800}.tag{font-size:12.5px;margin-top:4px;opacity:.92}
     main{max-width:820px;margin:auto;padding:14px 13px 104px}
     nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:1000}
     nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit}
     nav button b{font-size:18px}nav button.active{color:var(--green);font-weight:800}
-    h2{font-size:19px;margin:6px 0 12px;color:var(--dark)}.muted{color:var(--muted);font-size:13px;line-height:1.55}
+    h2{font-size:18.5px;margin:6px 0 12px;color:var(--dark)}.muted{color:var(--muted);font-size:13px;line-height:1.55}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .tile,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 2px 8px #173b1b08;margin-bottom:12px}
-    .tile{min-height:102px;text-align:right;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:center;margin-bottom:0;font-family:inherit}
+    .tile{min-height:102px;text-align:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:center;margin-bottom:0;font-family:inherit}
     .tile .ico{font-size:24px}.tile strong{display:block;margin-top:6px;font-size:15px}.tile small{color:var(--muted);margin-top:2px}
     button{cursor:pointer;font-family:inherit}
     .primary,.secondary,.danger{border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.3;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
@@ -43,10 +43,12 @@
     .record{padding:10px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}
     .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
     .kpi-box{background:#f0f7f1;border:1px solid #d6e7d9;border-radius:12px;padding:10px;text-align:center}
-    .net-badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-right:6px}
+    .net-badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-inline-start:6px}
     .net-on{background:#dcfce7;color:#166534}.net-off{background:#fee2e2;color:#991b1b}
-    .ver-badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(255,255,255,.2);color:#fff;margin-right:4px}
-    .info-box{background:#f8fbf9;border:1px solid var(--line);border-right:4px solid var(--green);border-radius:12px;padding:12px;margin-bottom:10px}
+    .ver-badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(255,255,255,.2);color:#fff;margin-inline-start:4px}
+    .lang-select-hdr{width:auto!important;margin:0!important;padding:5px 8px!important;border-radius:99px!important;background:rgba(255,255,255,.95)!important;color:#104b2a!important;border:0!important;font-size:12px!important;font-weight:800!important;min-height:30px}
+    .update-banner{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #f59e0b;color:#78350f;border-radius:14px;padding:11px 13px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 3px 10px rgba(245,158,11,.15)}
+    .info-box{background:#f8fbf9;border:1px solid var(--line);border-inline-start:4px solid var(--green);border-radius:12px;padding:12px;margin-bottom:10px}
     .info-box h3{margin:0 0 6px;font-size:15px;color:var(--dark)}
     .share-summary-box{background:#f4f9f5;border:1px solid #cce2d1;border-radius:14px;padding:12px;margin-top:8px;line-height:1.9;font-size:14px}
     .share-line{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #d8e6dc}
@@ -58,13 +60,12 @@
 
     /* Cloud Account & Login Styles */
     .auth-card{background:linear-gradient(135deg,#f0fdf4,#ffffff);border:1.5px solid #86efac;border-radius:16px;padding:14px;margin-bottom:12px}
-    .auth-pill{display:inline-flex;align-items:center;gap:5px;background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
     .sync-status{font-size:12px;color:#15803d;font-weight:700;margin-top:6px}
     .auth-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:4500;display:none;align-items:center;justify-content:center;padding:14px}
     .auth-modal-bg.open{display:flex}
     .auth-modal-box{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:400px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 
-    /* New Madina Eazy Area Fullscreen Section */
+    /* Madina Eazy Area Fullscreen Section */
     section#eazyAreaSec:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#0d131a;color:#fff;z-index:3500;overflow:hidden;touch-action:none;direction:ltr;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
     .ea-top-hud{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(13,19,26,.96);border-bottom:1px solid #263241;padding:5px 8px;display:flex;flex-direction:column;gap:4px}
     .ea-hud-row1{display:flex;align-items:center;justify-content:space-between;gap:4px}
@@ -72,6 +73,7 @@
     .ea-survey-pill{background:#17222f;border:1px solid #38bdf8;border-radius:8px;padding:4px 7px;font-size:12px;font-weight:800;color:#38bdf8;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
     .ea-arrow-live{background:#1c1917;border:1px solid #f59e0b;border-radius:8px;padding:4px 6px;font-size:10px;font-weight:700;color:#fbbf24;white-space:nowrap}
     .ea-top-actions{display:flex;gap:4px;align-items:center}
+    .ea-save-top-btn{background:#10b981;color:#052e16;border:none;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
     .ea-search-btn{background:#0284c7;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:800;cursor:pointer}
     .ea-opt-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
     .ea-units-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
@@ -107,6 +109,7 @@
     .ea-bottom-bar{position:fixed;bottom:10px;left:10px;right:10px;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:5px;background:rgba(13,19,26,.95);border:1px solid #263241;border-radius:14px;padding:6px 7px}
     .ea-b-btn{flex:1;background:#1e293b;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:8px 3px;font-size:11px;font-weight:700;text-align:center;cursor:pointer}
     .ea-b-btn.pin{flex:1.35;background:linear-gradient(135deg,#10b981,#059669);color:#000;font-size:13px;font-weight:900;border:none}
+    .ea-b-btn.saveb{background:#15803d;border-color:#4ade80;color:#fff}
     .ea-b-btn.newp{background:#0369a1;border-color:#38bdf8;color:#fff}
     .ea-b-btn.cut.active{background:#f59e0b;border-color:#fef08a;color:#000;font-weight:900;box-shadow:0 0 12px rgba(245,158,11,.7)}
     .ea-drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:50}
@@ -131,7 +134,7 @@
     .ea-table th{background:#1f2937;color:#fbbf24}
     .ea-toast{position:fixed;top:102px;left:50%;transform:translateX(-50%);background:#0284c7;color:#fff;padding:7px 14px;border-radius:16px;font-size:12px;font-weight:700;z-index:55;display:none;max-width:92vw;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.65)}
 
-    /* Original Deh Map + KMZ Section */
+    /* Deh Map + KMZ Section */
     section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#1b2a20;z-index:3000;overflow:hidden;touch-action:none}
     body.land-fullscreen nav,body.land-fullscreen header{display:none!important}
     #mapStage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;transform-origin:50% 50%;transition:transform .05s linear;background:radial-gradient(circle,#243b2b 0%,#142219 100%)}
@@ -175,26 +178,49 @@
 </head>
 <body>
   <header>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <div class="brand">🌱 مدينه زرعي فارم <span id="netStatusBadge" class="net-badge net-on">آن لائن</span> <span class="ver-badge">v5.9</span></div>
-      <button type="button" id="headerAuthBtn" onclick="openAuthModal()" style="background:#ffd700;color:#104b2a;border:0;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800">👤 لاگ ان</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+      <div class="brand"><span data-i18n="appName">🌱 مدينه زرعي فارم</span> <span id="netStatusBadge" class="net-badge net-on" data-i18n="online">آن لائن</span> <span class="ver-badge">v6.0</span></div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <select id="appLangSelect" class="lang-select-hdr" onchange="changeAppLanguage(this.value)" aria-label="Language">
+          <option value="sd">🌐 سنڌي</option>
+          <option value="en">🌐 English</option>
+          <option value="ur">🌐 اردو</option>
+          <option value="pa">🌐 پنجابی</option>
+          <option value="bal">🌐 بلوچی</option>
+          <option value="skr">🌐 سرائیکی</option>
+          <option value="ps">🌐 پښتو</option>
+        </select>
+        <button type="button" id="headerAuthBtn" onclick="openAuthModal()" style="background:#ffd700;color:#104b2a;border:0;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800" data-i18n="loginBtn">👤 لاگ ان</button>
+      </div>
     </div>
-    <div class="tag">زمين جي ماپ • ديهه نقشو + KMZ • زرعي حساب، فصل ورهاست ۽ ڪلائوڊ بيڪ اپ</div>
+    <div class="tag" data-i18n="appTag">زمين جي ماپ • ديهه نقشو + KMZ • زرعي حساب، فصل ورهاست ۽ ڪلائوڊ سنڪ</div>
   </header>
 
   <main>
     <section id="home">
+      <!-- Update Notification Banner -->
+      <div class="update-banner" id="updateNotifBanner">
+        <div style="font-size:12.5px;line-height:1.5">
+          <b id="updateNotifTitle">🔔 اپڊيٽ نوٽيفڪيشن (v6.0):</b>
+          <span id="updateNotifDesc">نئون ورزن تيار آهي — 7 زبانون، تيز وزن ڪيلڪيوليٽر ۽ زمين ماپ سيو فيچر شامل!</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button type="button" class="primary" style="min-height:34px;padding:5px 11px;font-size:12px" onclick="checkAndUpdateApp()" data-i18n="updateNow">🔄 اپڊيٽ ڪريو</button>
+          <button type="button" class="secondary" style="min-height:34px;padding:5px 9px;font-size:12px" onclick="dismissUpdateNotif()">✕</button>
+        </div>
+      </div>
+
       <!-- Cloud Account Status Card -->
       <div class="auth-card" id="cloudAccountCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div>
-            <div style="font-weight:800;font-size:15px;color:#104b2a" id="authCardTitle">☁️ آن لائن اڪائونٽ (اي ميل لاگ ان)</div>
-            <div class="muted" id="authCardDesc">لاگ ان ٿيو ته توهان جو سمورو ريڪارڊ ڪلائوڊ ۾ محفوظ رهي؛ ايپ ٻيهر انسٽال ڪرڻ تي به پاڻمرادو واپس ايندو!</div>
+            <div style="font-weight:800;font-size:15px;color:#104b2a" id="authCardTitle" data-i18n="cloudTitle">☁️ آن لائن اڪائونٽ (اي ميل لاگ ان)</div>
+            <div class="muted" id="authCardDesc" data-i18n="cloudDesc">لاگ ان ٿيو ته توهان جو سمورو ريڪارڊ ڪلائوڊ ۾ محفوظ رهي؛ ايپ ٻيهر انسٽال ڪرڻ تي به پاڻمرادو واپس ايندو!</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="primary" id="btnOpenLogin" style="min-height:38px;padding:7px 13px;font-size:13px" onclick="openAuthModal()">🔐 لاگ ان / اڪائونٽ</button>
-            <button type="button" class="secondary hidden" id="btnSyncNow" style="min-height:38px;padding:7px 11px;font-size:12px" onclick="manualCloudSync()">🔄 سنڪ</button>
-            <button type="button" class="danger hidden" id="btnLogout" style="min-height:38px;padding:7px 11px;font-size:12px" onclick="logoutCloudUser()">🚪 لاگ آئوٽ</button>
+            <button type="button" class="primary" id="btnOpenLogin" style="min-height:38px;padding:7px 13px;font-size:13px" onclick="openAuthModal()" data-i18n="loginAcc">🔐 لاگ ان / اڪائونٽ</button>
+            <button type="button" class="secondary hidden" id="btnSyncNow" style="min-height:38px;padding:7px 11px;font-size:12px" onclick="manualCloudSync()" data-i18n="syncBtn">🔄 سنڪ</button>
+            <button type="button" class="danger hidden" id="btnLogout" style="min-height:38px;padding:7px 11px;font-size:12px" onclick="logoutCloudUser()" data-i18n="logoutBtn">🚪 لاگ آئوٽ</button>
           </div>
         </div>
         <div class="sync-status hidden" id="cloudSyncStatus">✅ توهان جو ريڪارڊ ڪلائوڊ سان جڙيل آهي</div>
@@ -203,39 +229,62 @@
       <div class="panel">
         <div class="row" style="justify-content:space-between;align-items:flex-start">
           <div>
-            <h2 style="margin-top:0">ڀليڪار هاري ڀائرو!</h2>
-            <div class="muted">اڄ جي تاريخ: <b id="today">---</b></div>
+            <h2 style="margin-top:0" data-i18n="welcome">ڀليڪار هاري ڀائرو!</h2>
+            <div class="muted"><span data-i18n="todayLbl">اڄ جي تاريخ:</span> <b id="today">---</b></div>
           </div>
-          <button type="button" class="secondary" style="flex:0 0 auto;min-height:38px;padding:7px 11px;font-size:12px" onclick="checkAndUpdateApp()">🔄 اپ ڊيٽ</button>
+          <button type="button" class="secondary" style="flex:0 0 auto;min-height:38px;padding:7px 11px;font-size:12px" onclick="checkAndUpdateApp()" data-i18n="checkUpdate">🔄 اپ ڊيٽ</button>
         </div>
-        <p class="muted" style="margin-bottom:0">سمورو رڪارڊ هن موبائل ۽ توهان جي اي ميل اڪائونٽ ۾ محفوظ رهندو.</p>
+        <p class="muted" style="margin-bottom:0" data-i18n="localCloudNote">سمورو رڪارڊ هن موبائل ۽ توهان جي اي ميل اڪائونٽ ۾ محفوظ رهندو.</p>
       </div>
+
       <div class="grid">
-        <button type="button" class="tile" style="border:2px solid #16a34a;background:#f0fdf4" onclick="show('eazyAreaSec')"><span class="ico">📐</span><strong>زمين جي ماپ (Eazy Area)</strong><small>GPS + اوتارو فوٽو + ليڪ ڪٽيو</small></button>
-        <button type="button" class="tile" onclick="show('land')"><span class="ico">🗺️</span><strong>ديهه نقشو + KMZ</strong><small>3 پوائنٽ اوورلي + KMZ</small></button>
-        <button type="button" class="tile" onclick="show('records')"><span class="ico">📒</span><strong>زمين جو رڪارڊ</strong><small>کاتو، سروي، بلاڪ</small></button>
-        <button type="button" class="tile" onclick="show('finance')"><span class="ico">💰</span><strong>خرچ ۽ آمدني</strong><small>فصل ۽ حساب ڪتاب</small></button>
-        <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong>موسم</strong><small>آٽو لوڪيشن، برسات ۽ ريڊار</small></button>
-        <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong>پاڻي جو وارو</strong><small>شاخ/واهه ۽ شيڊول</small></button>
-        <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوکڻ ۽ سار سنڀال</small></button>
-        <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ جا يونٽ ۽ نوٽس</small></button>
-        <button type="button" class="tile tile-wide" onclick="show('calc')"><span class="ico">🧮</span><strong>فصل ورهاست، ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>هاري/زميندار ورهاست، واپاري ڪٽوتي، ڊالڊا/ڀاڻ ۽ JSON بيڪ اپ</small></button>
+        <button type="button" class="tile" style="border:2px solid #16a34a;background:#f0fdf4" onclick="show('eazyAreaSec')">
+          <span class="ico">📐</span>
+          <strong data-i18n="tileMeasure">زمين جي ماپ (Eazy Area)</strong>
+          <small data-i18n="tileMeasureSub">GPS + اوتارو فوٽو + ماپ سيو</small>
+        </button>
+        <button type="button" class="tile" onclick="show('land')">
+          <span class="ico">🗺️</span>
+          <strong data-i18n="tileDeh">ديهه نقشو + KMZ</strong>
+          <small data-i18n="tileDehSub">3 پوائنٽ اوورلي + KMZ</small>
+        </button>
+        <button type="button" class="tile" onclick="show('records')">
+          <span class="ico">📒</span>
+          <strong data-i18n="tileRecords">زمين جو رڪارڊ</strong>
+          <small data-i18n="tileRecordsSub">کاتو، سروي، بلاڪ</small>
+        </button>
+        <button type="button" class="tile" onclick="show('finance')">
+          <span class="ico">💰</span>
+          <strong data-i18n="tileFinance">خرچ ۽ آمدني</strong>
+          <small data-i18n="tileFinanceSub">فصل ۽ حساب ڪتاب</small>
+        </button>
+        <button type="button" class="tile" onclick="show('weather')">
+          <span class="ico">⛅</span>
+          <strong data-i18n="tileWeather">موسم</strong>
+          <small data-i18n="tileWeatherSub">آٽو لوڪيشن، برسات ۽ ريڊار</small>
+        </button>
+        <button type="button" class="tile" onclick="show('water')">
+          <span class="ico">💧</span>
+          <strong data-i18n="tileWater">پاڻي جو وارو</strong>
+          <small data-i18n="tileWaterSub">شاخ/واهه ۽ شيڊول</small>
+        </button>
+        <button type="button" class="tile" style="grid-column:span 2" onclick="show('calc')">
+          <span class="ico">🧮</span>
+          <strong data-i18n="tileCalc">فصل ورهاست ۽ فوري وزن ڪيلڪيوليٽر</strong>
+          <small data-i18n="tileCalcSub">هاري/زميندار ورهاست، مڻ ۽ ڪلو ريٽ، واپاري ڪٽوتي (0-15) ۽ چونڊائي/لائي (0-20)</small>
+        </button>
       </div>
 
       <div class="apk-banner">
         <div>
-          <strong style="font-size:15px;display:block">📱 اینڊرائيڊ ايپ ڊائونلوڊ ڪريو</strong>
-          <small style="opacity:.9;font-size:12px">موبائل ۾ انسٽال ڪري آف لائن ۽ آن لائن استعمال ڪريو</small>
+          <strong style="font-size:15px;display:block" data-i18n="apkTitle">📱 اینڊرائيڊ ايپ ڊائونلوڊ ڪريو</strong>
+          <small style="opacity:.9;font-size:12px" data-i18n="apkSub">موبائل ۾ انسٽال ڪري آف لائن ۽ آن لائن استعمال ڪريو</small>
         </div>
-        <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/latest/download/madina-farm.apk" class="apk-btn">📥 APK ڊائونلوڊ</a>
-      </div>
-
-      <div class="note" style="margin-top:12px">
-        مٿي پنهنجي اي ميل سان لاگ ان ٿيڻ کان پوءِ توهان جا سمورا کاتا، خرچ، زمين جا پلاٽ ۽ فصل ورهاست جا رڪارڊ پاڻمرادو آن لائن محفوظ رهندا.
+        <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/latest/download/madina-farm.apk" class="apk-btn" data-i18n="apkBtn">📥 APK ڊائونلوڊ</a>
       </div>
     </section>
 
-    <!-- NEW MADINA EAZY AREA SECTION -->
+    <!-- MADINA EAZY AREA SECTION -->
     <section id="eazyAreaSec" class="hidden">
       <div class="ea-top-hud">
         <div class="ea-hud-row1">
@@ -243,6 +292,7 @@
           <div class="ea-survey-pill" onclick="eaToggleMenu()">📍 <span id="eaActivePlotName">نمبر 361</span></div>
           <div class="ea-arrow-live" id="eaLiveArrowTxt">0.0 ft | 0° N</div>
           <div class="ea-top-actions">
+            <button type="button" class="ea-save-top-btn" onclick="eaSaveCurrentMeasurement()">💾 سيو</button>
             <button type="button" class="ea-search-btn" onclick="eaToggleSearchBar()">🔍</button>
             <button type="button" class="ea-opt-btn" onclick="eaToggleMenu()">⚙️</button>
           </div>
@@ -296,9 +346,10 @@
 
       <div class="ea-bottom-bar">
         <button type="button" class="ea-b-btn" onclick="eaUndoPoint()">↩ واپس</button>
-        <button type="button" class="ea-b-btn cut" id="eaCutModeBtn" onclick="eaToggleCutMode()">✂️ ليڪ ڪٽيو</button>
+        <button type="button" class="ea-b-btn cut" id="eaCutModeBtn" onclick="eaToggleCutMode()">✂️ ڪٽيو</button>
         <button type="button" class="ea-b-btn pin" onclick="eaAddPinAtCrosshair()">+ نشان هڻو</button>
-        <button type="button" class="ea-b-btn newp" onclick="eaPromptNewPlot()">➕ نئون نمبر</button>
+        <button type="button" class="ea-b-btn saveb" onclick="eaSaveCurrentMeasurement()">💾 سيو</button>
+        <button type="button" class="ea-b-btn newp" onclick="eaPromptNewPlot()">➕ نمبر</button>
       </div>
 
       <div class="ea-drawer-backdrop" id="eaMenuDrawer" onclick="eaCloseMenuOnBg(event)">
@@ -343,14 +394,17 @@
           </div>
 
           <div class="ea-m-section">
-            <div class="ea-m-lbl">4. محفوظ ٿيل سروي نمبر (سڀ گڏيل)</div>
+            <div class="ea-m-lbl">4. محفوظ ٿيل سروي نمبر ۽ سيو رڪارڊ</div>
             <div class="ea-m-row" id="eaPlotListContainer"></div>
             <div class="ea-m-row">
               <input type="text" class="ea-dark-inp" id="eaNewPlotInput" placeholder="نئون نمبر (مثال: 362)">
               <button type="button" class="ea-m-btn green" style="flex:0 0 70px;" onclick="eaCreateNewPlot()">+ ٺاهيو</button>
             </div>
             <div class="ea-m-row">
+              <button type="button" class="ea-m-btn green" onclick="eaToggleMenu();eaSaveCurrentMeasurement()">💾 هي ماپ سيو ڪريو</button>
               <button type="button" class="ea-m-btn" onclick="eaClearCurrentPlot()">🗑 موجوده نمبر صاف</button>
+            </div>
+            <div class="ea-m-row">
               <button type="button" class="ea-m-btn danger" onclick="eaDeleteAllPlots()">⚠️ سڀ نمبر ڊاهيو</button>
             </div>
           </div>
@@ -397,6 +451,7 @@
       <div class="ea-toast" id="eaToastMsg"></div>
     </section>
 
+    <!-- DEH MAP + KMZ SECTION -->
     <section id="land" class="hidden">
       <div id="mapStage">
         <div id="map"></div>
@@ -538,51 +593,54 @@
       </div>
     </section>
 
+    <!-- LAND RECORDS SECTION -->
     <section id="records" class="hidden">
       <div class="panel">
-        <h2>📒 کاتي ۽ زمين جو رڪارڊ</h2>
-        <label>زمين (پلاٽ)</label>
+        <h2 data-i18n="recHead">📒 کاتي ۽ زمين جو رڪارڊ</h2>
+        <label data-i18n="recPlotLbl">زمين (پلاٽ)</label>
         <select id="recordPlot"><option value="">-- پلاٽ چونڊيو --</option></select>
         <div class="formgrid">
-          <div><label>کاتو نمبر</label><input type="text" id="recKhat" /></div>
-          <div><label>سروي نمبر</label><input type="text" id="recSurvey" /></div>
-          <div><label>بلاڪ نمبر</label><input type="text" id="recBlock" /></div>
-          <div><label>مالڪ / هاري</label><input type="text" id="recOwner" /></div>
+          <div><label data-i18n="khatLbl">کاتو نمبر</label><input type="text" id="recKhat" /></div>
+          <div><label data-i18n="surveyLbl">سروي نمبر</label><input type="text" id="recSurvey" /></div>
+          <div><label data-i18n="blockLbl">بلاڪ نمبر</label><input type="text" id="recBlock" /></div>
+          <div><label data-i18n="ownerLbl">مالڪ / هاري</label><input type="text" id="recOwner" /></div>
         </div>
-        <button type="button" class="primary" onclick="saveRecord()">رڪارڊ محفوظ ڪريو</button>
+        <button type="button" class="primary" onclick="saveRecord()" data-i18n="saveRecBtn">رڪارڊ محفوظ ڪريو</button>
       </div>
       <div class="panel">
         <div id="recordList">ڪو رڪارڊ موجود ناهي.</div>
       </div>
     </section>
 
+    <!-- FINANCE SECTION -->
     <section id="finance" class="hidden">
       <div class="panel">
-        <h2>💰 فصل ۽ حساب ڪتاب</h2>
-        <label>فصل</label>
+        <h2 data-i18n="finHead">💰 فصل ۽ حساب ڪتاب</h2>
+        <label data-i18n="cropLbl">فصل</label>
         <input type="text" id="cropName" placeholder="مثال: مرچ، ساريون، ڪڻڪ، ڪمند" />
         <div class="formgrid">
           <div>
-            <label>قسم</label>
+            <label data-i18n="typeLbl">قسم</label>
             <select id="cropType">
               <option value="expense">خرچ</option>
               <option value="income">آمدني</option>
             </select>
           </div>
-          <div><label>رقم (رپيا)</label><input type="number" id="cropAmount" placeholder="0" /></div>
+          <div><label data-i18n="amtLbl">رقم (رپيا)</label><input type="number" id="cropAmount" placeholder="0" /></div>
         </div>
-        <label>تفصيل</label>
+        <label data-i18n="noteLbl">تفصيل</label>
         <input type="text" id="cropNote" placeholder="مثال: ٻج، ڀاڻ، پاڻي، واڍي" />
-        <button type="button" class="primary" onclick="addFinance()">حساب شامل ڪريو</button>
+        <button type="button" class="primary" onclick="addFinance()" data-i18n="addFinBtn">حساب شامل ڪريو</button>
       </div>
       <div class="panel">
         <div id="financeList"></div>
       </div>
     </section>
 
+    <!-- WEATHER SECTION -->
     <section id="weather" class="hidden">
       <div class="panel">
-        <h2>⛅ موسم جو حال</h2>
+        <h2 data-i18n="weaHead">⛅ موسم جو حال</h2>
         <div class="row">
           <button type="button" class="primary" onclick="autoLocateWeather()">📍 لوڪيشن آٽو سرچ</button>
           <button type="button" class="secondary" onclick="loadWeather()">🔄 موسم اپڊيٽ</button>
@@ -624,9 +682,10 @@
       </div>
     </section>
 
+    <!-- WATER TURN SECTION -->
     <section id="water" class="hidden">
       <div class="panel">
-        <h2>💧 پاڻي جو وارو</h2>
+        <h2 data-i18n="watHead">💧 پاڻي جو وارو</h2>
         <div class="formgrid">
           <div><label>شاخ / واهه / نالو</label><input type="text" id="waterCanal" placeholder="مثال: وارائي شاخ" /></div>
           <div><label>ڏينهن / تاريخ</label><input type="text" id="waterDay" placeholder="مثال: سومر / 14 تاريخ" /></div>
@@ -643,41 +702,92 @@
       </div>
     </section>
 
-    <section id="crops" class="hidden">
-      <div class="panel">
-        <h2>🌱 فصلن جي رهنمائي</h2>
-        <div class="info-box">
-          <h3>🌾 ساريون (چانور)</h3>
-          <div class="muted">ٻيجاري جي عمر ۽ زمين جي همواري تي خاص ڌيان ڏيو؛ ضرورت مطابق ڀاڻ ۽ پاڻي جو انتظام رکو.</div>
-        </div>
-        <div class="info-box">
-          <h3>🌿 ڪڻڪ</h3>
-          <div class="muted">مناسب وقت تي پوک، تصديق ٿيل ٻج ۽ مٽي جي حالت مطابق آبپاشي ۽ ڀاڻ استعمال ڪريو.</div>
-        </div>
-        <div class="info-box">
-          <h3>🎋 ڪمند</h3>
-          <div class="muted">صحت مند ٻج، قطار جو فاصلو رکو ۽ وقت سر گوڊي ۽ ڀاڻ ڏيو.</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="books" class="hidden">
-      <div class="panel">
-        <h2>📚 ڪتاب گهر</h2>
-        <div class="info-box">
-          <h3>📖 زمين جي ماپ جا بنيادي يونٽ</h3>
-          <div class="muted">• 1 ايڪڙ = 40 گنٺا<br>• 1 گنٺو = 1,089 چورس فوٽ (تقريبن 33 × 33 فوٽ)<br>• 1 ايڪڙ = 43,560 چورس فوٽ<br>• 1 جريب = 20 گنٺا</div>
-        </div>
-        <div class="info-box">
-          <h3>📖 زمين جو رڪارڊ ۽ سار سنڀال</h3>
-          <div class="muted">هر پلاٽ جو کاتو، سروي، بلاڪ ۽ KML/KMZ/بيڪ اپ فائيل محفوظ رکو ته جيئن ڪنهن به وقت سڃاڻپ آسان رهي.</div>
-        </div>
-      </div>
-    </section>
-
+    <!-- CALCULATORS SECTION -->
     <section id="calc" class="hidden">
+      <!-- Instant Weight & Rate Calculator (No Acres - Only Mann & Kilo + Trader Cut 0-15 + Chundai/Lai 0-20) -->
+      <div class="panel" style="border:2px solid #279653">
+        <h2 data-i18n="quickCalcHead">🧮 فوري وزن ۽ ريٽ ڪيلڪيوليٽر</h2>
+        <div class="formgrid">
+          <div>
+            <label data-i18n="qcMann">وزن: مڻ (1 مڻ = 40 ڪلو)</label>
+            <input type="number" id="qcMann" value="10" min="0" step="any" oninput="runQuickWeightCalc()" />
+          </div>
+          <div>
+            <label data-i18n="qcKilo">اضافي ڪلو (Kg)</label>
+            <input type="number" id="qcKilo" value="0" min="0" step="any" oninput="runQuickWeightCalc()" />
+          </div>
+        </div>
+
+        <div class="formgrid">
+          <div>
+            <label data-i18n="qcRateBasis">ريٽ جو طريقو</label>
+            <select id="qcRateBasis" onchange="runQuickWeightCalc()">
+              <option value="mann" selected>في مڻ ريٽ (40 ڪلو)</option>
+              <option value="kilo">في ڪلو ريٽ (1 ڪلو)</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="qcRate">ريٽ (رپيا)</label>
+            <input type="number" id="qcRate" value="3000" min="0" step="any" oninput="runQuickWeightCalc()" />
+          </div>
+        </div>
+
+        <div class="formgrid">
+          <div>
+            <label data-i18n="qcTraderCut">واپاري ڪٽوتي (0 کان 15 ڪلو / مڻ)</label>
+            <select id="qcTraderCut" onchange="runQuickWeightCalc()">
+              <option value="0" selected>0 ڪلو (ڪٽوتي ناهي)</option>
+              <option value="1">1 ڪلو في مڻ</option>
+              <option value="2">2 ڪلو في مڻ</option>
+              <option value="3">3 ڪلو في مڻ</option>
+              <option value="4">4 ڪلو في مڻ</option>
+              <option value="5">5 ڪلو في مڻ</option>
+              <option value="6">6 ڪلو في مڻ</option>
+              <option value="7">7 ڪلو في مڻ</option>
+              <option value="8">8 ڪلو في مڻ</option>
+              <option value="9">9 ڪلو في مڻ</option>
+              <option value="10">10 ڪلو في مڻ</option>
+              <option value="11">11 ڪلو في مڻ</option>
+              <option value="12">12 ڪلو في مڻ</option>
+              <option value="13">13 ڪلو في مڻ</option>
+              <option value="14">14 ڪلو في مڻ</option>
+              <option value="15">15 ڪلو في مڻ</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="qcChundai">چونڊائي يا لائي (0 کان 20 رپيا / ڪلو)</label>
+            <select id="qcChundai" onchange="runQuickWeightCalc()">
+              <option value="0" selected>0 رپيا (چونڊائي/لائي ناهي)</option>
+              <option value="1">1 رپيو في ڪلو</option>
+              <option value="2">2 رپيا في ڪلو</option>
+              <option value="3">3 رپيا في ڪلو</option>
+              <option value="4">4 رپيا في ڪلو</option>
+              <option value="5">5 رپيا في ڪلو</option>
+              <option value="6">6 رپيا في ڪلو</option>
+              <option value="7">7 رپيا في ڪلو</option>
+              <option value="8">8 رپيا في ڪلو</option>
+              <option value="9">9 رپيا في ڪلو</option>
+              <option value="10">10 رپيا في ڪلو</option>
+              <option value="11">11 رپيا في ڪلو</option>
+              <option value="12">12 رپيا في ڪلو</option>
+              <option value="13">13 رپيا في ڪلو</option>
+              <option value="14">14 رپيا في ڪلو</option>
+              <option value="15">15 رپيا في ڪلو</option>
+              <option value="16">16 رپيا في ڪلو</option>
+              <option value="17">17 رپيا في ڪلو</option>
+              <option value="18">18 رپيا في ڪلو</option>
+              <option value="19">19 رپيا في ڪلو</option>
+              <option value="20">20 رپيا في ڪلو</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quickWeightResult" class="share-summary-box"></div>
+      </div>
+
+      <!-- Crop Share Calculator -->
       <div class="panel">
-        <h2>🌾 فصل ورهاست ڪيلڪيوليٽر (هاري ۽ زميندار)</h2>
+        <h2 data-i18n="shareHead">🌾 فصل ورهاست ڪيلڪيوليٽر (هاري ۽ زميندار)</h2>
         <div class="formgrid">
           <div>
             <label>فصل / آباديءَ جو نالو</label>
@@ -725,7 +835,7 @@
             </select>
           </div>
           <div>
-            <label>ڊالڊا / ڀاڻ (ڪڻڪ، ساريون، سرهه، آهريا في مڻ 0 کان 20 ڪلو)</label>
+            <label>ڊالڊا / ڀاڻ (في مڻ 0 کان 20 ڪلو)</label>
             <select id="shareDaldaPerMann" onchange="runCropShareCalc()">
               <option value="0" selected>0 ڪلو (ڊالڊا ناهي)</option>
               <option value="1">1 ڪلو في مڻ</option>
@@ -768,9 +878,9 @@
 
         <div class="formgrid">
           <div>
-            <label>چونڊائي ريٽ (في ڪلو 0 کان 20 رپيا)</label>
+            <label>چونڊائي يا لائي ريٽ (في ڪلو 0 کان 20 رپيا)</label>
             <select id="shareChundaiRate" onchange="runCropShareCalc()">
-              <option value="0">0 (چونڊائي ناهي)</option>
+              <option value="0">0 (چونڊائي/لائي ناهي)</option>
               <option value="1">1 رپيو في ڪلو</option>
               <option value="2">2 رپيا في ڪلو</option>
               <option value="3">3 رپيا في ڪلو</option>
@@ -781,8 +891,15 @@
               <option value="8">8 رپيا في ڪلو</option>
               <option value="9">9 رپيا في ڪلو</option>
               <option value="10">10 رپيا في ڪلو</option>
+              <option value="11">11 رپيا في ڪلو</option>
               <option value="12">12 رپيا في ڪلو</option>
+              <option value="13">13 رپيا في ڪلو</option>
+              <option value="14">14 رپيا في ڪلو</option>
               <option value="15">15 رپيا في ڪلو</option>
+              <option value="16">16 رپيا في ڪلو</option>
+              <option value="17">17 رپيا في ڪلو</option>
+              <option value="18">18 رپيا في ڪلو</option>
+              <option value="19">19 رپيا في ڪلو</option>
               <option value="20">20 رپيا في ڪلو</option>
             </select>
           </div>
@@ -820,50 +937,21 @@
           <div id="cropShareHistory">اڃا ڪو فصل ورهاست رڪارڊ محفوظ ناهي.</div>
         </div>
       </div>
-
-      <div class="panel">
-        <h2>🧮 فوري پيداوار ڪيلڪيوليٽر</h2>
-        <label>ايڪڙن جو تعداد</label>
-        <input type="number" id="calcAcres" value="10" step="any" oninput="runCalc()" />
-        <label>في ايڪڙ پيداوار (مڻ)</label>
-        <input type="number" id="calcYield" value="50" step="any" oninput="runCalc()" />
-        <label>في مڻ اگهه (رپيا)</label>
-        <input type="number" id="calcRate" value="400" step="any" oninput="runCalc()" />
-        <button type="button" class="primary" onclick="runCalc()">حساب ڪريو</button>
-        <div class="stat" id="calcResult" style="margin-top:12px;font-size:17px">ڪل پيداوار: 500 مڻ • ڪل آمدني: 200,000 رپيا</div>
-      </div>
-
-      <div class="panel">
-        <h2>💾 بيڪ اپ ۽ بحالي (Backup & Restore)</h2>
-        <p class="muted">پنهنجي زمين، گڏيل دنگ گولا، رڪارڊ، حساب، پاڻي ۽ فصل ورهاست جو بيڪ اپ JSON فائيل ۾ محفوظ ڪريو يا واپس بحال ڪريو.</p>
-        <div class="row">
-          <button type="button" class="primary" onclick="exportBackup()">⬇️ بيڪ اپ ڊائونلوڊ</button>
-          <button type="button" class="secondary" onclick="document.getElementById('backupFileInput').click()">⬆️ بيڪ اپ فائيل چونڊيو</button>
-          <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none" onchange="importBackup(event)" />
-        </div>
-        <label style="margin-top:12px">يا JSON بيڪ اپ ٽيڪسٽ</label>
-        <textarea id="backupText" placeholder="بيڪ اپ JSON هتي نظر ايندو يا پيسٽ ڪريو"></textarea>
-        <div class="row">
-          <button type="button" class="secondary" onclick="copyBackupText()">📋 ڪاپي ڪريو</button>
-          <button type="button" class="secondary" onclick="restoreFromText()">✅ ٽيڪسٽ مان بحال ڪريو</button>
-        </div>
-      </div>
     </section>
 
+    <!-- MORE OPTIONS SECTION -->
     <section id="more" class="hidden">
       <div class="panel">
-        <h2>⚙️ وڌيڪ آپشن</h2>
+        <h2 data-i18n="moreHead">⚙️ وڌيڪ آپشن</h2>
         <div class="grid">
-          <button type="button" class="tile" onclick="openAuthModal()"><span class="ico">🔐</span><strong>اي ميل اڪائونٽ</strong><small>لاگ ان، رجسٽر ۽ ڪلائوڊ سنڪ</small></button>
-          <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong>موسم</strong><small>آٽو لوڪيشن، برسات ۽ ريڊار</small></button>
-          <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong>پاڻي جو وارو</strong><small>وارن جو شيڊول</small></button>
-          <button type="button" class="tile" onclick="show('crops')"><span class="ico">🌱</span><strong>فصلن جي رهنمائي</strong><small>پوک ۽ سار سنڀال</small></button>
-          <button type="button" class="tile" onclick="show('books')"><span class="ico">📚</span><strong>ڪتاب گهر</strong><small>ماپ جا يونٽ</small></button>
-          <button type="button" class="tile" onclick="show('calc')"><span class="ico">💾</span><strong>ڪيلڪيوليٽر ۽ بيڪ اپ</strong><small>ورهاست، حساب ۽ بيڪ اپ</small></button>
-          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong>ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v5.9)</small></button>
-          <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/latest/download/madina-farm.apk" class="tile" style="text-decoration:none"><span class="ico">📥</span><strong>ايپ ڊائونلوڊ (APK)</strong><small>اینڊرائيڊ فائل ڊائونلوڊ ڪريو</small></a>
+          <button type="button" class="tile" onclick="openAuthModal()"><span class="ico">🔐</span><strong data-i18n="moreAcc">اي ميل اڪائونٽ</strong><small data-i18n="moreAccSub">لاگ ان، رجسٽر ۽ ڪلائوڊ سنڪ</small></button>
+          <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong data-i18n="tileWeather">موسم</strong><small data-i18n="tileWeatherSub">آٽو لوڪيشن، برسات ۽ ريڊار</small></button>
+          <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong data-i18n="tileWater">پاڻي جو وارو</strong><small data-i18n="tileWaterSub">وارن جو شيڊول</small></button>
+          <button type="button" class="tile" onclick="show('calc')"><span class="ico">🧮</span><strong data-i18n="moreCalc">ڪيلڪيوليٽر ۽ ورهاست</strong><small data-i18n="moreCalcSub">وزن، ريٽ، ڪٽوتي ۽ فصل ورهاست</small></button>
+          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong data-i18n="moreUpdate">ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v6.0)</small></button>
+          <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/latest/download/madina-farm.apk" class="tile" style="text-decoration:none"><span class="ico">📥</span><strong data-i18n="moreApk">ايپ ڊائونلوڊ (APK)</strong><small data-i18n="moreApkSub">اینڊرائيڊ فائل ڊائونلوڊ ڪريو</small></a>
         </div>
-        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v5.9</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
+        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v6.0</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
       </div>
     </section>
   </main>
@@ -896,18 +984,542 @@
   </div>
 
   <nav>
-    <button type="button" data-tab="home" class="active" onclick="show('home')"><b>🏠</b>گهر</button>
-    <button type="button" data-tab="eazyAreaSec" onclick="show('eazyAreaSec')"><b>📐</b>ماپ</button>
-    <button type="button" data-tab="records" onclick="show('records')"><b>📒</b>رڪارڊ</button>
-    <button type="button" data-tab="finance" onclick="show('finance')"><b>💰</b>حساب</button>
-    <button type="button" data-tab="more" onclick="show('more')"><b>⚙️</b>وڌيڪ</button>
+    <button type="button" data-tab="home" class="active" onclick="show('home')"><b>🏠</b><span data-i18n="navHome">گهر</span></button>
+    <button type="button" data-tab="eazyAreaSec" onclick="show('eazyAreaSec')"><b>📐</b><span data-i18n="navMeasure">ماپ</span></button>
+    <button type="button" data-tab="records" onclick="show('records')"><b>📒</b><span data-i18n="navRecords">رڪارڊ</span></button>
+    <button type="button" data-tab="finance" onclick="show('finance')"><b>💰</b><span data-i18n="navFinance">حساب</span></button>
+    <button type="button" data-tab="more" onclick="show('more')"><b>⚙️</b><span data-i18n="navMore">وڌيڪ</span></button>
   </nav>
 
   <script>
     "use strict";
-    const APP_VERSION = "v5.9";
-    const ALL_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","mf_last_weather","mf_last_weather_v2","madina_eazy_area_v6_data"];
+    const APP_VERSION = "v6.0";
+    const LANG_STORAGE_KEY = "mf_app_lang";
     const SYNC_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","madina_eazy_area_v6_data"];
+
+    const I18N = {
+      sd: {
+        dir: "rtl",
+        appName: "🌱 مدينه زرعي فارم",
+        online: "آن لائن",
+        offline: "آف لائن",
+        loginBtn: "👤 لاگ ان",
+        appTag: "زمين جي ماپ • ديهه نقشو + KMZ • زرعي حساب، فصل ورهاست ۽ ڪلائوڊ سنڪ",
+        cloudTitle: "☁️ آن لائن اڪائونٽ (اي ميل لاگ ان)",
+        cloudDesc: "لاگ ان ٿيو ته توهان جو سمورو ريڪارڊ ڪلائوڊ ۾ محفوظ رهي؛ ايپ ٻيهر انسٽال ڪرڻ تي به پاڻمرادو واپس ايندو!",
+        loginAcc: "🔐 لاگ ان / اڪائونٽ",
+        syncBtn: "🔄 سنڪ",
+        logoutBtn: "🚪 لاگ آئوٽ",
+        welcome: "ڀليڪار هاري ڀائرو!",
+        todayLbl: "اڄ جي تاريخ:",
+        checkUpdate: "🔄 اپ ڊيٽ",
+        updateNow: "🔄 اپڊيٽ ڪريو",
+        localCloudNote: "سمورو رڪارڊ هن موبائل ۽ توهان جي اي ميل اڪائونٽ ۾ محفوظ رهندو.",
+        tileMeasure: "زمين جي ماپ (Eazy Area)",
+        tileMeasureSub: "GPS + اوتارو فوٽو + ماپ سيو",
+        tileDeh: "ديهه نقشو + KMZ",
+        tileDehSub: "3 پوائنٽ اوورلي + KMZ",
+        tileRecords: "زمين جو رڪارڊ",
+        tileRecordsSub: "کاتو، سروي، بلاڪ",
+        tileFinance: "خرچ ۽ آمدني",
+        tileFinanceSub: "فصل ۽ حساب ڪتاب",
+        tileWeather: "موسم",
+        tileWeatherSub: "آٽو لوڪيشن، برسات ۽ ريڊار",
+        tileWater: "پاڻي جو وارو",
+        tileWaterSub: "شاخ/واهه ۽ شيڊول",
+        tileCalc: "فصل ورهاست ۽ فوري وزن ڪيلڪيوليٽر",
+        tileCalcSub: "هاري/زميندار ورهاست، مڻ ۽ ڪلو ريٽ، واپاري ڪٽوتي (0-15) ۽ چونڊائي/لائي (0-20)",
+        apkTitle: "📱 اینڊرائيڊ ايپ ڊائونلوڊ ڪريو",
+        apkSub: "موبائل ۾ انسٽال ڪري آف لائن ۽ آن لائن استعمال ڪريو",
+        apkBtn: "📥 APK ڊائونلوڊ",
+        recHead: "📒 کاتي ۽ زمين جو رڪارڊ",
+        recPlotLbl: "زمين (پلاٽ)",
+        khatLbl: "کاتو نمبر",
+        surveyLbl: "سروي نمبر",
+        blockLbl: "بلاڪ نمبر",
+        ownerLbl: "مالڪ / هاري",
+        saveRecBtn: "رڪارڊ محفوظ ڪريو",
+        finHead: "💰 فصل ۽ حساب ڪتاب",
+        cropLbl: "فصل",
+        typeLbl: "قسم",
+        amtLbl: "رقم (رپيا)",
+        noteLbl: "تفصيل",
+        addFinBtn: "حساب شامل ڪريو",
+        weaHead: "⛅ موسم جو حال",
+        watHead: "💧 پاڻي جو وارو",
+        quickCalcHead: "🧮 فوري وزن ۽ ريٽ ڪيلڪيوليٽر",
+        qcMann: "وزن: مڻ (1 مڻ = 40 ڪلو)",
+        qcKilo: "اضافي ڪلو (Kg)",
+        qcRateBasis: "ريٽ جو طريقو",
+        qcRate: "ريٽ (رپيا)",
+        qcTraderCut: "واپاري ڪٽوتي (0 کان 15 ڪلو / مڻ)",
+        qcChundai: "چونڊائي يا لائي (0 کان 20 رپيا / ڪلو)",
+        shareHead: "🌾 فصل ورهاست ڪيلڪيوليٽر (هاري ۽ زميندار)",
+        moreHead: "⚙️ وڌيڪ آپشن",
+        moreAcc: "اي ميل اڪائونٽ",
+        moreAccSub: "لاگ ان، رجسٽر ۽ ڪلائوڊ سنڪ",
+        moreCalc: "ڪيلڪيوليٽر ۽ ورهاست",
+        moreCalcSub: "وزن، ريٽ، ڪٽوتي ۽ فصل ورهاست",
+        moreUpdate: "ايپ اپڊيٽ",
+        moreApk: "ايپ ڊائونلوڊ (APK)",
+        moreApkSub: "اینڊرائيڊ فائل ڊائونلوڊ ڪريو",
+        navHome: "گهر",
+        navMeasure: "ماپ",
+        navRecords: "رڪارڊ",
+        navFinance: "حساب",
+        navMore: "وڌيڪ"
+      },
+      en: {
+        dir: "ltr",
+        appName: "🌱 Madina Agriculture Farm",
+        online: "Online",
+        offline: "Offline",
+        loginBtn: "👤 Login",
+        appTag: "Land Survey • Deh Map + KMZ • Farm Accounts, Crop Share & Cloud Sync",
+        cloudTitle: "☁️ Online Account (Email Login)",
+        cloudDesc: "Log in to save all your farm records safely in the cloud and restore anytime.",
+        loginAcc: "🔐 Login / Account",
+        syncBtn: "🔄 Sync",
+        logoutBtn: "🚪 Logout",
+        welcome: "Welcome Farmers!",
+        todayLbl: "Today's Date:",
+        checkUpdate: "🔄 Update",
+        updateNow: "🔄 Update Now",
+        localCloudNote: "All records remain saved on this phone and synced with your email account.",
+        tileMeasure: "Land Measurement (Eazy Area)",
+        tileMeasureSub: "GPS + Utaro Photo + Save Area",
+        tileDeh: "Deh Map + KMZ",
+        tileDehSub: "3-Point Overlay + KMZ Export",
+        tileRecords: "Land Records",
+        tileRecordsSub: "Khata, Survey, Block",
+        tileFinance: "Income & Expense",
+        tileFinanceSub: "Crop Accounts & Ledger",
+        tileWeather: "Weather",
+        tileWeatherSub: "Auto Location, Rain & Radar",
+        tileWater: "Water Turn",
+        tileWaterSub: "Canal & Irrigation Schedule",
+        tileCalc: "Crop Share & Instant Weight Calculator",
+        tileCalcSub: "Hari/Zamindar Share, Mann/Kg Rate, Trader Cut (0-15) & Chundai/Lai (0-20)",
+        apkTitle: "📱 Download Android App",
+        apkSub: "Install on mobile for fast offline & online access",
+        apkBtn: "📥 Download APK",
+        recHead: "📒 Khata & Land Records",
+        recPlotLbl: "Land (Plot)",
+        khatLbl: "Khata No.",
+        surveyLbl: "Survey No.",
+        blockLbl: "Block No.",
+        ownerLbl: "Owner / Hari",
+        saveRecBtn: "Save Record",
+        finHead: "💰 Crop Income & Expense",
+        cropLbl: "Crop",
+        typeLbl: "Type",
+        amtLbl: "Amount (Rs)",
+        noteLbl: "Details",
+        addFinBtn: "Add Entry",
+        weaHead: "⛅ Weather Forecast",
+        watHead: "💧 Water Irrigation Turn",
+        quickCalcHead: "🧮 Instant Weight & Rate Calculator",
+        qcMann: "Weight: Mann (1 Mann = 40 Kg)",
+        qcKilo: "Extra Kilos (Kg)",
+        qcRateBasis: "Rate Basis",
+        qcRate: "Rate (Rs)",
+        qcTraderCut: "Trader Deduction (0 to 15 Kg / Mann)",
+        qcChundai: "Chundai / Lai (0 to 20 Rs / Kg)",
+        shareHead: "🌾 Crop Share Calculator (Hari & Zamindar)",
+        moreHead: "⚙️ More Options",
+        moreAcc: "Email Account",
+        moreAccSub: "Login, Register & Cloud Sync",
+        moreCalc: "Calculators & Crop Share",
+        moreCalcSub: "Weight, Rate, Deduction & Share",
+        moreUpdate: "App Update",
+        moreApk: "Download App (APK)",
+        moreApkSub: "Download Android installer file",
+        navHome: "Home",
+        navMeasure: "Measure",
+        navRecords: "Records",
+        navFinance: "Finance",
+        navMore: "More"
+      },
+      ur: {
+        dir: "rtl",
+        appName: "🌱 مدینہ زرعی فارم",
+        online: "آن لائن",
+        offline: "آف لائن",
+        loginBtn: "👤 لاگ ان",
+        appTag: "زمین کی پیمائش • دیہہ نقشہ + KMZ • زرعی حساب، فصل تقسیم اور کلاؤڈ سنک",
+        cloudTitle: "☁️ آن لائن اکاؤنٹ (ای میل لاگ ان)",
+        cloudDesc: "لاگ ان کریں تاکہ آپ کا تمام ریکارڈ کلاؤڈ میں محفوظ رہے اور دوبارہ انسٹال پر واپس آ جائے۔",
+        loginAcc: "🔐 لاگ ان / اکاؤنٹ",
+        syncBtn: "🔄 سنک",
+        logoutBtn: "🚪 لاگ آؤٹ",
+        welcome: "خوش آمدید کسان بھائیو!",
+        todayLbl: "آج کی تاریخ:",
+        checkUpdate: "🔄 اپ ڈیٹ",
+        updateNow: "🔄 اپ ڈیٹ کریں",
+        localCloudNote: "تمام ریکارڈ اس موبائل اور آپ کے ای میل اکاؤنٹ میں محفوظ رہے گا۔",
+        tileMeasure: "زمین کی پیمائش (Eazy Area)",
+        tileMeasureSub: "GPS + اتارو فوٹو + پیمائش محفوظ",
+        tileDeh: "دیہہ نقشہ + KMZ",
+        tileDehSub: "3 پوائنٹ اوورلے + KMZ",
+        tileRecords: "زمین کا ریکارڈ",
+        tileRecordsSub: "کھاتہ، سروے، بلاک",
+        tileFinance: "اخراجات اور آمدنی",
+        tileFinanceSub: "فصل اور حساب کتاب",
+        tileWeather: "موسم",
+        tileWeatherSub: "آٹو لوکیشن، بارش اور ریڈار",
+        tileWater: "پانی کی باری",
+        tileWaterSub: "شاخ/نہر اور شیڈول",
+        tileCalc: "فصل تقسیم اور فوری وزن کیلکولیٹر",
+        tileCalcSub: "ہاری/زمیندار حصہ، من اور کلو ریٹ، واپاری کٹوتی (0-15) اور چنائی/لائی (0-20)",
+        apkTitle: "📱 اینڈرائیڈ ایپ ڈاؤن لوڈ کریں",
+        apkSub: "موبائل میں انسٹال کر کے آف لائن اور آن لائن استعمال کریں",
+        apkBtn: "📥 APK ڈاؤن لوڈ",
+        recHead: "📒 کھاتہ اور زمین کا ریکارڈ",
+        recPlotLbl: "زمین (پلاٹ)",
+        khatLbl: "کھاتہ نمبر",
+        surveyLbl: "سروے نمبر",
+        blockLbl: "بلاک نمبر",
+        ownerLbl: "مالک / ہاری",
+        saveRecBtn: "ریکارڈ محفوظ کریں",
+        finHead: "💰 فصل اور حساب کتاب",
+        cropLbl: "فصل",
+        typeLbl: "قسم",
+        amtLbl: "رقم (روپے)",
+        noteLbl: "تفصیل",
+        addFinBtn: "حساب شامل کریں",
+        weaHead: "⛅ موسم کا حال",
+        watHead: "💧 پانی کی باری",
+        quickCalcHead: "🧮 فوری وزن اور ریٹ کیلکولیٹر",
+        qcMann: "وزن: من (1 من = 40 کلو)",
+        qcKilo: "اضافی کلو (Kg)",
+        qcRateBasis: "ریٹ کا طریقہ",
+        qcRate: "ریٹ (روپے)",
+        qcTraderCut: "واپاری کٹوتی (0 سے 15 کلو / من)",
+        qcChundai: "چنائی یا لائی (0 سے 20 روپے / کلو)",
+        shareHead: "🌾 فصل تقسیم کیلکولیٹر (ہاری اور زمیندار)",
+        moreHead: "⚙️ مزید آپشنز",
+        moreAcc: "ای میل اکاؤنٹ",
+        moreAccSub: "لاگ ان، رجسٹر اور کلاؤڈ سنک",
+        moreCalc: "کیلکولیٹر اور تقسیم",
+        moreCalcSub: "وزن، ریٹ، کٹوتی اور فصل تقسیم",
+        moreUpdate: "ایپ اپ ڈیٹ",
+        moreApk: "ایپ ڈاؤن لوڈ (APK)",
+        moreApkSub: "اینڈرائیڈ فائل ڈاؤن لوڈ کریں",
+        navHome: "گھر",
+        navMeasure: "پیمائش",
+        navRecords: "ریکارڈ",
+        navFinance: "حساب",
+        navMore: "مزید"
+      },
+      pa: {
+        dir: "rtl",
+        appName: "🌱 مدینہ زرعی فارم",
+        online: "آن لائن",
+        offline: "آف لائن",
+        loginBtn: "👤 لاگ ان",
+        appTag: "زمین دی پیمائش • دیہہ نقشہ + KMZ • زرعی حساب تے فصل ونڈ",
+        cloudTitle: "☁️ آن لائن اکاؤنٹ (ای میل لاگ ان)",
+        cloudDesc: "لاگ ان کرو تاں جو تہاڈا سارا ریکارڈ کلاؤڈ وچ محفوظ رہوے۔",
+        loginAcc: "🔐 لاگ ان / اکاؤنٹ",
+        syncBtn: "🔄 سنک",
+        logoutBtn: "🚪 لاگ آؤٹ",
+        welcome: "جی آیاں نوں کسان بھراؤ!",
+        todayLbl: "اج دی تاریخ:",
+        checkUpdate: "🔄 اپ ڈیٹ",
+        updateNow: "🔄 اپ ڈیٹ کرو",
+        localCloudNote: "سارا ریکارڈ اس موبائل تے تہاڈے ای میل اکاؤنٹ وچ محفوظ رہوے گا۔",
+        tileMeasure: "زمین دی پیمائش (Eazy Area)",
+        tileMeasureSub: "GPS + اتارو فوٹو + پیمائش سیو",
+        tileDeh: "دیہہ نقشہ + KMZ",
+        tileDehSub: "3 پوائنٹ اوورلے + KMZ",
+        tileRecords: "زمین دا ریکارڈ",
+        tileRecordsSub: "کھاتہ، سروے، بلاک",
+        tileFinance: "خرچ تے آمدنی",
+        tileFinanceSub: "فصل تے حساب کتاب",
+        tileWeather: "موسم",
+        tileWeatherSub: "آٹو لوکیشن، بارش تے ریڈار",
+        tileWater: "پانی دی واری",
+        tileWaterSub: "شاخ/نہر تے شیڈول",
+        tileCalc: "فصل ونڈ تے فوری وزن کیلکولیٹر",
+        tileCalcSub: "ہاری/زمیندار حصہ، من تے کلو ریٹ، واپاری کٹوتی (0-15) تے چنائی/لائی (0-20)",
+        apkTitle: "📱 اینڈرائیڈ ایپ ڈاؤن لوڈ کرو",
+        apkSub: "موبائل وچ انسٹال کر کے آف لائن تے آن لائن ورتو",
+        apkBtn: "📥 APK ڈاؤن لوڈ",
+        recHead: "📒 کھاتہ تے زمین دا ریکارڈ",
+        recPlotLbl: "زمین (پلاٹ)",
+        khatLbl: "کھاتہ نمبر",
+        surveyLbl: "سروے نمبر",
+        blockLbl: "بلاک نمبر",
+        ownerLbl: "مالک / ہاری",
+        saveRecBtn: "ریکارڈ محفوظ کرو",
+        finHead: "💰 فصل تے حساب کتاب",
+        cropLbl: "فصل",
+        typeLbl: "قسم",
+        amtLbl: "رقم (روپے)",
+        noteLbl: "تفصیل",
+        addFinBtn: "حساب شامل کرو",
+        weaHead: "⛅ موسم دا حال",
+        watHead: "💧 پانی دی واری",
+        quickCalcHead: "🧮 فوری وزن تے ریٹ کیلکولیٹر",
+        qcMann: "وزن: من (1 من = 40 کلو)",
+        qcKilo: "اضافی کلو (Kg)",
+        qcRateBasis: "ریٹ دا طریقہ",
+        qcRate: "ریٹ (روپے)",
+        qcTraderCut: "واپاری کٹوتی (0 توں 15 کلو / من)",
+        qcChundai: "چنائی یا لائی (0 توں 20 روپے / کلو)",
+        shareHead: "🌾 فصل ونڈ کیلکولیٹر (ہاری تے زمیندار)",
+        moreHead: "⚙️ ہور آپشن",
+        moreAcc: "ای میل اکاؤنٹ",
+        moreAccSub: "لاگ ان، رجسٹر تے کلاؤڈ سنک",
+        moreCalc: "کیلکولیٹر تے ونڈ",
+        moreCalcSub: "وزن، ریٹ، کٹوتی تے فصل ونڈ",
+        moreUpdate: "ایپ اپ ڈیٹ",
+        moreApk: "ایپ ڈاؤن لوڈ (APK)",
+        moreApkSub: "اینڈرائیڈ فائل ڈاؤن لوڈ کرو",
+        navHome: "گھر",
+        navMeasure: "پیمائش",
+        navRecords: "ریکارڈ",
+        navFinance: "حساب",
+        navMore: "ہور"
+      },
+      bal: {
+        dir: "rtl",
+        appName: "🌱 مدینہ زرعی فارم",
+        online: "آن لائن",
+        offline: "آف لائن",
+        loginBtn: "👤 لاگ ان",
+        appTag: "زمین ءِ کچ ءُ کیل • دیہہ نقشہ + KMZ • زرعی حساب ءُ فصل بھر",
+        cloudTitle: "☁️ آن لائن اکاؤنٹ (ای میل لاگ ان)",
+        cloudDesc: "لاگ ان بہ بئے تانکہ تئی سجیں ریکارڈ کلاؤڈ ءَ محفوظ بہ بیت۔",
+        loginAcc: "🔐 لاگ ان / اکاؤنٹ",
+        syncBtn: "🔄 سنک",
+        logoutBtn: "🚪 لاگ آؤٹ",
+        welcome: "وش آتک ئے دہقان براتاں!",
+        todayLbl: "مروچی ءِ تاریخ:",
+        checkUpdate: "🔄 اپ ڈیٹ",
+        updateNow: "🔄 اپ ڈیٹ بہ کن",
+        localCloudNote: "سجیں ریکارڈ اے موبائل ءُ تئی ای میل اکاؤنٹ ءَ محفوظ بیت۔",
+        tileMeasure: "زمین ءِ کچ (Eazy Area)",
+        tileMeasureSub: "GPS + اتارو فوٹو + کچ سیو",
+        tileDeh: "دیہہ نقشہ + KMZ",
+        tileDehSub: "3 پوائنٹ اوورلے + KMZ",
+        tileRecords: "زمین ءِ ریکارڈ",
+        tileRecordsSub: "کھاتہ، سروے، بلاک",
+        tileFinance: "خرچ ءُ آمدنی",
+        tileFinanceSub: "فصل ءُ حساب کتاب",
+        tileWeather: "موسم",
+        tileWeatherSub: "آٹو لوکیشن، ہور ءُ ریڈار",
+        tileWater: "آپ ءِ باری",
+        tileWaterSub: "شاخ/جو ءُ شیڈول",
+        tileCalc: "فصل بھر ءُ فوری وزن کیلکولیٹر",
+        tileCalcSub: "ہاری/زمیندار بھر، من ءُ کلو ریٹ، واپاری کٹوتی (0-15) ءُ چونڈائی/لائی (0-20)",
+        apkTitle: "📱 اینڈرائیڈ ایپ ڈاؤن لوڈ بہ کن",
+        apkSub: "موبائل ءَ انسٹال بہ کن ءُ آف لائن ءُ آن لائن کارمرز بہ کن",
+        apkBtn: "📥 APK ڈاؤن لوڈ",
+        recHead: "📒 کھاتہ ءُ زمین ءِ ریکارڈ",
+        recPlotLbl: "زمین (پلاٹ)",
+        khatLbl: "کھاتہ نمبر",
+        surveyLbl: "سروے نمبر",
+        blockLbl: "بلاک نمبر",
+        ownerLbl: "واہند / ہاری",
+        saveRecBtn: "ریکارڈ محفوظ بہ کن",
+        finHead: "💰 فصل ءُ حساب کتاب",
+        cropLbl: "فصل",
+        typeLbl: "قسم",
+        amtLbl: "زر (کلدار)",
+        noteLbl: "تفصیل",
+        addFinBtn: "حساب ہور بہ کن",
+        weaHead: "⛅ موسم ءِ حال",
+        watHead: "💧 آپ ءِ باری",
+        quickCalcHead: "🧮 فوری وزن ءُ ریٹ کیلکولیٹر",
+        qcMann: "وزن: من (1 من = 40 کلو)",
+        qcKilo: "گیشیں کلو (Kg)",
+        qcRateBasis: "ریٹ ءِ طریقہ",
+        qcRate: "ریٹ (کلدار)",
+        qcTraderCut: "واپاری کٹوتی (0 تا 15 کلو / من)",
+        qcChundai: "چونڈائی یا لائی (0 تا 20 کلدار / کلو)",
+        shareHead: "🌾 فصل بھر کیلکولیٹر (ہاری ءُ زمیندار)",
+        moreHead: "⚙️ گیشتر آپشن",
+        moreAcc: "ای میل اکاؤنٹ",
+        moreAccSub: "لاگ ان، رجسٹر ءُ کلاؤڈ سنک",
+        moreCalc: "کیلکولیٹر ءُ بھر",
+        moreCalcSub: "وزن، ریٹ، کٹوتی ءُ فصل بھر",
+        moreUpdate: "ایپ اپ ڈیٹ",
+        moreApk: "ایپ ڈاؤن لوڈ (APK)",
+        moreApkSub: "اینڈرائیڈ فائل ڈاؤن لوڈ بہ کن",
+        navHome: "لوگ",
+        navMeasure: "کچ",
+        navRecords: "ریکارڈ",
+        navFinance: "حساب",
+        navMore: "گیشتر"
+      },
+      skr: {
+        dir: "rtl",
+        appName: "🌱 مدینہ زرعی فارم",
+        online: "آن لائن",
+        offline: "آف لائن",
+        loginBtn: "👤 لاگ ان",
+        appTag: "زمین دی پیمائش • دیہہ نقشہ + KMZ • زرعی حساب تے فصل ونڈ",
+        cloudTitle: "☁️ آن لائن اکاؤنٹ (ای میل لاگ ان)",
+        cloudDesc: "لاگ ان تھیو تاں جو تہاݙا سارا ریکارڈ کلاؤڈ وچ محفوظ راہوے۔",
+        loginAcc: "🔐 لاگ ان / اکاؤنٹ",
+        syncBtn: "🔄 سنک",
+        logoutBtn: "🚪 لاگ آؤٹ",
+        welcome: "جی آیاں نوں کاشتکار بھراؤ!",
+        todayLbl: "اڄ دی تاریخ:",
+        checkUpdate: "🔄 اپ ڈیٹ",
+        updateNow: "🔄 اپ ڈیٹ کرو",
+        localCloudNote: "سارا ریکارڈ ایں موبائل تے تہاݙے ای میل اکاؤنٹ وچ محفوظ راہسی۔",
+        tileMeasure: "زمین دی پیمائش (Eazy Area)",
+        tileMeasureSub: "GPS + اتارو فوٹو + پیمائش سیو",
+        tileDeh: "دیہہ نقشہ + KMZ",
+        tileDehSub: "3 پوائنٹ اوورلے + KMZ",
+        tileRecords: "زمین دا ریکارڈ",
+        tileRecordsSub: "کھاتہ، سروے، بلاک",
+        tileFinance: "خرچ تے آمدنی",
+        tileFinanceSub: "فصل تے حساب کتاب",
+        tileWeather: "موسم",
+        tileWeatherSub: "آٹو لوکیشن، مینہ تے ریڈار",
+        tileWater: "پاݨی دی واری",
+        tileWaterSub: "شاخ/واہ تے شیڈول",
+        tileCalc: "فصل ونڈ تے فوری وزن کیلکولیٹر",
+        tileCalcSub: "ہاری/زمیندار حصہ، مݨ تے کلو ریٹ، واپاری کٹوتی (0-15) تے چوݨائی/لائی (0-20)",
+        apkTitle: "📱 اینڈرائیڈ ایپ ڈاؤن لوڈ کرو",
+        apkSub: "موبائل وچ انسٹال کر تے آف لائن تے آن لائن استعمال کرو",
+        apkBtn: "📥 APK ڈاؤن لوڈ",
+        recHead: "📒 کھاتہ تے زمین دا ریکارڈ",
+        recPlotLbl: "زمین (پلاٹ)",
+        khatLbl: "کھاتہ نمبر",
+        surveyLbl: "سروے نمبر",
+        blockLbl: "بلاک نمبر",
+        ownerLbl: "مالک / ہاری",
+        saveRecBtn: "ریکارڈ محفوظ کرو",
+        finHead: "💰 فصل تے حساب کتاب",
+        cropLbl: "فصل",
+        typeLbl: "قسم",
+        amtLbl: "رقم (روپے)",
+        noteLbl: "تفصیل",
+        addFinBtn: "حساب شامل کرو",
+        weaHead: "⛅ موسم دا حال",
+        watHead: "💧 پاݨی دی واری",
+        quickCalcHead: "🧮 فوری وزن تے ریٹ کیلکولیٹر",
+        qcMann: "وزن: مݨ (1 مݨ = 40 کلو)",
+        qcKilo: "اضافی کلو (Kg)",
+        qcRateBasis: "ریٹ دا طریقہ",
+        qcRate: "ریٹ (روپے)",
+        qcTraderCut: "واپاری کٹوتی (0 توں 15 کلو / مݨ)",
+        qcChundai: "چوݨائی یا لائی (0 توں 20 روپے / کلو)",
+        shareHead: "🌾 فصل ونڈ کیلکولیٹر (ہاری تے زمیندار)",
+        moreHead: "⚙️ ٻئے آپشن",
+        moreAcc: "ای میل اکاؤنٹ",
+        moreAccSub: "لاگ ان، رجسٹر تے کلاؤڈ سنک",
+        moreCalc: "کیلکولیٹر تے ونڈ",
+        moreCalcSub: "وزن، ریٹ، کٹوتی تے فصل ونڈ",
+        moreUpdate: "ایپ اپ ڈیٹ",
+        moreApk: "ایپ ڈاؤن لوڈ (APK)",
+        moreApkSub: "اینڈرائیڈ فائل ڈاؤن لوڈ کرو",
+        navHome: "گھر",
+        navMeasure: "پیمائش",
+        navRecords: "ریکارڈ",
+        navFinance: "حساب",
+        navMore: "ٻئے"
+      },
+      ps: {
+        dir: "rtl",
+        appName: "🌱 مدینه کرنیز فارم",
+        online: "آنلاین",
+        offline: "آفلاین",
+        loginBtn: "👤 ننوتل",
+        appTag: "د ځمکې اندازه • دیه نقشه + KMZ • کرنیز حساب، فصل ویش او کلاوډ سنک",
+        cloudTitle: "☁️ آنلاین حساب (ایمیل ننوتل)",
+        cloudDesc: "ننوځئ ترڅو ستاسو ټول ریکارډ په کلاوډ کې خوندي پاتې شي.",
+        loginAcc: "🔐 ننوتل / حساب",
+        syncBtn: "🔄 سنک",
+        logoutBtn: "🚪 وتل",
+        welcome: "ښه راغلاست بزګرانو وروڼو!",
+        todayLbl: "د نن نېټه:",
+        checkUpdate: "🔄 اپډیټ",
+        updateNow: "🔄 اوس اپډیټ کړئ",
+        localCloudNote: "ټول ریکارډ په دې موبایل او ستاسو په ایمیل حساب کې خوندي پاتې کیږي.",
+        tileMeasure: "د ځمکې اندازه (Eazy Area)",
+        tileMeasureSub: "GPS + اتارو عکس + اندازه خوندي کول",
+        tileDeh: "دیه نقشه + KMZ",
+        tileDehSub: "3 ټکي اوورلي + KMZ",
+        tileRecords: "د ځمکې ریکارډ",
+        tileRecordsSub: "کهاته، سروې، بلاک",
+        tileFinance: "لګښت او عاید",
+        tileFinanceSub: "فصل او حساب کتاب",
+        tileWeather: "هوا",
+        tileWeatherSub: "آټو موقعیت، باران او رادار",
+        tileWater: "د اوبو نوبت",
+        tileWaterSub: "ویاله/کانال او مهالویش",
+        tileCalc: "د فصل ویش او چټک وزن کیلکولیټر",
+        tileCalcSub: "بزګر/ځمکوال برخه، من او کیلو نرخ، سوداګر کټوتي (0-15) او چونډۍ/لايي (0-20)",
+        apkTitle: "📱 انډرایډ ایپ ډاونلوډ کړئ",
+        apkSub: "په موبایل کې انسټال کړئ او آفلاین او آنلاین یې وکاروئ",
+        apkBtn: "📥 APK ډاونلوډ",
+        recHead: "📒 کهاته او د ځمکې ریکارډ",
+        recPlotLbl: "ځمکه (پلاټ)",
+        khatLbl: "کهاته نمبر",
+        surveyLbl: "سروې نمبر",
+        blockLbl: "بلاک نمبر",
+        ownerLbl: "مالک / بزګر",
+        saveRecBtn: "ریکارډ خوندي کړئ",
+        finHead: "💰 فصل او حساب کتاب",
+        cropLbl: "فصل",
+        typeLbl: "ډول",
+        amtLbl: "پیسې (روپۍ)",
+        noteLbl: "تفصیل",
+        addFinBtn: "حساب شامل کړئ",
+        weaHead: "⛅ د هوا حال",
+        watHead: "💧 د اوبو نوبت",
+        quickCalcHead: "🧮 چټک وزن او نرخ کیلکولیټر",
+        qcMann: "وزن: من (1 من = 40 کیلو)",
+        qcKilo: "اضافي کیلو (Kg)",
+        qcRateBasis: "د نرخ طریقه",
+        qcRate: "نرخ (روپۍ)",
+        qcTraderCut: "سوداګر کټوتي (0 تر 15 کیلو / من)",
+        qcChundai: "چونډۍ یا لايي (0 تر 20 روپۍ / کیلو)",
+        shareHead: "🌾 د فصل ویش کیلکولیټر (بزګر او ځمکوال)",
+        moreHead: "⚙️ نور انتخابونه",
+        moreAcc: "ایمیل حساب",
+        moreAccSub: "ننوتل، راجسټر او کلاوډ سنک",
+        moreCalc: "کیلکولیټر او ویش",
+        moreCalcSub: "وزن، نرخ، کټوتي او د فصل ویش",
+        moreUpdate: "ایپ اپډیټ",
+        moreApk: "ایپ ډاونلوډ (APK)",
+        moreApkSub: "انډرایډ فایل ډاونلوډ کړئ",
+        navHome: "کور",
+        navMeasure: "اندازه",
+        navRecords: "ریکارډ",
+        navFinance: "حساب",
+        navMore: "نور"
+      }
+    };
+
+    let currentLang = "sd";
+    function changeAppLanguage(lang){
+      if(!I18N[lang]) lang = "sd";
+      currentLang = lang;
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir || "rtl";
+      const sel = document.getElementById("appLangSelect");
+      if(sel) sel.value = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if(dict[key]) el.textContent = dict[key];
+      });
+      updateNetBadge();
+    }
+
+    function dismissUpdateNotif(){
+      const b = document.getElementById("updateNotifBanner");
+      if(b) b.classList.add("hidden");
+      localStorage.setItem("mf_dismissed_ver", APP_VERSION);
+    }
+
     let pts = [], map = null, baseTile = null, polyLayer = null, rubberLine = null, overlayGroup = null, circleGroup = null, calMarkerGroup = null;
     let measureMode = "field", mapActionMode = "measure", tapToAdd = true, isSatellite = true, selectedIdx = -1, mapAngle = 0;
     let pinchStartAngle = null, pinchStartMapAngle = 0;
@@ -947,7 +1559,8 @@
       const el = document.getElementById("netStatusBadge");
       if(!el) return;
       const online = navigator.onLine !== false;
-      el.textContent = online ? "آن لائن" : "آف لائن";
+      const dict = I18N[currentLang] || I18N.sd;
+      el.textContent = online ? dict.online : dict.offline;
       el.className = "net-badge " + (online ? "net-on" : "net-off");
       if(online) triggerCloudSave();
     }
@@ -983,6 +1596,12 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY) || "sd";
+      changeAppLanguage(savedLang);
+      if(localStorage.getItem("mf_dismissed_ver") === APP_VERSION){
+        const b = document.getElementById("updateNotifBanner");
+        if(b) b.classList.add("hidden");
+      }
       boundaryCircles = readCircles();
       updateNetBadge();
       window.addEventListener("online", updateNetBadge);
@@ -1000,7 +1619,7 @@
       const now = new Date();
       const todayEl = document.getElementById("today");
       if(todayEl) todayEl.textContent = now.toISOString().slice(0, 10);
-      renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCircles(); runCalc();
+      renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCircles(); runQuickWeightCalc();
       toggleCustomHariPct(); updateRateBasisLabel(); runCropShareCalc(); renderCropShareHistory();
       eaLoadData(); eaStartOrientationListener();
     });
@@ -1027,11 +1646,11 @@
         stopRadarTimer();
       }
       if(id === "water") renderWater();
-      if(id === "calc"){ updateRateBasisLabel(); runCropShareCalc(); renderCropShareHistory(); runCalc(); }
+      if(id === "calc"){ runQuickWeightCalc(); updateRateBasisLabel(); runCropShareCalc(); renderCropShareHistory(); }
       window.scrollTo(0, 0);
     }
 
-    /* ================= NEW MADINA EAZY AREA ENGINE ================= */
+    /* ================= MADINA EAZY AREA ENGINE ================= */
     const EA_GHUNTA_SQFT = 1089, EA_ACRE_SQFT = 43560, EA_BLOCK_SQFT = 696960, EA_EARTH_R = 6378137;
     const EA_STORAGE_KEY = 'madina_eazy_area_v6_data';
     const EA_SINDH_PLACES = [
@@ -1291,6 +1910,56 @@
       }
       eaUpdateHUD();
     }
+
+    /* Save Measured Land directly into Farm Land Records & Saved Plots */
+    function eaSaveCurrentMeasurement() {
+      const plot = eaGetActivePlot();
+      const activePts = eaGetActivePoints(plot);
+      if (activePts.length < 3) {
+        eaShowToast('⚠️ زمين سيو ڪرڻ لاءِ گهٽ ۾ گهٽ 3 پوائنٽ لڳايو!');
+        return;
+      }
+      const sqft = eaAppMode === 'map' ? eaGeoAreaSqFt(activePts) : eaUtaroAreaSqFt(activePts);
+      const acres = (sqft / EA_ACRE_SQFT).toFixed(3);
+      const ghuntas = (sqft / EA_GHUNTA_SQFT).toFixed(2);
+      const defaultTitle = `سروي نمبر ${plot.name} (${acres} ايڪڙ / ${ghuntas} گهنٽا)`;
+      const customTitle = prompt('محفوظ ڪرڻ لاءِ زمين / اوتاري جو نالو لکو:', defaultTitle);
+      if (customTitle === null) return;
+      const finalName = customTitle.trim() || defaultTitle;
+      const khataNo = prompt('کاتو نمبر لکو (اختياري):', '') || '';
+      const ownerName = prompt('مالڪ / هاري جو نالو (اختياري):', '') || '';
+
+      eaSaveData();
+
+      if (eaAppMode === 'map') {
+        const savedPlots = JSON.parse(localStorage.getItem('mf_plots') || '[]');
+        savedPlots.unshift({
+          name: finalName,
+          khat: khataNo,
+          survey: plot.name,
+          block: (sqft / EA_BLOCK_SQFT).toFixed(4),
+          acres: acres,
+          points: activePts.map(p => [p.lat, p.lng])
+        });
+        localStorage.setItem('mf_plots', JSON.stringify(savedPlots));
+      }
+
+      const recs = JSON.parse(localStorage.getItem('mf_records') || '[]');
+      recs.unshift({
+        plot: finalName,
+        khat: khataNo,
+        survey: plot.name,
+        block: `${ghuntas} گهنٽا (${acres} ايڪڙ)`,
+        owner: ownerName || '-'
+      });
+      localStorage.setItem('mf_records', JSON.stringify(recs));
+
+      renderPlots();
+      renderRecords();
+      triggerCloudSave();
+      eaShowToast(`✅ ماپ محفوظ ٿي وئي: ${finalName}`);
+    }
+
     function eaAddPinAtCrosshair() {
       if (eaCutMode) eaToggleCutMode(false);
       if (eaAppMode === 'utaro' && eaCalibratingScale) {
@@ -1597,7 +2266,7 @@
       document.getElementById('eaCalcOutput').innerHTML = `• <b>گهنٽا (1089):</b> ${(sq / EA_GHUNTA_SQFT).toFixed(2)}<br>• <b>ايڪڙ (40 گهنٽا):</b> ${(sq / EA_ACRE_SQFT).toFixed(4)}<br>• <b>بلاڪ (16 ايڪڙ):</b> ${(sq / EA_BLOCK_SQFT).toFixed(5)}`;
     }
 
-    /* ================= ORIGINAL DEH MAP + KMZ + FARM FUNCTIONS ================= */
+    /* ================= DEH MAP + KMZ + FARM FUNCTIONS ================= */
     function applyRotation(){
       const stage = document.getElementById("mapStage");
       if(stage) stage.style.transform = `rotate(${mapAngle}deg)`;
@@ -2574,6 +3243,36 @@
       const k = Math.round(((absKg - (m * 40)) + Number.EPSILON) * 100) / 100;
       return `${sign}${fmtNum(m)} مڻ + ${fmtNum(k)} ڪلو (${sign}${fmtNum(absKg)} ڪلو)`;
     }
+
+    /* Instant Weight & Rate Calculator (No Acres - Only Mann & Kilo + Trader Cut 0-15 + Chundai/Lai 0-20) */
+    function runQuickWeightCalc(){
+      const box = document.getElementById("quickWeightResult");
+      if(!box) return;
+      const mann = parseFloat(document.getElementById("qcMann")?.value) || 0;
+      const kilo = parseFloat(document.getElementById("qcKilo")?.value) || 0;
+      const basis = document.getElementById("qcRateBasis")?.value || "mann";
+      const rate = parseFloat(document.getElementById("qcRate")?.value) || 0;
+      const traderCutPerMann = parseInt(document.getElementById("qcTraderCut")?.value || "0", 10) || 0;
+      const chundaiPerKg = parseInt(document.getElementById("qcChundai")?.value || "0", 10) || 0;
+
+      const grossKg = (mann * 40) + kilo;
+      const cutKg = (grossKg / 40) * traderCutPerMann;
+      const netKg = Math.max(0, grossKg - cutKg);
+      const perKgRate = basis === "mann" ? (rate / 40) : rate;
+      const grossRs = netKg * perKgRate;
+      const chundaiRs = grossKg * chundaiPerKg;
+      const netRs = grossRs - chundaiRs;
+
+      box.innerHTML = `
+        <div class="share-line"><span>ڪل وزن:</span><b>${fmtMannKilo(grossKg)}</b></div>
+        <div class="share-line"><span>واپاري ڪٽوتي (${traderCutPerMann} ڪلو/مڻ):</span><b style="color:#a62c20">-${fmtMannKilo(cutKg)}</b></div>
+        <div class="share-line"><span>صافي وزن:</span><b style="color:#104b2a">${fmtMannKilo(netKg)}</b></div>
+        <div class="share-line"><span>ڪل رقم (${fmtNum(perKgRate)} رپيا/ڪلو):</span><b>${fmtNum(grossRs)} رپيا</b></div>
+        <div class="share-line"><span>چونڊائي / لائي (${chundaiPerKg} رپيا/ڪلو × ${fmtNum(grossKg)} ڪلو):</span><b style="color:#a62c20">-${fmtNum(chundaiRs)} رپيا</b></div>
+        <div class="share-line share-highlight" style="color:#176b3a"><span>صافي بچت / رقم:</span><span>${fmtNum(netRs)} رپيا</span></div>
+      `;
+    }
+
     function updateRateBasisLabel(){
       const basis = document.getElementById("shareRateBasis")?.value || "kilo";
       const lbl = document.getElementById("shareRateInputLabel");
@@ -2629,87 +3328,84 @@
       const zamindarNetSaving = zamindarGrossShare - zamindarExpenseShare;
 
       return {
-        cropName, hariName, mann, kilo, grossKilos,
-        traderCutPerMann, traderCutKilos, afterTraderKilos,
-        daldaPerMann, daldaKilos, netPayableKilos,
-        rateBasis, cropRate, perKiloRate,
-        chundaiRate, chundaiAmount, hariRatio, totalExpense,
-        grossAmount, netAfterChundai, hariGrossShare, zamindarGrossShare,
-        hariExpenseShare, zamindarExpenseShare, hariNetSaving, zamindarNetSaving
+        cropName, hariName, mann, kilo, traderCutPerMann, daldaPerMann,
+        rateBasis, cropRate, perKiloRate, chundaiRate,
+        hariRatio, hariPct: hariRatio * 100, zamindarPct: (1 - hariRatio) * 100,
+        totalExpense, grossKilos, traderCutKilos, afterTraderKilos, daldaKilos, netPayableKilos,
+        grossAmount, chundaiAmount, netAfterChundai,
+        hariGrossShare, zamindarGrossShare,
+        hariExpenseShare, zamindarExpenseShare,
+        hariNetSaving, zamindarNetSaving
       };
     }
     function runCropShareCalc(){
       const box = document.getElementById("cropShareResult");
       if(!box) return;
-      const v = computeCropShareValues();
-      const sharePctText = `${Math.round(v.hariRatio * 10000) / 100}%`;
-      const rateDetailText = v.rateBasis === "mann"
-        ? `${fmtNum(v.cropRate)} رپيا/مڻ (${fmtNum(v.perKiloRate)} رپيا/ڪلو)`
-        : `${fmtNum(v.cropRate)} رپيا/ڪلو (${fmtNum(v.cropRate * 40)} رپيا/مڻ)`;
+      const d = computeCropShareValues();
+      const rateDisplay = d.rateBasis === "mann"
+        ? `${fmtNum(d.cropRate)} رپيا في مڻ (${fmtNum(d.perKiloRate)} رپيا/ڪلو)`
+        : `${fmtNum(d.cropRate)} رپيا في ڪلو (${fmtNum(d.cropRate * 40)} رپيا/مڻ)`;
 
       box.innerHTML = `
-        <div class="share-line"><span>شروعاتي ڪل وزن (1 مڻ = 40 ڪلو):</span><b>${fmtMannKilo(v.grossKilos)}</b></div>
-        <div class="share-line"><span>واپاري ڪٽوتي (${v.traderCutPerMann} ڪلو/مڻ):</span><b style="color:#a62c20">-${fmtMannKilo(v.traderCutKilos)}</b></div>
-        <div class="share-line"><span>واپاري ڪٽوتي کان پوءِ وزن:</span><b>${fmtMannKilo(v.afterTraderKilos)}</b></div>
-        <div class="share-line"><span>ڊالڊا / ڀاڻ ڪٽوتي (${v.daldaPerMann} ڪلو/مڻ):</span><b style="color:#a62c20">-${fmtMannKilo(v.daldaKilos)}</b></div>
-        <div class="share-line"><span>صافي حساب لائق وزن:</span><b style="color:#104b2a">${fmtMannKilo(v.netPayableKilos)}</b></div>
-        <div class="share-line"><span>لاڳو اگهه:</span><b>${rateDetailText}</b></div>
-        <div class="share-line"><span>آباديءَ جي ڪل رقم:</span><b>${fmtNum(v.grossAmount)} رپيا</b></div>
-        <div class="share-line"><span>چونڊائي ڪٽوتي (${v.chundaiRate} رپيا/ڪلو × ${fmtNum(v.grossKilos)} ڪلو):</span><b style="color:#a62c20">-${fmtNum(v.chundaiAmount)} رپيا</b></div>
-        <div class="share-line"><span>چونڊائي کان پوءِ باقي رقم:</span><b>${fmtNum(v.netAfterChundai)} رپيا</b></div>
-        <div class="share-line"><span>هاريءَ جو حصو (${sharePctText}):</span><b>${fmtNum(v.hariGrossShare)} رپيا</b></div>
-        <div class="share-line"><span>زميندار جو حصو:</span><b>${fmtNum(v.zamindarGrossShare)} رپيا</b></div>
-        <div class="share-line"><span>ٽوٽل گڏيل خرچ (ٻج، ڀاڻ، دوا):</span><b>${fmtNum(v.totalExpense)} رپيا</b></div>
-        <div class="share-line"><span>هاريءَ جي حصي جو خرچ (${sharePctText}):</span><b style="color:#a62c20">-${fmtNum(v.hariExpenseShare)} رپيا</b></div>
-        <div class="share-line share-highlight" style="color:#176b3a"><span>ٽوٽل هاري بچت (${esc(v.hariName)}):</span><span>${fmtNum(v.hariNetSaving)} رپيا</span></div>
-        <div class="share-line share-highlight" style="color:#0d47a1"><span>ٽوٽل زميندار بچت:</span><span>${fmtNum(v.zamindarNetSaving)} رپيا</span></div>
+        <div class="share-line"><span>فصل / آبادي:</span><b>${esc(d.cropName)} (${esc(d.hariName)})</b></div>
+        <div class="share-line"><span>ڪل اصل وزن:</span><b>${fmtMannKilo(d.grossKilos)}</b></div>
+        <div class="share-line"><span>واپاري ڪٽوتي (${d.traderCutPerMann} ڪلو/مڻ):</span><b style="color:#a62c20">-${fmtMannKilo(d.traderCutKilos)}</b></div>
+        <div class="share-line"><span>ڪٽوتي کان پوءِ وزن:</span><b>${fmtMannKilo(d.afterTraderKilos)}</b></div>
+        <div class="share-line"><span>ڊالڊا / ڀاڻ وزن (${d.daldaPerMann} ڪلو/مڻ):</span><b style="color:#a62c20">-${fmtMannKilo(d.daldaKilos)}</b></div>
+        <div class="share-line"><span>صافي حسابي وزن:</span><b style="color:#104b2a">${fmtMannKilo(d.netPayableKilos)}</b></div>
+        <div class="share-line"><span>اگهه:</span><b>${rateDisplay}</b></div>
+        <div class="share-line"><span>ڪل رقم:</span><b>${fmtNum(d.grossAmount)} رپيا</b></div>
+        <div class="share-line"><span>چونڊائي / لائي (${d.chundaiRate} رپيا × ${fmtNum(d.grossKilos)} ڪلو):</span><b style="color:#a62c20">-${fmtNum(d.chundaiAmount)} رپيا</b></div>
+        <div class="share-line"><span>صافي رقم:</span><b>${fmtNum(d.netAfterChundai)} رپيا</b></div>
+        <div class="share-line"><span>هاريءَ جو حصو (${fmtNum(d.hariPct)}%):</span><b>${fmtNum(d.hariGrossShare)} رپيا</b></div>
+        <div class="share-line"><span>زميندار جو حصو (${fmtNum(d.zamindarPct)}%):</span><b>${fmtNum(d.zamindarGrossShare)} رپيا</b></div>
+        <div class="share-line"><span>خرچ جي ورهاست (هاري / زميندار):</span><b>${fmtNum(d.hariExpenseShare)} / ${fmtNum(d.zamindarExpenseShare)} رپيا</b></div>
+        <div class="share-line share-highlight" style="color:${d.hariNetSaving >= 0 ? '#176b3a' : '#b91c1c'}"><span>هاريءَ جي صافي بچت:</span><span>${fmtNum(d.hariNetSaving)} رپيا</span></div>
+        <div class="share-line share-highlight" style="color:${d.zamindarNetSaving >= 0 ? '#104b2a' : '#b91c1c'}"><span>زميندار جي صافي بچت:</span><span>${fmtNum(d.zamindarNetSaving)} رپيا</span></div>
       `;
     }
     function resetCropShareDemo(){
       document.getElementById("shareCropName").value = "مرچ";
       document.getElementById("shareHariName").value = "";
-      document.getElementById("shareMann").value = "50";
-      document.getElementById("shareKilo").value = "10";
+      document.getElementById("shareMann").value = 50;
+      document.getElementById("shareKilo").value = 10;
       document.getElementById("shareTraderCutPerMann").value = "0";
       document.getElementById("shareDaldaPerMann").value = "0";
       document.getElementById("shareRateBasis").value = "kilo";
-      document.getElementById("shareCropRate").value = "40";
+      document.getElementById("shareCropRate").value = 40;
       document.getElementById("shareChundaiRate").value = "5";
       document.getElementById("shareHariRatio").value = "0.25";
-      document.getElementById("shareCustomHariPct").value = "25";
-      document.getElementById("shareTotalExpense").value = "20000";
-      updateRateBasisLabel();
-      toggleCustomHariPct();
-      runCropShareCalc();
+      document.getElementById("shareCustomHariPct").value = 25;
+      document.getElementById("shareTotalExpense").value = 20000;
+      updateRateBasisLabel(); toggleCustomHariPct(); runCropShareCalc();
     }
     function saveCropShareRecord(){
-      const v = computeCropShareValues();
-      if(v.grossKilos <= 0 && v.grossAmount <= 0) return alert("مهرباني ڪري مڻ يا ڪلو ۽ اگهه داخل ڪريو");
+      const d = computeCropShareValues();
       const list = JSON.parse(localStorage.getItem("mf_crop_shares") || "[]");
       list.unshift({
         date: new Date().toISOString().slice(0, 10),
-        cropName: v.cropName,
-        hariName: v.hariName,
-        grossKilos: v.grossKilos,
-        traderCutPerMann: v.traderCutPerMann,
-        daldaPerMann: v.daldaPerMann,
-        netPayableKilos: v.netPayableKilos,
-        rateBasis: v.rateBasis,
-        cropRate: v.cropRate,
-        chundaiRate: v.chundaiRate,
-        chundaiAmount: v.chundaiAmount,
-        hariNetSaving: v.hariNetSaving,
-        zamindarNetSaving: v.zamindarNetSaving,
-        totalExpense: v.totalExpense
+        cropName: d.cropName,
+        hariName: d.hariName,
+        grossKilos: d.grossKilos,
+        traderCutPerMann: d.traderCutPerMann,
+        daldaPerMann: d.daldaPerMann,
+        netPayableKilos: d.netPayableKilos,
+        rateBasis: d.rateBasis,
+        cropRate: d.cropRate,
+        netAfterChundai: d.netAfterChundai,
+        hariPct: d.hariPct,
+        hariNetSaving: d.hariNetSaving,
+        zamindarNetSaving: d.zamindarNetSaving
       });
       localStorage.setItem("mf_crop_shares", JSON.stringify(list));
       triggerCloudSave();
       renderCropShareHistory();
-      alert("فصل ورهاست جو رڪارڊ محفوظ ٿي ويو");
+      alert("فصل ورهاست جو حساب محفوظ ٿي ويو!");
     }
     function delCropShareRecord(i){
       const list = JSON.parse(localStorage.getItem("mf_crop_shares") || "[]");
-      list.splice(i, 1); localStorage.setItem("mf_crop_shares", JSON.stringify(list));
+      list.splice(i, 1);
+      localStorage.setItem("mf_crop_shares", JSON.stringify(list));
       triggerCloudSave();
       renderCropShareHistory();
     }
@@ -2717,344 +3413,223 @@
       const box = document.getElementById("cropShareHistory");
       if(!box) return;
       const list = JSON.parse(localStorage.getItem("mf_crop_shares") || "[]");
-      if(!list.length){ box.innerHTML = "اڃا ڪو فصل ورهاست رڪارڊ محفوظ ناهي."; return; }
-      box.innerHTML = list.map((r, i) => {
-        const gKg = r.grossKilos ?? r.totalKilos ?? 0;
-        const netKg = r.netPayableKilos ?? gKg;
-        const cutInfo = (r.traderCutPerMann || r.daldaPerMann)
-          ? ` | ڪٽوتي: ${r.traderCutPerMann || 0} ڪلو/مڻ | ڊالڊا: ${r.daldaPerMann || 0} ڪلو/مڻ | صافي وزن: ${fmtNum(netKg)} ڪلو`
-          : "";
-        return `
-        <div class="record">
-          <b>${esc(r.cropName)}</b> • ${esc(r.hariName)} <small class="muted">(${esc(r.date || "")})</small><br>
-          <small class="muted">وزن: ${fmtNum(gKg)} ڪلو${cutInfo} | چونڊائي (${r.chundaiRate}/ڪلو): ${fmtNum(r.chundaiAmount)} | خرچ: ${fmtNum(r.totalExpense)}</small><br>
-          <span style="font-size:13px"><b style="color:#176b3a">هاري بچت: ${fmtNum(r.hariNetSaving)}</b> • <b style="color:#0d47a1">زميندار بچت: ${fmtNum(r.zamindarNetSaving)}</b></span>
-          <div style="margin-top:6px"><button type="button" class="danger" onclick="delCropShareRecord(${i})">ڊليٽ</button></div>
-        </div>`;
-      }).join("");
-    }
-
-    function runCalc(){
-      const a = parseFloat(document.getElementById("calcAcres").value) || 0;
-      const y = parseFloat(document.getElementById("calcYield").value) || 0;
-      const r = parseFloat(document.getElementById("calcRate").value) || 0;
-      document.getElementById("calcResult").textContent = `ڪل پيداوار: ${(a * y).toLocaleString()} مڻ • ڪل آمدني: ${Math.round(a * y * r).toLocaleString()} رپيا`;
-    }
-    function buildBackupObject(){
-      const payload = { app: "madina-farm", version: APP_VERSION, exportedAt: new Date().toISOString(), data: {} };
-      ALL_KEYS.forEach(k => {
-        const raw = localStorage.getItem(k);
-        if(raw !== null){
-          try{ payload.data[k] = JSON.parse(raw); }catch(_){ payload.data[k] = raw; }
-        }
-      });
-      return payload;
-    }
-    function exportBackup(){
-      const json = JSON.stringify(buildBackupObject(), null, 2);
-      const u = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-      const a = document.createElement("a");
-      a.href = u;
-      a.download = `madina-farm-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(u), 1500);
-    }
-    function copyBackupText(){
-      const ta = document.getElementById("backupText");
-      const json = JSON.stringify(buildBackupObject(), null, 2);
-      ta.value = json;
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(json).then(() => alert("بيڪ اپ ڪاپي ٿي ويو")).catch(() => {});
-      }
-    }
-    function applyBackupData(parsed){
-      const src = (parsed && parsed.data && typeof parsed.data === "object") ? parsed.data : parsed;
-      if(!src || typeof src !== "object") return alert("بيڪ اپ فائيل صحيح ناهي");
-      ALL_KEYS.forEach(k => {
-        if(Object.prototype.hasOwnProperty.call(src, k)){
-          localStorage.setItem(k, typeof src[k] === "string" ? src[k] : JSON.stringify(src[k]));
-        }
-      });
-      boundaryCircles = readCircles();
-      eaLoadData();
-      renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCropShareHistory(); renderCircles(); drawOfflineCanvas();
-      triggerCloudSave();
-      alert("بيڪ اپ ڪاميابيءَ سان بحال ٿي ويو");
-    }
-    function importBackup(ev){
-      const file = ev.target.files && ev.target.files[0];
-      if(!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try{
-          const parsed = JSON.parse(String(reader.result || ""));
-          document.getElementById("backupText").value = JSON.stringify(parsed, null, 2);
-          applyBackupData(parsed);
-        }catch(_){ alert("فائل پڙهڻ ۾ مسئلو آيو؛ پڪ ڪريو ته صحيح JSON بيڪ اپ فائيل آهي."); }
-      };
-      reader.readAsText(file);
-      ev.target.value = "";
-    }
-    function restoreFromText(){
-      const raw = (document.getElementById("backupText")?.value || "").trim();
-      if(!raw) return alert("مهرباني ڪري بيڪ اپ JSON لکو يا پيسٽ ڪريو");
-      try{ applyBackupData(JSON.parse(raw)); }catch(_){ alert("ٽيڪسٽ صحيح JSON فارميٽ ۾ ناهي"); }
+      box.innerHTML = list.length
+        ? list.map((r, i) => `
+          <div class="record">
+            <b>🌾 ${esc(r.cropName)}</b> (${esc(r.hariName)}) • <small class="muted">${esc(r.date || "")}</small><br>
+            <small class="muted">صافي وزن: ${fmtMannKilo(r.netPayableKilos ?? r.grossKilos ?? 0)} | صافي رقم: ${fmtNum(r.netAfterChundai)} رپيا</small><br>
+            <small><b>هاري بچت:</b> ${fmtNum(r.hariNetSaving)} رپيا | <b>زميندار بچت:</b> ${fmtNum(r.zamindarNetSaving)} رپيا</small>
+            <div style="margin-top:6px"><button type="button" class="danger" onclick="delCropShareRecord(${i})">ڊليٽ</button></div>
+          </div>`).join("")
+        : "اڃا ڪو فصل ورهاست رڪارڊ محفوظ ناهي.";
     }
   </script>
 
-  <!-- Firebase Auth & Cloud Firestore Sync Module (Android APK Optimized) -->
+  <!-- Firebase Authentication & Cloud Firestore Real-time Sync Module -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      initializeAuth,
-      browserLocalPersistence,
+      getAuth,
       onAuthStateChanged,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       sendPasswordResetEmail,
       signOut
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
       doc,
-      getDoc,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+      setDoc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAZ-PMjlYeuZ0gOIkPGi4_6PgqAYxLnUyw",
-      authDomain: "madina-farm-app.firebaseapp.com",
-      projectId: "madina-farm-app",
-      storageBucket: "madina-farm-app.firebasestorage.app",
-      messagingSenderId: "275802002029",
-      appId: "1:275802002029:web:69e72d6e5d26882d7fe564",
-      measurementId: "G-EQN3P1WEWN"
+      apiKey: "AIzaSyDummyKeyReplaceWithYourFirebaseProjectKey",
+      authDomain: "madina-agriculture-farm.firebaseapp.com",
+      projectId: "madina-agriculture-farm",
+      storageBucket: "madina-agriculture-farm.appspot.com",
+      messagingSenderId: "102938475610",
+      appId: "1:102938475610:web:abcdef1234567890"
     };
 
-    const app = initializeApp(firebaseConfig);
-    try { getAnalytics(app); } catch (_) {}
-    const auth = initializeAuth(app, {
-      persistence: browserLocalPersistence
-    });
-    const db = getFirestore(app);
+    let app, auth, db;
+    let currentUser = null;
+    let syncTimeout = null;
 
-    let currentCloudUser = null;
-    let isRestoringFromCloud = false;
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    } catch (e) {
+      console.warn("Firebase init note:", e);
+    }
 
     function showAuthError(msg) {
       const box = document.getElementById("authErrorMsg");
-      if (!box) return;
-      box.textContent = msg;
-      box.classList.remove("hidden");
-    }
-
-    function setAuthButtonsBusy(busy, label) {
-      const b1 = document.getElementById("btnDoLogin");
-      const b2 = document.getElementById("btnDoSignup");
-      if (b1) {
-        b1.disabled = busy;
-        b1.textContent = busy ? label : "✅ لاگ ان ٿيو";
+      if (box) {
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      } else {
+        alert(msg);
       }
-      if (b2) b2.disabled = busy;
     }
 
-    function translateAuthError(code) {
-      if (code === "auth/invalid-email") return "اي ميل ايڊريس صحيح ناهي.";
-      if (code === "auth/user-not-found" || code === "auth/invalid-credential") return "اي ميل يا پاسورڊ غلط آهي، يا نئون اڪائونٽ ٺاهيو.";
-      if (code === "auth/wrong-password") return "پاسورڊ غلط آهي.";
-      if (code === "auth/email-already-in-use") return "هي اي ميل اڳ ئي رجسٽرڊ آهي، مھرباني ڪري 'لاگ ان ٿيو' دٻايو.";
-      if (code === "auth/weak-password") return "پاسورڊ گهٽ ۾ گهٽ 6 اکرن جو هجڻ گهرجي.";
-      if (code === "auth/network-request-failed") return "انٽرنيٽ ڪنيڪشن چيڪ ڪريو.";
-      if (code === "auth/unauthorized-domain") return "Firebase Console جي Authorized Domains ۾ 'localhost' شامل ڪريو.";
-      return "لاگ ان ۾ مسئلو آيو: " + code;
+    function updateCloudUI(user) {
+      const hdrBtn = document.getElementById("headerAuthBtn");
+      const cardTitle = document.getElementById("authCardTitle");
+      const cardDesc = document.getElementById("authCardDesc");
+      const btnLogin = document.getElementById("btnOpenLogin");
+      const btnSync = document.getElementById("btnSyncNow");
+      const btnLogout = document.getElementById("btnLogout");
+      const syncStatus = document.getElementById("cloudSyncStatus");
+
+      if (user) {
+        if (hdrBtn) hdrBtn.textContent = "✅ " + user.email.split("@")[0];
+        if (cardTitle) cardTitle.textContent = "☁️ اڪائونٽ لاگ ان آهي: " + user.email;
+        if (cardDesc) cardDesc.textContent = "توهان جو سمورو زرعي ڊيٽا محفوظ طريقي سان آن لائن ڪلائوڊ سان جڙيل آهي.";
+        if (btnLogin) btnLogin.classList.add("hidden");
+        if (btnSync) btnSync.classList.remove("hidden");
+        if (btnLogout) btnLogout.classList.remove("hidden");
+        if (syncStatus) {
+          syncStatus.classList.remove("hidden");
+          syncStatus.textContent = "✅ ڪلائوڊ سنڪ تيار آهي (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")";
+        }
+      } else {
+        const dict = I18N[currentLang] || I18N.sd;
+        if (hdrBtn) hdrBtn.textContent = dict.loginBtn;
+        if (cardTitle) cardTitle.textContent = dict.cloudTitle;
+        if (cardDesc) cardDesc.textContent = dict.cloudDesc;
+        if (btnLogin) btnLogin.classList.remove("hidden");
+        if (btnSync) btnSync.classList.add("hidden");
+        if (btnLogout) btnLogout.classList.add("hidden");
+        if (syncStatus) syncStatus.classList.add("hidden");
+      }
     }
 
-    window.handleEmailLogin = async function() {
-      const email = document.getElementById("authEmailInput").value.trim();
-      const pass = document.getElementById("authPasswordInput").value;
-      if (!email || !pass) return showAuthError("مھرباني ڪري اي ميل ۽ پاسورڊ ٻئي لکو.");
-      if (!navigator.onLine) return showAuthError("انٽرنيٽ بند آهي؛ لاگ ان لاءِ انٽرنيٽ آن ڪريو.");
-      setAuthButtonsBusy(true, "⏳ لاگ ان ٿي رهيو آهي...");
+    async function pullCloudToLocal(uid) {
+      if (!db || !navigator.onLine) return;
+      const syncStatus = document.getElementById("cloudSyncStatus");
+      if (syncStatus) syncStatus.textContent = "⏳ ڪلائوڊ تان پراڻو ريڪارڊ چيڪ ٿي رهيو آهي...";
+      try {
+        const ref = doc(db, "users", uid, "farmData", "backup");
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const cloudData = snap.data();
+          let updated = false;
+          SYNC_KEYS.forEach((k) => {
+            if (cloudData[k] !== undefined && cloudData[k] !== null) {
+              const strVal = typeof cloudData[k] === "string" ? cloudData[k] : JSON.stringify(cloudData[k]);
+              localStorage.setItem(k, strVal);
+              updated = true;
+            }
+          });
+          if (updated) {
+            boundaryCircles = readCircles();
+            renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCircles(); renderCropShareHistory();
+            eaLoadData(); eaScheduleDraw();
+          }
+          if (syncStatus) syncStatus.textContent = "✅ ڪلائوڊ تان سمورو ريڪارڊ بحال ۽ سنڪ ٿي ويو!";
+        } else {
+          await pushLocalToCloud(uid);
+        }
+      } catch (err) {
+        if (syncStatus) syncStatus.textContent = "⚠️ آف لائن يا ڪلائوڊ رابطي ۾ دير (مقامي ڊيٽا محفوظ آهي)";
+      }
+    }
+
+    async function pushLocalToCloud(uid) {
+      if (!db || !uid || !navigator.onLine) return;
+      const syncStatus = document.getElementById("cloudSyncStatus");
+      if (syncStatus) syncStatus.textContent = "🔄 ڪلائوڊ ڏانهن محفوظ ٿي رهيو آهي...";
+      try {
+        const payload = { updatedAt: new Date().toISOString(), appVersion: APP_VERSION };
+        SYNC_KEYS.forEach((k) => {
+          const val = localStorage.getItem(k);
+          if (val !== null) payload[k] = val;
+        });
+        const ref = doc(db, "users", uid, "farmData", "backup");
+        await setDoc(ref, payload, { merge: true });
+        if (syncStatus) syncStatus.textContent = "✅ آن لائن محفوظ ٿي ويو (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")";
+      } catch (err) {
+        if (syncStatus) syncStatus.textContent = "⚠️ ڪلائوڊ سنڪ نه ٿي سگهيو (مقامي ڊيٽا محفوظ آهي)";
+      }
+    }
+
+    window.syncLocalToFirebase = function () {
+      if (!currentUser) return;
+      clearTimeout(syncTimeout);
+      syncTimeout = setTimeout(() => {
+        pushLocalToCloud(currentUser.uid);
+      }, 1000);
+    };
+
+    window.manualCloudSync = async function () {
+      if (!currentUser) return openAuthModal();
+      await pushLocalToCloud(currentUser.uid);
+      alert("✅ توهان جو سمورو ريڪارڊ آن لائن ڪلائوڊ ۾ محفوظ ٿي ويو!");
+    };
+
+    window.handleEmailLogin = async function () {
+      const email = (document.getElementById("authEmailInput")?.value || "").trim();
+      const pass = document.getElementById("authPasswordInput")?.value || "";
+      if (!email || !pass) return showAuthError("مهرباني ڪري اي ميل ۽ پاسورڊ ٻئي لکو.");
+      const btn = document.getElementById("btnDoLogin");
+      if (btn) btn.disabled = true;
       try {
         await signInWithEmailAndPassword(auth, email, pass);
         closeAuthModal();
       } catch (e) {
-        showAuthError(translateAuthError(e.code || e.message));
+        showAuthError("لاگ ان ناڪام: اي ميل يا پاسورڊ غلط آهي، يا نئون اڪائونٽ ٺاهيو.");
       } finally {
-        setAuthButtonsBusy(false);
+        if (btn) btn.disabled = false;
       }
     };
 
-    window.handleEmailSignup = async function() {
-      const email = document.getElementById("authEmailInput").value.trim();
-      const pass = document.getElementById("authPasswordInput").value;
-      if (!email || !pass) return showAuthError("مھرباني ڪري اي ميل ۽ پاسورڊ ٻئي لکو.");
-      if (!navigator.onLine) return showAuthError("انٽرنيٽ بند آهي؛ اڪائونٽ ٺاهڻ لاءِ انٽرنيٽ آن ڪريو.");
-      setAuthButtonsBusy(true, "⏳ اڪائونٽ ٺهي رهيو آهي...");
+    window.handleEmailSignup = async function () {
+      const email = (document.getElementById("authEmailInput")?.value || "").trim();
+      const pass = document.getElementById("authPasswordInput")?.value || "";
+      if (!email || pass.length < 6) return showAuthError("صحيح اي ميل لکو ۽ پاسورڊ گهٽ ۾ گهٽ 6 اکرن جو رکو.");
+      const btn = document.getElementById("btnDoSignup");
+      if (btn) btn.disabled = true;
       try {
-        await createUserWithEmailAndPassword(auth, email, pass);
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await pushLocalToCloud(cred.user.uid);
         closeAuthModal();
-        alert("مبارڪون! توهان جو اڪائونٽ ٺهي ويو آهي ۽ توهان جو ريڪارڊ هاڻي محفوظ آهي.");
+        alert("🎉 مبارڪون! توهان جو نئون اڪائونٽ ٺهي ويو ۽ ريڪارڊ محفوظ ٿي ويو.");
       } catch (e) {
-        showAuthError(translateAuthError(e.code || e.message));
+        showAuthError("اڪائونٽ ٺاهڻ ۾ مسئلو: " + (e.message || "ٻيهر ڪوشش ڪريو"));
       } finally {
-        setAuthButtonsBusy(false);
+        if (btn) btn.disabled = false;
       }
     };
 
-    window.handlePasswordReset = async function() {
-      const email = document.getElementById("authEmailInput").value.trim();
-      if (!email) return showAuthError("پاسورڊ ري سيٽ ڪرڻ لاءِ مٿي پنهنجو اي ميل لکو.");
+    window.handlePasswordReset = async function () {
+      const email = (document.getElementById("authEmailInput")?.value || "").trim();
+      if (!email) return showAuthError("پهرين مٿي پنهنجو اي ميل ايڊريس لکو.");
       try {
         await sendPasswordResetEmail(auth, email);
-        alert("پاسورڊ تبديل ڪرڻ جي لنڪ توهان جي اي ميل (" + email + ") تي موڪلي وئي آهي.");
+        alert("📩 پاسورڊ ري سيٽ لنڪ توهان جي اي ميل تي موڪليو ويو آهي!");
       } catch (e) {
-        showAuthError(translateAuthError(e.code || e.message));
+        showAuthError("اي ميل موڪلڻ ۾ مسئلو: " + (e.message || "صحيح اي ميل لکو"));
       }
     };
 
-    window.logoutCloudUser = async function() {
-      if (!confirm("ڇا توهان اڪائونٽ مان لاگ آئوٽ ٿيڻ چاهيو ٿا؟")) return;
-      await signOut(auth);
+    window.logoutCloudUser = async function () {
+      if (!confirm("ڇا توهان اڪائونٽ مان لاگ آئوٽ ٿيڻ چاهيو ٿا؟ (موبائيل وارو ڊيٽا محفوظ رهندو)")) return;
+      try {
+        await signOut(auth);
+      } catch (e) {}
     };
 
-    function hasAnyLocalData() {
-      return SYNC_KEYS.some(k => {
-        const raw = localStorage.getItem(k);
-        if (!raw) return false;
-        try {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed.length > 0;
-          if (k === "madina_eazy_area_v6_data" && parsed.plots) {
-            return parsed.plots.some(p => (p.mapPoints && p.mapPoints.length > 0) || (p.utaroPoints && p.utaroPoints.length > 0));
-          }
-          return true;
-        } catch (_) { return false; }
+    if (auth) {
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        updateCloudUI(user);
+        if (user) {
+          await pullCloudToLocal(user.uid);
+        }
       });
     }
-
-    function collectSyncData() {
-      const obj = {};
-      SYNC_KEYS.forEach(k => {
-        const raw = localStorage.getItem(k);
-        if (raw !== null) obj[k] = raw;
-      });
-      return obj;
-    }
-
-    function applyCloudDataToLocal(cloudData) {
-      if (!cloudData || typeof cloudData !== "object") return;
-      isRestoringFromCloud = true;
-      try {
-        SYNC_KEYS.forEach(k => {
-          if (typeof cloudData[k] === "string") {
-            localStorage.setItem(k, cloudData[k]);
-          }
-        });
-        boundaryCircles = readCircles();
-        eaLoadData();
-        renderPlots();
-        renderRecords();
-        renderFinance();
-        renderWater();
-        renderCropShareHistory();
-        renderCircles();
-        drawOfflineCanvas();
-        if (!document.getElementById("eazyAreaSec")?.classList.contains("hidden")) {
-          eaScheduleDraw();
-        }
-      } finally {
-        isRestoringFromCloud = false;
-      }
-    }
-
-    window.syncLocalToFirebase = async function() {
-      if (!currentCloudUser || isRestoringFromCloud || !navigator.onLine) return;
-      const statusEl = document.getElementById("cloudSyncStatus");
-      if (statusEl) statusEl.textContent = "⏳ ڪلائوڊ تي ريڪارڊ محفوظ ٿي رهيو آهي...";
-      try {
-        const userRef = doc(db, "users", currentCloudUser.uid);
-        await setDoc(userRef, {
-          email: currentCloudUser.email,
-          updatedAt: new Date().toISOString(),
-          recordsData: collectSyncData()
-        }, { merge: true });
-        if (statusEl) {
-          const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          statusEl.textContent = `✅ آن لائن محفوظ ٿيل (${timeStr})`;
-        }
-      } catch (e) {
-        if (statusEl) statusEl.textContent = "⚠️ آن لائن سنڪ ۾ دير (موبائل ۾ محفوظ آهي)";
-      }
-    };
-
-    window.manualCloudSync = async function() {
-      if (!currentCloudUser) return openAuthModal();
-      const statusEl = document.getElementById("cloudSyncStatus");
-      if (statusEl) statusEl.textContent = "🔄 ڪلائوڊ تان ڊيٽا چيڪ ٿي رهي آهي...";
-      try {
-        const userRef = doc(db, "users", currentCloudUser.uid);
-        const snap = await getDoc(userRef);
-        if (snap.exists() && snap.data().recordsData) {
-          applyCloudDataToLocal(snap.data().recordsData);
-          if (statusEl) statusEl.textContent = "✅ سمورو ريڪارڊ ڪلائوڊ تان تازو ٿي ويو!";
-        } else {
-          await window.syncLocalToFirebase();
-        }
-      } catch (_) {
-        await window.syncLocalToFirebase();
-      }
-    };
-
-    onAuthStateChanged(auth, async (user) => {
-      currentCloudUser = user;
-      const hdrBtn = document.getElementById("headerAuthBtn");
-      const titleEl = document.getElementById("authCardTitle");
-      const descEl = document.getElementById("authCardDesc");
-      const loginBtn = document.getElementById("btnOpenLogin");
-      const syncBtn = document.getElementById("btnSyncNow");
-      const logoutBtn = document.getElementById("btnLogout");
-      const statusEl = document.getElementById("cloudSyncStatus");
-
-      if (user) {
-        const shortMail = user.email || "اڪائونٽ";
-        if (hdrBtn) hdrBtn.textContent = "👤 " + shortMail.split("@")[0];
-        if (titleEl) titleEl.innerHTML = `✅ لاگ ان: <span style="direction:ltr;display:inline-block">${esc(shortMail)}</span>`;
-        if (descEl) descEl.textContent = "توهان جو سمورو ريڪارڊ هن اي ميل تي آن لائن محفوظ آهي (ٻيهر انسٽال ڪرڻ تي به واپس ايندو).";
-        if (loginBtn) loginBtn.classList.add("hidden");
-        if (syncBtn) syncBtn.classList.remove("hidden");
-        if (logoutBtn) logoutBtn.classList.remove("hidden");
-        if (statusEl) {
-          statusEl.classList.remove("hidden");
-          statusEl.textContent = "⏳ توهان جو پراڻو ريڪارڊ ڪلائوڊ تان لوڊ ٿي رهيو آهي...";
-        }
-
-        try {
-          const userRef = doc(db, "users", user.uid);
-          const snap = await getDoc(userRef);
-          if (snap.exists() && snap.data().recordsData && Object.keys(snap.data().recordsData).length > 0) {
-            applyCloudDataToLocal(snap.data().recordsData);
-            if (statusEl) statusEl.textContent = "✅ توهان جو سمورو پراڻو ريڪارڊ ڪلائوڊ تان واپس اچي ويو!";
-          } else if (hasAnyLocalData()) {
-            await window.syncLocalToFirebase();
-          } else {
-            if (statusEl) statusEl.textContent = "✅ اڪائونٽ تيار آهي؛ هاڻي جيڪو به ريڪارڊ لکندا اهو آن لائن محفوظ رهندو.";
-          }
-        } catch (err) {
-          if (statusEl) statusEl.textContent = "⚠️ ڪلائوڊ ڊيٽابيس رولز چيڪ ڪريو (Firestore Test Mode).";
-        }
-      } else {
-        if (hdrBtn) hdrBtn.textContent = "👤 لاگ ان";
-        if (titleEl) titleEl.textContent = "☁️ آن لائن اڪائونٽ (اي ميل لاگ ان)";
-        if (descEl) descEl.textContent = "لاگ ان ٿيو ته توهان جو سمورو ريڪارڊ ڪلائوڊ ۾ محفوظ رهي؛ ايپ ٻيهر انسٽال ڪرڻ تي به پاڻمرادو واپس ايندو!";
-        if (loginBtn) loginBtn.classList.remove("hidden");
-        if (syncBtn) syncBtn.classList.add("hidden");
-        if (logoutBtn) logoutBtn.classList.add("hidden");
-        if (statusEl) statusEl.classList.add("hidden");
-      }
-    });
   </script>
-
 </body>
 </html>
