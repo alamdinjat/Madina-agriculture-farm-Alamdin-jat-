@@ -13,10 +13,10 @@
     :root{--green:#176b3a;--dark:#104b2a;--light:#eaf5ed;--bg:#f4f7f4;--ink:#17251b;--muted:#68766c;--line:#dce6de}
     *{box-sizing:border-box}
     html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif}
-    header{background:linear-gradient(135deg,var(--dark),#279653);color:#fff;padding:max(24px, env(safe-area-inset-top)) 15px 16px;border-radius:0 0 22px 22px}
+    header{background:linear-gradient(135deg,var(--dark),#279653);color:#fff;padding:16px 15px;border-radius:0 0 22px 22px}
     .brand{font-size:19px;font-weight:800}.tag{font-size:12.5px;margin-top:4px;opacity:.92}
     main{max-width:820px;margin:auto;padding:14px 13px 104px}
-    nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:1000}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(44px + env(safe-area-inset-bottom));z-index:1000}
     nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit}
     nav button b{font-size:18px}nav button.active{color:var(--green);font-weight:800}
     h2{font-size:18.5px;margin:6px 0 12px;color:var(--dark)}.muted{color:var(--muted);font-size:13px;line-height:1.55}
@@ -65,23 +65,23 @@
     .auth-modal-bg.open{display:flex}
     .auth-modal-box{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:400px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 
-    /* Madina Eazy Area Fullscreen Section - Safe Area Top Fixed */
+    /* Madina Eazy Area Fullscreen Section */
     section#eazyAreaSec:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#0d131a;color:#fff;z-index:3500;overflow:hidden;touch-action:none;direction:ltr;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
-    .ea-top-hud{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(13,19,26,.96);border-bottom:1px solid #263241;padding:max(28px, env(safe-area-inset-top)) 8px 6px;display:flex;flex-direction:column;gap:4px}
+    .ea-top-hud{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(13,19,26,.96);border-bottom:1px solid #263241;padding:5px 8px;display:flex;flex-direction:column;gap:4px}
     .ea-hud-row1{display:flex;align-items:center;justify-content:space-between;gap:4px}
-    .ea-back-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .ea-back-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
     .ea-survey-pill{background:#17222f;border:1px solid #38bdf8;border-radius:8px;padding:4px 7px;font-size:12px;font-weight:800;color:#38bdf8;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
     .ea-arrow-live{background:#1c1917;border:1px solid #f59e0b;border-radius:8px;padding:4px 6px;font-size:10px;font-weight:700;color:#fbbf24;white-space:nowrap}
     .ea-top-actions{display:flex;gap:4px;align-items:center}
-    .ea-save-top-btn{background:#10b981;color:#052e16;border:none;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
-    .ea-search-btn{background:#0284c7;color:#fff;border:none;border-radius:8px;padding:6px 8px;font-size:13px;font-weight:800;cursor:pointer}
-    .ea-opt-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .ea-save-top-btn{background:#10b981;color:#052e16;border:none;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
+    .ea-search-btn{background:#0284c7;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:800;cursor:pointer}
+    .ea-opt-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
     .ea-units-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
     .ea-unit-box{background:#151e29;border:1px solid #253344;border-radius:6px;padding:2px}
     .ea-unit-lbl{font-size:9px;color:#94a3b8}
     .ea-unit-val{font-size:12px;font-weight:800;color:#34d399}
     .ea-total-strip{display:flex;justify-content:space-between;align-items:center;background:#111b27;border:1px solid #1e3a5f;border-radius:6px;padding:2px 8px;font-size:11px;color:#93c5fd;cursor:pointer}
-    .ea-compass-box{position:fixed;top:calc(124px + env(safe-area-inset-top));left:10px;z-index:22;width:64px;height:64px;border-radius:50%;background:rgba(13,19,26,.92);border:2px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .ea-compass-box{position:fixed;top:102px;left:10px;z-index:22;width:64px;height:64px;border-radius:50%;background:rgba(13,19,26,.92);border:2px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;cursor:pointer}
     .ea-compass-dial{position:relative;width:54px;height:54px;border-radius:50%;transition:transform .1s ease-out}
     .ea-c-dir{position:absolute;font-size:9px;font-weight:900}
     .ea-c-n{top:1px;left:50%;transform:translateX(-50%);color:#ef4444}
@@ -89,8 +89,8 @@
     .ea-c-e{right:3px;top:50%;transform:translateY(-50%);color:#cbd5e1}
     .ea-c-w{left:3px;top:50%;transform:translateY(-50%);color:#cbd5e1}
     .ea-compass-needle{position:absolute;top:12px;left:25px;width:4px;height:30px;background:linear-gradient(to bottom,#ef4444 50%,#38bdf8 50%);border-radius:2px}
-    .ea-compass-deg{position:fixed;top:calc(190px + env(safe-area-inset-top));left:10px;z-index:22;width:64px;text-align:center;background:rgba(13,19,26,.9);border:1px solid #334155;border-radius:6px;font-size:10px;font-weight:800;color:#fbbf24;padding:1px 0}
-    .ea-search-overlay{display:none;position:fixed;top:calc(120px + env(safe-area-inset-top));left:10px;right:10px;z-index:45;background:#111827;border:1.5px solid #38bdf8;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.9);flex-direction:column;gap:8px}
+    .ea-compass-deg{position:fixed;top:168px;left:10px;z-index:22;width:64px;text-align:center;background:rgba(13,19,26,.9);border:1px solid #334155;border-radius:6px;font-size:10px;font-weight:800;color:#fbbf24;padding:1px 0}
+    .ea-search-overlay{display:none;position:fixed;top:98px;left:10px;right:10px;z-index:45;background:#111827;border:1.5px solid #38bdf8;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.9);flex-direction:column;gap:8px}
     .ea-search-overlay.open{display:flex}
     .ea-search-row{display:flex;gap:6px}
     .ea-search-results{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
@@ -101,20 +101,20 @@
     .ea-crosshair::before,.ea-crosshair::after{content:'';position:absolute;background:#ef4444}
     .ea-crosshair::before{top:17px;left:0;right:0;height:2px}.ea-crosshair::after{left:17px;top:0;bottom:0;width:2px}
     .ea-crosshair-ring{position:absolute;inset:4px;border:2px solid #fbbf24;border-radius:50%}
-    .ea-side-tools{position:fixed;right:10px;top:54%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:8px}
+    .ea-side-tools{position:fixed;right:10px;top:52%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:8px}
     .ea-s-btn{width:42px;height:42px;border-radius:11px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#fff;font-size:17px;font-weight:bold;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.4)}
     .ea-s-btn.active{background:#dc2626;border-color:#f87171}
     .ea-s-btn.gps-on{background:#0284c7;border-color:#38bdf8}
-    .ea-coords-pill{position:fixed;bottom:68px;left:10px;z-index:20;background:rgba(13,19,26,.92);border:1px solid #38bdf8;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;color:#e0f2fe;cursor:pointer}
-    .ea-bottom-bar{position:fixed;bottom:10px;left:10px;right:10px;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:5px;background:rgba(13,19,26,.95);border:1px solid #263241;border-radius:14px;padding:6px 7px}
+    .ea-coords-pill{position:fixed;bottom:112px;left:10px;z-index:20;background:rgba(13,19,26,.92);border:1px solid #38bdf8;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;color:#e0f2fe;cursor:pointer}
+    .ea-bottom-bar{position:fixed;bottom:54px;left:10px;right:10px;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:5px;background:rgba(13,19,26,.95);border:1px solid #263241;border-radius:14px;padding:6px 7px}
     .ea-b-btn{flex:1;background:#1e293b;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:8px 3px;font-size:11px;font-weight:700;text-align:center;cursor:pointer}
     .ea-b-btn.pin{flex:1.35;background:linear-gradient(135deg,#10b981,#059669);color:#000;font-size:13px;font-weight:900;border:none}
     .ea-b-btn.saveb{background:#15803d;border-color:#4ade80;color:#fff}
     .ea-b-btn.newp{background:#0369a1;border-color:#38bdf8;color:#fff}
     .ea-b-btn.cut.active{background:#f59e0b;border-color:#fef08a;color:#000;font-weight:900;box-shadow:0 0 12px rgba(245,158,11,.7)}
     .ea-drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:50}
-    .ea-drawer-backdrop.open{display:flex;justify-content:flex-end;align-items:flex-start;padding:74px 10px 10px}
-    .ea-menu-card{width:315px;max-height:82vh;overflow-y:auto;background:#111827;border:1px solid #374151;border-radius:14px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:10px}
+    .ea-drawer-backdrop.open{display:flex;justify-content:flex-end;align-items:flex-start;padding:54px 10px 10px}
+    .ea-menu-card{width:315px;max-height:84vh;overflow-y:auto;background:#111827;border:1px solid #374151;border-radius:14px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:10px}
     .ea-menu-title{font-size:15px;font-weight:800;color:#fbbf24;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2937;padding-bottom:6px}
     .ea-m-section{background:#1f2937;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
     .ea-m-lbl{font-size:12px;color:#9ca3af;font-weight:700}
@@ -132,7 +132,7 @@
     .ea-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
     .ea-table th,.ea-table td{border:1px solid #374151;padding:6px 4px;text-align:center}
     .ea-table th{background:#1f2937;color:#fbbf24}
-    .ea-toast{position:fixed;top:calc(125px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#0284c7;color:#fff;padding:7px 14px;border-radius:16px;font-size:12px;font-weight:700;z-index:55;display:none;max-width:92vw;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.65)}
+    .ea-toast{position:fixed;top:102px;left:50%;transform:translateX(-50%);background:#0284c7;color:#fff;padding:7px 14px;border-radius:16px;font-size:12px;font-weight:700;z-index:55;display:none;max-width:92vw;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.65)}
 
     /* Deh Map + KMZ Section */
     section#land:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#1b2a20;z-index:3000;overflow:hidden;touch-action:none}
@@ -145,7 +145,7 @@
     .map-crosshair{position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);z-index:500;pointer-events:none}
     .map-crosshair::before,.map-crosshair::after{content:'';position:absolute;background:#ff2e2e}
     .map-crosshair::before{top:21px;left:0;width:44px;height:2px}.map-crosshair::after{left:21px;top:0;width:2px;height:44px}
-    .gis-top-hud{position:absolute;top:max(24px, env(safe-area-inset-top));left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+    .gis-top-hud{position:absolute;top:10px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;gap:6px;pointer-events:none}
     .gis-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
     .hud-pill-btn{pointer-events:auto;background:rgba(18,26,21,.92);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:800;min-height:42px}
     .hud-result-card{pointer-events:auto;background:rgba(255,255,255,.96);color:#111;border-radius:14px;padding:6px 12px;text-align:center;flex:1;max-width:310px;cursor:pointer}
@@ -153,12 +153,12 @@
     .gis-search-bar{pointer-events:auto;display:flex;gap:6px;background:rgba(255,255,255,.95);padding:5px 8px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
     .gis-search-bar input{margin:0;padding:6px 8px;border:0;background:transparent;font-size:13px;min-height:34px}
     .gis-search-bar button{min-height:34px;padding:6px 10px;border-radius:9px;border:0;background:var(--green);color:#fff;font-weight:800;font-size:12px}
-    .compass-btn{pointer-events:auto;position:fixed;top:134px;left:10px;z-index:1002;width:44px;height:44px;border-radius:50%;background:rgba(25,30,27,.9);color:#fff;border:2px solid rgba(255,255,255,.4);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center}
-    .gis-side-left,.gis-side-right{position:fixed;top:186px;z-index:1000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+    .compass-btn{pointer-events:auto;position:fixed;top:116px;left:10px;z-index:1002;width:44px;height:44px;border-radius:50%;background:rgba(25,30,27,.9);color:#fff;border:2px solid rgba(255,255,255,.4);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center}
+    .gis-side-left,.gis-side-right{position:fixed;top:168px;z-index:1000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
     .gis-side-left{left:10px}.gis-side-right{right:10px}
     .side-tool{pointer-events:auto;width:54px;height:50px;background:rgba(255,255,255,.93);border:1px solid rgba(0,0,0,.2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#17251b;font-size:10px;font-weight:800}
     .side-tool.selected{background:#176b3a;color:#fff}
-    .gis-bottom-hud{position:fixed;bottom:14px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+    .gis-bottom-hud{position:fixed;bottom:52px;left:10px;right:10px;z-index:1000;display:flex;flex-direction:column;align-items:center;pointer-events:none}
     .gis-coords-strip{background:rgba(15,20,17,.9);color:#fff;padding:5px 12px;border-radius:20px;font-size:11px;margin-bottom:8px;direction:ltr;text-align:center}
     .gis-bottom-row{width:100%;max-width:470px;display:flex;align-items:center;justify-content:space-between;gap:5px;pointer-events:auto}
     .mini-act-btn{background:rgba(255,255,255,.95);color:#17251b;border:1px solid rgba(0,0,0,.2);border-radius:12px;padding:9px 9px;font-size:11.5px;font-weight:800;min-height:44px}
@@ -179,16 +179,12 @@
 <body>
   <header>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-      <div class="brand"><span data-i18n="appName">🌱 مدينه زرعي فارم</span> <span id="netStatusBadge" class="net-badge net-on" data-i18n="online">آن لائن</span> <span class="ver-badge">v6.1</span></div>
+      <div class="brand"><span data-i18n="appName">🌱 مدينه زرعي فارم</span> <span id="netStatusBadge" class="net-badge net-on" data-i18n="online">آن لائن</span> <span class="ver-badge">v6.0</span></div>
       <div style="display:flex;align-items:center;gap:6px">
         <select id="appLangSelect" class="lang-select-hdr" onchange="changeAppLanguage(this.value)" aria-label="Language">
           <option value="sd">🌐 سنڌي</option>
           <option value="en">🌐 English</option>
           <option value="ur">🌐 اردو</option>
-          <option value="pa">🌐 پنجابی</option>
-          <option value="bal">🌐 بلوچی</option>
-          <option value="skr">🌐 سرائیکی</option>
-          <option value="ps">🌐 پښتو</option>
         </select>
         <button type="button" id="headerAuthBtn" onclick="openAuthModal()" style="background:#ffd700;color:#104b2a;border:0;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800" data-i18n="loginBtn">👤 لاگ ان</button>
       </div>
@@ -198,10 +194,11 @@
 
   <main>
     <section id="home">
+      <!-- Update Notification Banner -->
       <div class="update-banner" id="updateNotifBanner">
         <div style="font-size:12.5px;line-height:1.5">
-          <b id="updateNotifTitle">🔔 اپڊيٽ نوٽيفڪيشن (v6.1):</b>
-          <span id="updateNotifDesc">نئون ورزن تيار آهي — Google Hybrid سيٽلائيٽ (شهرن/ڳوٺن جا نالا)، لائيو ڪمپاس ايرو ۽ صاف اسڪرين شامل!</span>
+          <b id="updateNotifTitle">🔔 اپڊيٽ نوٽيفڪيشن (v6.0):</b>
+          <span id="updateNotifDesc">نئون ورزن تيار آهي — سنڌي، انگريزي ۽ اردو زبانون، تيز وزن ڪيلڪيوليٽر ۽ زمين ماپ سيو فيچر شامل!</span>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0">
           <button type="button" class="primary" style="min-height:34px;padding:5px 11px;font-size:12px" onclick="checkAndUpdateApp()" data-i18n="updateNow">🔄 اپڊيٽ ڪريو</button>
@@ -209,6 +206,7 @@
         </div>
       </div>
 
+      <!-- Cloud Account Status Card -->
       <div class="auth-card" id="cloudAccountCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div>
@@ -239,7 +237,7 @@
         <button type="button" class="tile" style="border:2px solid #16a34a;background:#f0fdf4" onclick="show('eazyAreaSec')">
           <span class="ico">📐</span>
           <strong data-i18n="tileMeasure">زمين جي ماپ (Eazy Area)</strong>
-          <small data-i18n="tileMeasureSub">GPS + سيٽلائيٽ نالا + اوتارو فوٽو</small>
+          <small data-i18n="tileMeasureSub">GPS + اوتارو فوٽو + ماپ سيو</small>
         </button>
         <button type="button" class="tile" onclick="show('land')">
           <span class="ico">🗺️</span>
@@ -307,7 +305,7 @@
         </div>
       </div>
 
-      <div class="ea-compass-box" onclick="eaStepCompassManual()" title="قطب نما آن ڪريو">
+      <div class="ea-compass-box" onclick="eaStepCompassManual()">
         <div class="ea-compass-dial" id="eaCompassDial">
           <span class="ea-c-dir ea-c-n">N</span>
           <span class="ea-c-dir ea-c-e">E</span>
@@ -319,7 +317,7 @@
       <div class="ea-compass-deg" id="eaCompassDegTxt">🧭 0° N</div>
 
       <div class="ea-search-overlay" id="eaSearchBarOverlay">
-        <div style="font-size:12px;color:#93c5fd;">ڳوٺ، شهر جو نالو لکو يا ڪوآرڊينيٽس (24.3139, 68.1702) پيسٽ ڪريو:</div>
+        <div style="font-size:12px;color:#93c5fd;">جاءِ چونڊيو يا Google Maps جا ڪوآرڊينيٽس (24.3139, 68.1702) پيسٽ ڪريو:</div>
         <div class="ea-search-row">
           <input type="text" class="ea-dark-inp" id="eaLocSearchInput" placeholder="ڳوٺ، شهر يا ڪوآرڊينيٽس..." oninput="eaFilterQuickPlaces()">
           <button type="button" class="ea-m-btn blue" style="flex:0 0 60px;" onclick="eaPerformLocationSearch()">وڃو</button>
@@ -358,29 +356,25 @@
           </div>
 
           <div class="ea-m-section">
-            <div class="ea-m-lbl">1. موڊ ۽ نقشو چونڊيو (شهرن ۽ ڳوٺن جا نالا)</div>
+            <div class="ea-m-lbl">1. موڊ چونڊيو (نقشو يا اوتارو)</div>
             <div class="ea-m-row">
               <button type="button" class="ea-m-btn primary" id="eaBtnModeMap" onclick="eaSwitchMode('map')">🛰 سيٽلائيٽ نقشو</button>
               <button type="button" class="ea-m-btn" id="eaBtnModeUtaro" onclick="eaSwitchMode('utaro')">📄 اوتارو فوٽو</button>
             </div>
             <div class="ea-m-row" id="eaMapLayerRow">
-              <button type="button" class="ea-m-btn primary" id="eaStyleHybridBtn" onclick="eaSetMapStyle('hybrid')">🛰 سيٽلائيٽ + نالا</button>
-              <button type="button" class="ea-m-btn" id="eaStyleSatBtn" onclick="eaSetMapStyle('sat')">🌍 صاف سيٽلائيٽ</button>
-              <button type="button" class="ea-m-btn" id="eaStyleStreetBtn" onclick="eaSetMapStyle('street')">🗺 روڊ نقشو</button>
+              <button type="button" class="ea-m-btn" onclick="eaSetMapStyle('sat')">سيٽلائيٽ (Satellite)</button>
+              <button type="button" class="ea-m-btn" onclick="eaSetMapStyle('street')">روڊ نقشو (Street)</button>
             </div>
           </div>
 
           <div class="ea-m-section">
-            <div class="ea-m-lbl">2. لائيو GPS، قطب نما ۽ لوڪيشن</div>
+            <div class="ea-m-lbl">2. لائيو GPS ۽ لوڪيشن</div>
             <div class="ea-m-row">
-              <button type="button" class="ea-m-btn blue" onclick="eaToggleMenu();eaLocateUserGPS(true)">🔵 لائيو GPS + ايرو</button>
-              <button type="button" class="ea-m-btn" onclick="eaToggleMenu();eaToggleSearchBar()">🔍 شهر/ڳوٺ سرچ</button>
+              <button type="button" class="ea-m-btn blue" onclick="eaToggleMenu();eaLocateUserGPS(true)">🔵 لائيو GPS</button>
+              <button type="button" class="ea-m-btn" onclick="eaToggleMenu();eaToggleSearchBar()">🔍 لوڪيشن سرچ</button>
             </div>
             <div class="ea-m-row">
-              <button type="button" class="ea-m-btn" onclick="eaToggleMenu();eaEnableCompassSensor();eaShowToast('🧭 لائيو قطب نما آن ٿي ويو')">🧭 قطب نما آن</button>
               <button type="button" class="ea-m-btn" onclick="eaToggleMenu();eaManualPinBlueDot()">📍 هتي نيرو نقطو رکو</button>
-            </div>
-            <div class="ea-m-row">
               <button type="button" class="ea-m-btn green" onclick="eaToggleMenu();show('home')">🏠 مدينه فارم واپس</button>
             </div>
           </div>
@@ -472,7 +466,7 @@
           <button type="button" class="hud-pill-btn" onclick="openLandDrawer()">💾 محفوظ</button>
         </div>
         <div class="gis-search-bar">
-          <input type="text" id="placeSearchInput" placeholder="جاءِ، ڳوٺ، شهر يا lat,lon لکو (مثال: 24.3123,68.1684)" />
+          <input type="text" id="placeSearchInput" placeholder="جاءِ يا lat,lon لکو (مثال: 24.3123,68.1684)" />
           <button type="button" onclick="searchPlace()">🔍 ڳولهيو</button>
         </div>
       </div>
@@ -487,7 +481,7 @@
 
       <div class="gis-side-right">
         <button type="button" class="side-tool" onclick="addGPS()"><span>🎯</span><span>منهنجي جاءِ</span></button>
-        <button type="button" class="side-tool" onclick="toggleLayerType()"><span>🛰️</span><span id="layerLabel">سيٽلائيٽ+نالا</span></button>
+        <button type="button" class="side-tool" onclick="toggleLayerType()"><span>🛰️</span><span id="layerLabel">سيٽلائيٽ</span></button>
         <button type="button" class="side-tool" onclick="rotateBy(15)"><span>↻</span><span id="rotLabel">0°</span></button>
         <button type="button" class="side-tool" onclick="zoomStep(1)"><span>➕</span><span>زوم +</span></button>
         <button type="button" class="side-tool" onclick="zoomStep(-1)"><span>➖</span><span>زوم -</span></button>
@@ -706,6 +700,7 @@
 
     <!-- CALCULATORS SECTION -->
     <section id="calc" class="hidden">
+      <!-- Instant Weight & Rate Calculator (No Acres - Only Mann & Kilo + Trader Cut 0-15 + Chundai/Lai 0-20) -->
       <div class="panel" style="border:2px solid #279653">
         <h2 data-i18n="quickCalcHead">🧮 فوري وزن ۽ ريٽ ڪيلڪيوليٽر</h2>
         <div class="formgrid">
@@ -786,6 +781,7 @@
         <div id="quickWeightResult" class="share-summary-box"></div>
       </div>
 
+      <!-- Crop Share Calculator -->
       <div class="panel">
         <h2 data-i18n="shareHead">🌾 فصل ورهاست ڪيلڪيوليٽر (هاري ۽ زميندار)</h2>
         <div class="formgrid">
@@ -948,10 +944,10 @@
           <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong data-i18n="tileWeather">موسم</strong><small data-i18n="tileWeatherSub">آٽو لوڪيشن، برسات ۽ ريڊار</small></button>
           <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong data-i18n="tileWater">پاڻي جو وارو</strong><small data-i18n="tileWaterSub">وارن جو شيڊول</small></button>
           <button type="button" class="tile" onclick="show('calc')"><span class="ico">🧮</span><strong data-i18n="moreCalc">ڪيلڪيوليٽر ۽ ورهاست</strong><small data-i18n="moreCalcSub">وزن، ريٽ، ڪٽوتي ۽ فصل ورهاست</small></button>
-          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong data-i18n="moreUpdate">ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v6.1)</small></button>
+          <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong data-i18n="moreUpdate">ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v6.0)</small></button>
           <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/latest/download/madina-farm.apk" class="tile" style="text-decoration:none"><span class="ico">📥</span><strong data-i18n="moreApk">ايپ ڊائونلوڊ (APK)</strong><small data-i18n="moreApkSub">اینڊرائيڊ فائل ڊائونلوڊ ڪريو</small></a>
         </div>
-        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v6.1</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
+        <div id="updateStatusBox" class="muted" style="margin-top:10px">موجوده ايپ ورزن: <b>v6.0</b> • اپڊيٽ ڪرڻ سان توهان جو ذاتي ڊيٽا محفوظ رهندو.</div>
       </div>
     </section>
   </main>
@@ -993,7 +989,7 @@
 
   <script>
     "use strict";
-    const APP_VERSION = "v6.1";
+    const APP_VERSION = "v6.0";
     const LANG_STORAGE_KEY = "mf_app_lang";
     const SYNC_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","madina_eazy_area_v6_data"];
 
@@ -1016,7 +1012,7 @@
         updateNow: "🔄 اپڊيٽ ڪريو",
         localCloudNote: "سمورو رڪارڊ هن موبائل ۽ توهان جي اي ميل اڪائونٽ ۾ محفوظ رهندو.",
         tileMeasure: "زمين جي ماپ (Eazy Area)",
-        tileMeasureSub: "GPS + سيٽلائيٽ نالا + اوتارو فوٽو",
+        tileMeasureSub: "GPS + اوتارو فوٽو + ماپ سيو",
         tileDeh: "ديهه نقشو + KMZ",
         tileDehSub: "3 پوائنٽ اوورلي + KMZ",
         tileRecords: "زمين جو رڪارڊ",
@@ -1087,7 +1083,7 @@
         updateNow: "🔄 Update Now",
         localCloudNote: "All records remain saved on this phone and synced with your email account.",
         tileMeasure: "Land Measurement (Eazy Area)",
-        tileMeasureSub: "GPS + Satellite Labels + Utaro Photo",
+        tileMeasureSub: "GPS + Utaro Photo + Save Area",
         tileDeh: "Deh Map + KMZ",
         tileDehSub: "3-Point Overlay + KMZ Export",
         tileRecords: "Land Records",
@@ -1158,7 +1154,7 @@
         updateNow: "🔄 اپ ڈیٹ کریں",
         localCloudNote: "تمام ریکارڈ اس موبائل اور آپ کے ای میل اکاؤنٹ میں محفوظ رہے گا۔",
         tileMeasure: "زمین کی پیمائش (Eazy Area)",
-        tileMeasureSub: "GPS + سیٹلائٹ نام + اتارو فوٹو",
+        tileMeasureSub: "GPS + اتارو فوٹو + پیمائش محفوظ",
         tileDeh: "دیہہ نقشہ + KMZ",
         tileDehSub: "3 پوائنٹ اوورلے + KMZ",
         tileRecords: "زمین کا ریکارڈ",
@@ -1210,6 +1206,290 @@
         navRecords: "ریکارڈ",
         navFinance: "حساب",
         navMore: "مزید"
+      },
+      pa: {
+        dir: "rtl",
+        appName: "🌱 مدینہ زرعی فارم",
+        online: "آن لائن",
+        offline: "آف لائن",
+        loginBtn: "👤 لاگ ان",
+        appTag: "زمین دی پیمائش • دیہہ نقشہ + KMZ • زرعی حساب تے فصل ونڈ",
+        cloudTitle: "☁️ آن لائن اکاؤنٹ (ای میل لاگ ان)",
+        cloudDesc: "لاگ ان کرو تاں جو تہاڈا سارا ریکارڈ کلاؤڈ وچ محفوظ رہوے۔",
+        loginAcc: "🔐 لاگ ان / اکاؤنٹ",
+        syncBtn: "🔄 سنک",
+        logoutBtn: "🚪 لاگ آؤٹ",
+        welcome: "جی آیاں نوں کسان بھراؤ!",
+        todayLbl: "اج دی تاریخ:",
+        checkUpdate: "🔄 اپ ڈیٹ",
+        updateNow: "🔄 اپ ڈیٹ کرو",
+        localCloudNote: "سارا ریکارڈ اس موبائل تے تہاڈے ای میل اکاؤنٹ وچ محفوظ رہوے گا۔",
+        tileMeasure: "زمین دی پیمائش (Eazy Area)",
+        tileMeasureSub: "GPS + اتارو فوٹو + پیمائش سیو",
+        tileDeh: "دیہہ نقشہ + KMZ",
+        tileDehSub: "3 پوائنٹ اوورلے + KMZ",
+        tileRecords: "زمین دا ریکارڈ",
+        tileRecordsSub: "کھاتہ، سروے، بلاک",
+        tileFinance: "خرچ تے آمدنی",
+        tileFinanceSub: "فصل تے حساب کتاب",
+        tileWeather: "موسم",
+        tileWeatherSub: "آٹو لوکیشن، بارش تے ریڈار",
+        tileWater: "پانی دی واری",
+        tileWaterSub: "شاخ/نہر تے شیڈول",
+        tileCalc: "فصل ونڈ تے فوری وزن کیلکولیٹر",
+        tileCalcSub: "ہاری/زمیندار حصہ، من تے کلو ریٹ، واپاری کٹوتی (0-15) تے چنائی/لائی (0-20)",
+        apkTitle: "📱 اینڈرائیڈ ایپ ڈاؤن لوڈ کرو",
+        apkSub: "موبائل وچ انسٹال کر کے آف لائن تے آن لائن ورتو",
+        apkBtn: "📥 APK ڈاؤن لوڈ",
+        recHead: "📒 کھاتہ تے زمین دا ریکارڈ",
+        recPlotLbl: "زمین (پلاٹ)",
+        khatLbl: "کھاتہ نمبر",
+        surveyLbl: "سروے نمبر",
+        blockLbl: "بلاک نمبر",
+        ownerLbl: "مالک / ہاری",
+        saveRecBtn: "ریکارڈ محفوظ کرو",
+        finHead: "💰 فصل تے حساب کتاب",
+        cropLbl: "فصل",
+        typeLbl: "قسم",
+        amtLbl: "رقم (روپے)",
+        noteLbl: "تفصیل",
+        addFinBtn: "حساب شامل کرو",
+        weaHead: "⛅ موسم دا حال",
+        watHead: "💧 پانی دی واری",
+        quickCalcHead: "🧮 فوری وزن تے ریٹ کیلکولیٹر",
+        qcMann: "وزن: من (1 من = 40 کلو)",
+        qcKilo: "اضافی کلو (Kg)",
+        qcRateBasis: "ریٹ دا طریقہ",
+        qcRate: "ریٹ (روپے)",
+        qcTraderCut: "واپاری کٹوتی (0 توں 15 کلو / من)",
+        qcChundai: "چنائی یا لائی (0 توں 20 روپے / کلو)",
+        shareHead: "🌾 فصل ونڈ کیلکولیٹر (ہاری تے زمیندار)",
+        moreHead: "⚙️ ہور آپشن",
+        moreAcc: "ای میل اکاؤنٹ",
+        moreAccSub: "لاگ ان، رجسٹر تے کلاؤڈ سنک",
+        moreCalc: "کیلکولیٹر تے ونڈ",
+        moreCalcSub: "وزن، ریٹ، کٹوتی تے فصل ونڈ",
+        moreUpdate: "ایپ اپ ڈیٹ",
+        moreApk: "ایپ ڈاؤن لوڈ (APK)",
+        moreApkSub: "اینڈرائیڈ فائل ڈاؤن لوڈ کرو",
+        navHome: "گھر",
+        navMeasure: "پیمائش",
+        navRecords: "ریکارڈ",
+        navFinance: "حساب",
+        navMore: "ہور"
+      },
+      bal: {
+        dir: "rtl",
+        appName: "🌱 مدینہ زرعی فارم",
+        online: "آن لائن",
+        offline: "آف لائن",
+        loginBtn: "👤 لاگ ان",
+        appTag: "زمین ءِ کچ ءُ کیل • دیہہ نقشہ + KMZ • زرعی حساب ءُ فصل بھر",
+        cloudTitle: "☁️ آن لائن اکاؤنٹ (ای میل لاگ ان)",
+        cloudDesc: "لاگ ان بہ بئے تانکہ تئی سجیں ریکارڈ کلاؤڈ ءَ محفوظ بہ بیت۔",
+        loginAcc: "🔐 لاگ ان / اکاؤنٹ",
+        syncBtn: "🔄 سنک",
+        logoutBtn: "🚪 لاگ آؤٹ",
+        welcome: "وش آتک ئے دہقان براتاں!",
+        todayLbl: "مروچی ءِ تاریخ:",
+        checkUpdate: "🔄 اپ ڈیٹ",
+        updateNow: "🔄 اپ ڈیٹ بہ کن",
+        localCloudNote: "سجیں ریکارڈ اے موبائل ءُ تئی ای میل اکاؤنٹ ءَ محفوظ بیت۔",
+        tileMeasure: "زمین ءِ کچ (Eazy Area)",
+        tileMeasureSub: "GPS + اتارو فوٹو + کچ سیو",
+        tileDeh: "دیہہ نقشہ + KMZ",
+        tileDehSub: "3 پوائنٹ اوورلے + KMZ",
+        tileRecords: "زمین ءِ ریکارڈ",
+        tileRecordsSub: "کھاتہ، سروے، بلاک",
+        tileFinance: "خرچ ءُ آمدنی",
+        tileFinanceSub: "فصل ءُ حساب کتاب",
+        tileWeather: "موسم",
+        tileWeatherSub: "آٹو لوکیشن، ہور ءُ ریڈار",
+        tileWater: "آپ ءِ باری",
+        tileWaterSub: "شاخ/جو ءُ شیڈول",
+        tileCalc: "فصل بھر ءُ فوری وزن کیلکولیٹر",
+        tileCalcSub: "ہاری/زمیندار بھر، من ءُ کلو ریٹ، واپاری کٹوتی (0-15) ءُ چونڈائی/لائی (0-20)",
+        apkTitle: "📱 اینڈرائیڈ ایپ ڈاؤن لوڈ بہ کن",
+        apkSub: "موبائل ءَ انسٹال بہ کن ءُ آف لائن ءُ آن لائن کارمرز بہ کن",
+        apkBtn: "📥 APK ڈاؤن لوڈ",
+        recHead: "📒 کھاتہ ءُ زمین ءِ ریکارڈ",
+        recPlotLbl: "زمین (پلاٹ)",
+        khatLbl: "کھاتہ نمبر",
+        surveyLbl: "سروے نمبر",
+        blockLbl: "بلاک نمبر",
+        ownerLbl: "واہند / ہاری",
+        saveRecBtn: "ریکارڈ محفوظ بہ کن",
+        finHead: "💰 فصل ءُ حساب کتاب",
+        cropLbl: "فصل",
+        typeLbl: "قسم",
+        amtLbl: "زر (کلدار)",
+        noteLbl: "تفصیل",
+        addFinBtn: "حساب ہور بہ کن",
+        weaHead: "⛅ موسم ءِ حال",
+        watHead: "💧 آپ ءِ باری",
+        quickCalcHead: "🧮 فوری وزن ءُ ریٹ کیلکولیٹر",
+        qcMann: "وزن: من (1 من = 40 کلو)",
+        qcKilo: "گیشیں کلو (Kg)",
+        qcRateBasis: "ریٹ ءِ طریقہ",
+        qcRate: "ریٹ (کلدار)",
+        qcTraderCut: "واپاری کٹوتی (0 تا 15 کلو / من)",
+        qcChundai: "چونڈائی یا لائی (0 تا 20 کلدار / کلو)",
+        shareHead: "🌾 فصل بھر کیلکولیٹر (ہاری ءُ زمیندار)",
+        moreHead: "⚙️ گیشتر آپشن",
+        moreAcc: "ای میل اکاؤنٹ",
+        moreAccSub: "لاگ ان، رجسٹر ءُ کلاؤڈ سنک",
+        moreCalc: "کیلکولیٹر ءُ بھر",
+        moreCalcSub: "وزن، ریٹ، کٹوتی ءُ فصل بھر",
+        moreUpdate: "ایپ اپ ڈیٹ",
+        moreApk: "ایپ ڈاؤن لوڈ (APK)",
+        moreApkSub: "اینڈرائیڈ فائل ڈاؤن لوڈ بہ کن",
+        navHome: "لوگ",
+        navMeasure: "کچ",
+        navRecords: "ریکارڈ",
+        navFinance: "حساب",
+        navMore: "گیشتر"
+      },
+      skr: {
+        dir: "rtl",
+        appName: "🌱 مدینہ زرعی فارم",
+        online: "آن لائن",
+        offline: "آف لائن",
+        loginBtn: "👤 لاگ ان",
+        appTag: "زمین دی پیمائش • دیہہ نقشہ + KMZ • زرعی حساب تے فصل ونڈ",
+        cloudTitle: "☁️ آن لائن اکاؤنٹ (ای میل لاگ ان)",
+        cloudDesc: "لاگ ان تھیو تاں جو تہاݙا سارا ریکارڈ کلاؤڈ وچ محفوظ راہوے۔",
+        loginAcc: "🔐 لاگ ان / اکاؤنٹ",
+        syncBtn: "🔄 سنک",
+        logoutBtn: "🚪 لاگ آؤٹ",
+        welcome: "جی آیاں نوں کاشتکار بھراؤ!",
+        todayLbl: "اڄ دی تاریخ:",
+        checkUpdate: "🔄 اپ ڈیٹ",
+        updateNow: "🔄 اپ ڈیٹ کرو",
+        localCloudNote: "سارا ریکارڈ ایں موبائل تے تہاݙے ای میل اکاؤنٹ وچ محفوظ راہسی۔",
+        tileMeasure: "زمین دی پیمائش (Eazy Area)",
+        tileMeasureSub: "GPS + اتارو فوٹو + پیمائش سیو",
+        tileDeh: "دیہہ نقشہ + KMZ",
+        tileDehSub: "3 پوائنٹ اوورلے + KMZ",
+        tileRecords: "زمین دا ریکارڈ",
+        tileRecordsSub: "کھاتہ، سروے، بلاک",
+        tileFinance: "خرچ تے آمدنی",
+        tileFinanceSub: "فصل تے حساب کتاب",
+        tileWeather: "موسم",
+        tileWeatherSub: "آٹو لوکیشن، مینہ تے ریڈار",
+        tileWater: "پاݨی دی واری",
+        tileWaterSub: "شاخ/واہ تے شیڈول",
+        tileCalc: "فصل ونڈ تے فوری وزن کیلکولیٹر",
+        tileCalcSub: "ہاری/زمیندار حصہ، مݨ تے کلو ریٹ، واپاری کٹوتی (0-15) تے چوݨائی/لائی (0-20)",
+        apkTitle: "📱 اینڈرائیڈ ایپ ڈاؤن لوڈ کرو",
+        apkSub: "موبائل وچ انسٹال کر تے آف لائن تے آن لائن استعمال کرو",
+        apkBtn: "📥 APK ڈاؤن لوڈ",
+        recHead: "📒 کھاتہ تے زمین دا ریکارڈ",
+        recPlotLbl: "زمین (پلاٹ)",
+        khatLbl: "کھاتہ نمبر",
+        surveyLbl: "سروے نمبر",
+        blockLbl: "بلاک نمبر",
+        ownerLbl: "مالک / ہاری",
+        saveRecBtn: "ریکارڈ محفوظ کرو",
+        finHead: "💰 فصل تے حساب کتاب",
+        cropLbl: "فصل",
+        typeLbl: "قسم",
+        amtLbl: "رقم (روپے)",
+        noteLbl: "تفصیل",
+        addFinBtn: "حساب شامل کرو",
+        weaHead: "⛅ موسم دا حال",
+        watHead: "💧 پاݨی دی واری",
+        quickCalcHead: "🧮 فوری وزن تے ریٹ کیلکولیٹر",
+        qcMann: "وزن: مݨ (1 مݨ = 40 کلو)",
+        qcKilo: "اضافی کلو (Kg)",
+        qcRateBasis: "ریٹ دا طریقہ",
+        qcRate: "ریٹ (روپے)",
+        qcTraderCut: "واپاری کٹوتی (0 توں 15 کلو / مݨ)",
+        qcChundai: "چوݨائی یا لائی (0 توں 20 روپے / کلو)",
+        shareHead: "🌾 فصل ونڈ کیلکولیٹر (ہاری تے زمیندار)",
+        moreHead: "⚙️ ٻئے آپشن",
+        moreAcc: "ای میل اکاؤنٹ",
+        moreAccSub: "لاگ ان، رجسٹر تے کلاؤڈ سنک",
+        moreCalc: "کیلکولیٹر تے ونڈ",
+        moreCalcSub: "وزن، ریٹ، کٹوتی تے فصل ونڈ",
+        moreUpdate: "ایپ اپ ڈیٹ",
+        moreApk: "ایپ ڈاؤن لوڈ (APK)",
+        moreApkSub: "اینڈرائیڈ فائل ڈاؤن لوڈ کرو",
+        navHome: "گھر",
+        navMeasure: "پیمائش",
+        navRecords: "ریکارڈ",
+        navFinance: "حساب",
+        navMore: "ٻئے"
+      },
+      ps: {
+        dir: "rtl",
+        appName: "🌱 مدینه کرنیز فارم",
+        online: "آنلاین",
+        offline: "آفلاین",
+        loginBtn: "👤 ننوتل",
+        appTag: "د ځمکې اندازه • دیه نقشه + KMZ • کرنیز حساب، فصل ویش او کلاوډ سنک",
+        cloudTitle: "☁️ آنلاین حساب (ایمیل ننوتل)",
+        cloudDesc: "ننوځئ ترڅو ستاسو ټول ریکارډ په کلاوډ کې خوندي پاتې شي.",
+        loginAcc: "🔐 ننوتل / حساب",
+        syncBtn: "🔄 سنک",
+        logoutBtn: "🚪 وتل",
+        welcome: "ښه راغلاست بزګرانو وروڼو!",
+        todayLbl: "د نن نېټه:",
+        checkUpdate: "🔄 اپډیټ",
+        updateNow: "🔄 اوس اپډیټ کړئ",
+        localCloudNote: "ټول ریکارډ په دې موبایل او ستاسو په ایمیل حساب کې خوندي پاتې کیږي.",
+        tileMeasure: "د ځمکې اندازه (Eazy Area)",
+        tileMeasureSub: "GPS + اتارو عکس + اندازه خوندي کول",
+        tileDeh: "دیه نقشه + KMZ",
+        tileDehSub: "3 ټکي اوورلي + KMZ",
+        tileRecords: "د ځمکې ریکارډ",
+        tileRecordsSub: "کهاته، سروې، بلاک",
+        tileFinance: "لګښت او عاید",
+        tileFinanceSub: "فصل او حساب کتاب",
+        tileWeather: "هوا",
+        tileWeatherSub: "آټو موقعیت، باران او رادار",
+        tileWater: "د اوبو نوبت",
+        tileWaterSub: "ویاله/کانال او مهالویش",
+        tileCalc: "د فصل ویش او چټک وزن کیلکولیټر",
+        tileCalcSub: "بزګر/ځمکوال برخه، من او کیلو نرخ، سوداګر کټوتي (0-15) او چونډۍ/لايي (0-20)",
+        apkTitle: "📱 انډرایډ ایپ ډاونلوډ کړئ",
+        apkSub: "په موبایل کې انسټال کړئ او آفلاین او آنلاین یې وکاروئ",
+        apkBtn: "📥 APK ډاونلوډ",
+        recHead: "📒 کهاته او د ځمکې ریکارډ",
+        recPlotLbl: "ځمکه (پلاټ)",
+        khatLbl: "کهاته نمبر",
+        surveyLbl: "سروې نمبر",
+        blockLbl: "بلاک نمبر",
+        ownerLbl: "مالک / بزګر",
+        saveRecBtn: "ریکارډ خوندي کړئ",
+        finHead: "💰 فصل او حساب کتاب",
+        cropLbl: "فصل",
+        typeLbl: "ډول",
+        amtLbl: "پیسې (روپۍ)",
+        noteLbl: "تفصیل",
+        addFinBtn: "حساب شامل کړئ",
+        weaHead: "⛅ د هوا حال",
+        watHead: "💧 د اوبو نوبت",
+        quickCalcHead: "🧮 چټک وزن او نرخ کیلکولیټر",
+        qcMann: "وزن: من (1 من = 40 کیلو)",
+        qcKilo: "اضافي کیلو (Kg)",
+        qcRateBasis: "د نرخ طریقه",
+        qcRate: "نرخ (روپۍ)",
+        qcTraderCut: "سوداګر کټوتي (0 تر 15 کیلو / من)",
+        qcChundai: "چونډۍ یا لايي (0 تر 20 روپۍ / کیلو)",
+        shareHead: "🌾 د فصل ویش کیلکولیټر (بزګر او ځمکوال)",
+        moreHead: "⚙️ نور انتخابونه",
+        moreAcc: "ایمیل حساب",
+        moreAccSub: "ننوتل، راجسټر او کلاوډ سنک",
+        moreCalc: "کیلکولیټر او ویش",
+        moreCalcSub: "وزن، نرخ، کټوتي او د فصل ویش",
+        moreUpdate: "ایپ اپډیټ",
+        moreApk: "ایپ ډاونلوډ (APK)",
+        moreApkSub: "انډرایډ فایل ډاونلوډ کړئ",
+        navHome: "کور",
+        navMeasure: "اندازه",
+        navRecords: "ریکارډ",
+        navFinance: "حساب",
+        navMore: "نور"
       }
     };
 
@@ -1349,7 +1629,7 @@
       const activeNav = id === "more" ? "more" : (["home","eazyAreaSec","records","finance"].includes(id) ? id : "more");
       document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === activeNav));
       if(id === "eazyAreaSec"){
-        setTimeout(() => { eaResizeCanvas(); eaLocateUserGPS(false); eaEnableCompassSensor(); }, 60);
+        setTimeout(() => { eaResizeCanvas(); eaLocateUserGPS(false); }, 60);
       }
       if(id === "land"){
         initMap();
@@ -1366,7 +1646,7 @@
       window.scrollTo(0, 0);
     }
 
-    /* ================= MADINA EAZY AREA ENGINE (FIXED HYBRID MAP + LIVE COMPASS ARROW) ================= */
+    /* ================= MADINA EAZY AREA ENGINE ================= */
     const EA_GHUNTA_SQFT = 1089, EA_ACRE_SQFT = 43560, EA_BLOCK_SQFT = 696960, EA_EARTH_R = 6378137;
     const EA_STORAGE_KEY = 'madina_eazy_area_v6_data';
     const EA_SINDH_PLACES = [
@@ -1387,10 +1667,10 @@
 
     const eaCanvas = document.getElementById('eaSurveyCanvas');
     const eaCtx = eaCanvas.getContext('2d', { alpha: false });
-    let eaAppMode = 'map', eaMapStyle = 'hybrid', eaIsLocked = false, eaCutMode = false, eaCutStart = null, eaCutCurrentPos = null, eaRenderQueued = false;
-    let eaMapLat = 24.3139, eaMapLng = 68.1702, eaMapZoom = 17;
+    let eaAppMode = 'map', eaMapStyle = 'sat', eaIsLocked = false, eaCutMode = false, eaCutStart = null, eaCutCurrentPos = null, eaRenderQueued = false;
+    let eaMapLat = 24.3139, eaMapLng = 68.1702, eaMapZoom = 16;
     const eaTileCache = new Map();
-    let eaUserGps = null, eaGpsWatchId = null, eaCompassHeading = 0, eaDeviceHeading = null;
+    let eaUserGps = null, eaGpsWatchId = null, eaCompassHeading = 0;
     let eaBgImage = null, eaScaleFtPerPx = 1.0, eaCamX = 0, eaCamY = 0, eaCamZoom = 1.0, eaCalibratingScale = false, eaCalibPoints = [];
     const eaColors = ['#10b981', '#38bdf8', '#f59e0b', '#f43f5e', '#a855f7', '#eab308', '#14b8a6', '#fb7185'];
     let eaPlots = [{ id: 1, name: '361', color: eaColors[0], mapPoints: [], utaroPoints: [] }];
@@ -1415,7 +1695,7 @@
         if (Array.isArray(st.plots) && st.plots.length > 0) { eaPlots = st.plots; eaActivePlotId = st.activePlotId || eaPlots[0].id; }
         if (typeof st.mapLat === 'number') eaMapLat = st.mapLat;
         if (typeof st.mapLng === 'number') eaMapLng = st.mapLng;
-        if (typeof st.mapZoom === 'number') eaMapZoom = Math.min(20, st.mapZoom);
+        if (typeof st.mapZoom === 'number') eaMapZoom = st.mapZoom;
         if (typeof st.scaleFtPerPx === 'number') eaScaleFtPerPx = st.scaleFtPerPx;
         if (st.userGps && typeof st.userGps.lat === 'number') eaUserGps = st.userGps;
       } catch (e) {}
@@ -1435,17 +1715,12 @@
     function eaGetCardinal(deg) { return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8]; }
     function eaUpdateCompassUI(deg) {
       eaCompassHeading = (deg + 360) % 360;
-      const dial = document.getElementById('eaCompassDial');
-      const degTxt = document.getElementById('eaCompassDegTxt');
-      if (dial) dial.style.transform = `rotate(${-eaCompassHeading}deg)`;
-      if (degTxt) degTxt.textContent = `🧭 ${Math.round(eaCompassHeading)}° ${eaGetCardinal(eaCompassHeading)}`;
-      eaScheduleDraw();
+      document.getElementById('eaCompassDial').style.transform = `rotate(${-eaCompassHeading}deg)`;
+      document.getElementById('eaCompassDegTxt').textContent = `🧭 ${Math.round(eaCompassHeading)}° ${eaGetCardinal(eaCompassHeading)}`;
     }
     function eaStepCompassManual() {
-      eaEnableCompassSensor();
-      eaDeviceHeading = (eaCompassHeading + 45) % 360;
-      eaUpdateCompassUI(eaDeviceHeading);
-      eaShowToast(`🧭 قطب نما رخ: ${Math.round(eaCompassHeading)}° ${eaGetCardinal(eaCompassHeading)}`);
+      eaEnableCompassSensor(); eaUpdateCompassUI(eaCompassHeading + 45);
+      eaShowToast(`🧭 قطب نما: ${Math.round(eaCompassHeading)}° ${eaGetCardinal(eaCompassHeading)}`);
     }
     function eaEnableCompassSensor() {
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -1453,22 +1728,11 @@
       } else eaStartOrientationListener();
     }
     function eaStartOrientationListener() {
-      if (window._eaCompassBound) return;
-      window._eaCompassBound = true;
-      const onOrient = e => {
-        let h = null;
-        if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
-          h = e.webkitCompassHeading;
-        } else if (typeof e.alpha === 'number' && e.alpha !== null) {
-          h = (360 - e.alpha) % 360;
-        }
-        if (h !== null) {
-          eaDeviceHeading = h;
-          eaUpdateCompassUI(h);
-        }
-      };
-      window.addEventListener('deviceorientationabsolute', onOrient, true);
-      window.addEventListener('deviceorientation', onOrient, true);
+      window.addEventListener('deviceorientationabsolute', e => { if (e.alpha !== null) eaUpdateCompassUI(360 - e.alpha); }, true);
+      window.addEventListener('deviceorientation', e => {
+        if (e.webkitCompassHeading !== undefined) eaUpdateCompassUI(e.webkitCompassHeading);
+        else if (e.alpha !== null) eaUpdateCompassUI(360 - e.alpha);
+      }, true);
     }
     function eaLatLngToWorldPx(lat, lng, zoom) {
       const scale = 256 * Math.pow(2, zoom), x = (lng + 180) / 360 * scale;
@@ -1502,34 +1766,18 @@
       }
       return Math.abs(total * EA_EARTH_R * EA_EARTH_R / 2) * 10.7639104167;
     }
-
-    /* Google Hybrid Satellite (lyrs=y) shows clear satellite + city/village names + no missing data error */
-    function eaBuildTileUrl(z, x, y, style) {
-      if (style === 'street') return `https://mt1.google.com/vt/lyrs=m&x=${x}&y=${y}&z=${z}`;
-      if (style === 'sat') return `https://mt1.google.com/vt/lyrs=s&x=${x}&y=${y}&z=${z}`;
-      return `https://mt1.google.com/vt/lyrs=y&x=${x}&y=${y}&z=${z}`;
-    }
-
     function eaGetTileImage(z, x, y, style) {
       const maxTile = Math.pow(2, z), wrappedX = ((x % maxTile) + maxTile) % maxTile;
       if (y < 0 || y >= maxTile) return null;
       const key = `${style}_${z}_${wrappedX}_${y}`;
       if (eaTileCache.has(key)) return eaTileCache.get(key);
-      if (eaTileCache.size > 450) eaTileCache.delete(eaTileCache.keys().next().value);
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.src = eaBuildTileUrl(z, wrappedX, y, style);
+      if (eaTileCache.size > 400) eaTileCache.delete(eaTileCache.keys().next().value);
+      const img = new Image(); img.crossOrigin = 'anonymous';
+      img.src = style === 'sat' ? `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${wrappedX}` : `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`;
       img.onload = () => eaScheduleDraw();
-      img.onerror = () => {
-        if (!img.dataset.fallback) {
-          img.dataset.fallback = '1';
-          img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${wrappedX}`;
-        }
-      };
       eaTileCache.set(key, img);
       return img;
     }
-
     function eaScreenToWorld(sx, sy) { return { x: (sx - eaCanvas.width / 2 - eaCamX) / eaCamZoom, y: (sy - eaCanvas.height / 2 - eaCamY) / eaCamZoom }; }
     function eaWorldToScreen(wx, wy) { return { x: wx * eaCamZoom + eaCanvas.width / 2 + eaCamX, y: wy * eaCamZoom + eaCanvas.height / 2 + eaCamY }; }
     function eaUtaroDistFt(p1, p2) { return Math.hypot(p2.x - p1.x, p2.y - p1.y) * eaScaleFtPerPx; }
@@ -1558,16 +1806,10 @@
         document.getElementById('eaCoordsDisplay').textContent = `${eaUserGps ? '🔵 GPS' : '📍 ٽارگيٽ'}: ${eaMapLat.toFixed(5)}, ${eaMapLng.toFixed(5)}`;
         if (pts.length > 0) {
           const last = pts[pts.length - 1], d = eaGeoDistFt(last, { lat: eaMapLat, lng: eaMapLng }), lastSc = eaLatLngToScreen(last.lat, last.lng);
-          const lineAngle = (Math.atan2(eaCanvas.width / 2 - lastSc.x, lastSc.y - eaCanvas.height / 2) * 180 / Math.PI + 360) % 360;
-          document.getElementById('eaLiveArrowTxt').textContent = `${d.toFixed(1)} ft | ${Math.round(lineAngle)}° ${eaGetCardinal(lineAngle)}`;
-          if (eaDeviceHeading === null) {
-            eaCompassHeading = lineAngle;
-            document.getElementById('eaCompassDial').style.transform = `rotate(${-lineAngle}deg)`;
-            document.getElementById('eaCompassDegTxt').textContent = `🧭 ${Math.round(lineAngle)}° ${eaGetCardinal(lineAngle)}`;
-          }
-        } else {
-          document.getElementById('eaLiveArrowTxt').textContent = `0.0 ft | ${Math.round(eaCompassHeading)}° ${eaGetCardinal(eaCompassHeading)}`;
-        }
+          const angle = (Math.atan2(eaCanvas.width / 2 - lastSc.x, lastSc.y - eaCanvas.height / 2) * 180 / Math.PI + 360) % 360;
+          document.getElementById('eaLiveArrowTxt').textContent = `${d.toFixed(1)} ft | ${Math.round(angle)}° ${eaGetCardinal(angle)}`;
+          eaUpdateCompassUI(angle);
+        } else document.getElementById('eaLiveArrowTxt').textContent = `0.0 ft | 0° N`;
       } else {
         document.getElementById('eaCoordsDisplay').textContent = `Utaro • 1px = ${eaScaleFtPerPx.toFixed(2)}ft`;
         const cw = eaScreenToWorld(eaCanvas.width / 2, eaCanvas.height / 2);
@@ -1577,60 +1819,10 @@
           const last = pts[pts.length - 1], d = eaUtaroDistFt(last, cw);
           const angle = (Math.atan2(cw.x - last.x, last.y - cw.y) * 180 / Math.PI + 360) % 360;
           document.getElementById('eaLiveArrowTxt').textContent = `${d.toFixed(1)} ft | ${Math.round(angle)}° ${eaGetCardinal(angle)}`;
+          eaUpdateCompassUI(angle);
         } else document.getElementById('eaLiveArrowTxt').textContent = `0.0 ft | 0° N`;
       }
     }
-
-    function eaDrawLiveBlueDotWithCompassArrow(x, y, headingDeg) {
-      eaCtx.save();
-      eaCtx.translate(x, y);
-
-      // Outer pulsing GPS accuracy halo
-      eaCtx.beginPath();
-      eaCtx.arc(0, 0, 22, 0, Math.PI * 2);
-      eaCtx.fillStyle = 'rgba(56, 189, 248, 0.24)';
-      eaCtx.fill();
-
-      // Rotate live directional cone & arrow according to compass heading
-      const rad = (headingDeg * Math.PI) / 180;
-      eaCtx.rotate(rad);
-
-      // View cone beam pointing forward
-      const grad = eaCtx.createRadialGradient(0, 0, 4, 0, -34, 34);
-      grad.addColorStop(0, 'rgba(251, 191, 36, 0.75)');
-      grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
-      eaCtx.beginPath();
-      eaCtx.moveTo(0, 0);
-      eaCtx.arc(0, 0, 34, -Math.PI / 2 - 0.45, -Math.PI / 2 + 0.45);
-      eaCtx.closePath();
-      eaCtx.fillStyle = grad;
-      eaCtx.fill();
-
-      // Sharp directional arrow pointer
-      eaCtx.beginPath();
-      eaCtx.moveTo(0, -24);
-      eaCtx.lineTo(8, -10);
-      eaCtx.lineTo(0, -14);
-      eaCtx.lineTo(-8, -10);
-      eaCtx.closePath();
-      eaCtx.fillStyle = '#fbbf24';
-      eaCtx.fill();
-      eaCtx.lineWidth = 1.5;
-      eaCtx.strokeStyle = '#000';
-      eaCtx.stroke();
-
-      // Center blue GPS dot
-      eaCtx.beginPath();
-      eaCtx.arc(0, 0, 8.5, 0, Math.PI * 2);
-      eaCtx.fillStyle = '#0284c7';
-      eaCtx.fill();
-      eaCtx.lineWidth = 2.5;
-      eaCtx.strokeStyle = '#ffffff';
-      eaCtx.stroke();
-
-      eaCtx.restore();
-    }
-
     function eaDraw() {
       eaCtx.fillStyle = '#111827'; eaCtx.fillRect(0, 0, eaCanvas.width, eaCanvas.height);
       if (eaAppMode === 'map') {
@@ -1645,10 +1837,11 @@
             else { eaCtx.fillStyle = '#16202e'; eaCtx.fillRect(sx, sy, 256, 256); eaCtx.strokeStyle = '#1f2d40'; eaCtx.strokeRect(sx, sy, 256, 256); }
           }
         }
-        // Draw Blue GPS Dot + Live Compass Arrow
         if (eaUserGps) {
           const gSc = eaLatLngToScreen(eaUserGps.lat, eaUserGps.lng);
-          eaDrawLiveBlueDotWithCompassArrow(gSc.x, gSc.y, eaCompassHeading);
+          eaCtx.beginPath(); eaCtx.arc(gSc.x, gSc.y, 18, 0, Math.PI * 2); eaCtx.fillStyle = 'rgba(56,189,248,.28)'; eaCtx.fill();
+          eaCtx.beginPath(); eaCtx.arc(gSc.x, gSc.y, 8, 0, Math.PI * 2); eaCtx.fillStyle = '#0284c7'; eaCtx.fill();
+          eaCtx.lineWidth = 2.5; eaCtx.strokeStyle = '#fff'; eaCtx.stroke();
         }
       } else {
         eaCtx.save(); eaCtx.translate(eaCanvas.width / 2 + eaCamX, eaCanvas.height / 2 + eaCamY); eaCtx.scale(eaCamZoom, eaCamZoom);
@@ -1714,6 +1907,7 @@
       eaUpdateHUD();
     }
 
+    /* Save Measured Land directly into Farm Land Records & Saved Plots */
     function eaSaveCurrentMeasurement() {
       const plot = eaGetActivePlot();
       const activePts = eaGetActivePoints(plot);
@@ -1854,7 +2048,6 @@
 
     eaCanvas.addEventListener('pointerdown', e => {
       e.preventDefault();
-      eaEnableCompassSensor();
       const pos = { x: e.clientX, y: e.clientY }, rawPts = eaGetActivePoints();
       const scPts = rawPts.map(p => eaAppMode === 'map' ? eaLatLngToScreen(p.lat, p.lng) : eaWorldToScreen(p.x, p.y));
       if (eaCutMode) {
@@ -1922,7 +2115,7 @@
     eaCanvas.addEventListener('touchend', () => { eaPinchDist = null; });
 
     function eaZoomBy(dir) {
-      if (eaAppMode === 'map') eaMapZoom = Math.max(4, Math.min(20, Math.round(eaMapZoom) + dir));
+      if (eaAppMode === 'map') eaMapZoom = Math.max(4, Math.min(19, Math.round(eaMapZoom) + dir));
       else eaCamZoom = Math.max(0.15, Math.min(12, eaCamZoom * (dir > 0 ? 1.25 : 0.8)));
       eaSaveData(); eaScheduleDraw();
     }
@@ -1970,24 +2163,18 @@
       } catch (e) {}
     }
     function eaManualPinBlueDot() {
-      eaEnableCompassSensor();
       eaSwitchMode('map'); eaUserGps = { lat: eaMapLat, lng: eaMapLng };
       document.getElementById('eaGpsBtn').classList.add('gps-on');
-      eaSaveData(); eaScheduleDraw(); eaShowToast('🔵 نيرو نقطو ۽ لائيو ايرو هن هنڌ تي سيٽ ٿي ويو!');
+      eaSaveData(); eaScheduleDraw(); eaShowToast('🔵 نيرو نقطو هن هنڌ تي سيٽ ٿي ويو!');
     }
     function eaLocateUserGPS(centerMap = true) {
-      eaEnableCompassSensor();
       if (!navigator.geolocation) { if (centerMap) eaShowToast('GPS سپورٽ موجود ناهي'); return; }
       if (centerMap) eaShowToast('لائيو GPS لوڪيشن حاصل ڪري رهيا آهيون...');
       if (eaGpsWatchId !== null) navigator.geolocation.clearWatch(eaGpsWatchId);
       eaGpsWatchId = navigator.geolocation.watchPosition(pos => {
         eaUserGps = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        if (typeof pos.coords.heading === 'number' && !isNaN(pos.coords.heading) && pos.coords.heading >= 0) {
-          eaDeviceHeading = pos.coords.heading;
-          eaUpdateCompassUI(pos.coords.heading);
-        }
         document.getElementById('eaGpsBtn').classList.add('gps-on');
-        if (centerMap) { eaSwitchMode('map'); eaMapLat = eaUserGps.lat; eaMapLng = eaUserGps.lng; eaMapZoom = 17; centerMap = false; eaSaveData(); eaShowToast('🔵 توهان جي لائيو لوڪيشن ۽ ايرو آن ٿي ويو!'); }
+        if (centerMap) { eaSwitchMode('map'); eaMapLat = eaUserGps.lat; eaMapLng = eaUserGps.lng; eaMapZoom = 17; centerMap = false; eaSaveData(); eaShowToast('🔵 توهان جي لائيو لوڪيشن آن ٿي وئي!'); }
         eaScheduleDraw();
       }, () => { if (centerMap) eaShowToast('موبائيل جي Location آن ڪريو، يا آپشن مان "هتي نيرو نقطو رکو" چونڊيو'); },
       { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 });
@@ -2000,13 +2187,7 @@
       document.getElementById('eaUtaroControlsSec').style.display = mode === 'utaro' ? 'flex' : 'none';
       eaScheduleDraw();
     }
-    function eaSetMapStyle(st) {
-      eaMapStyle = st;
-      document.getElementById('eaStyleHybridBtn')?.classList.toggle('primary', st === 'hybrid');
-      document.getElementById('eaStyleSatBtn')?.classList.toggle('primary', st === 'sat');
-      document.getElementById('eaStyleStreetBtn')?.classList.toggle('primary', st === 'street');
-      eaScheduleDraw();
-    }
+    function eaSetMapStyle(st) { eaMapStyle = st; eaScheduleDraw(); }
     function eaLoadUtaroImage(e) {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
@@ -2276,15 +2457,15 @@
       try{
         if(baseTile) map.removeLayer(baseTile);
         const url = isSatellite
-          ? "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"
-          : "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}";
-        baseTile = L.tileLayer(url, { maxZoom: 21, maxNativeZoom: 20 }).addTo(map);
+          ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+        baseTile = L.tileLayer(url, { maxZoom: 19 }).addTo(map);
       }catch(_){}
     }
     function toggleLayerType(){
       isSatellite = !isSatellite;
       const lbl = document.getElementById("layerLabel");
-      if(lbl) lbl.textContent = isSatellite ? "سيٽلائيٽ+نالا" : "روڊ نقشو";
+      if(lbl) lbl.textContent = isSatellite ? "سيٽلائيٽ" : "روڊ نقشو";
       setBaseTile(); drawOfflineCanvas();
     }
     function zoomStep(dir){
@@ -2293,7 +2474,7 @@
         offCenter = [map.getCenter().lat, map.getCenter().lng];
         offZoom = map.getZoom();
       }else{
-        offZoom = Math.min(20, Math.max(10, offZoom + dir));
+        offZoom = Math.min(19, Math.max(10, offZoom + dir));
         updateCoordBar(); drawOfflineCanvas();
       }
     }
@@ -2301,7 +2482,7 @@
       setupTouchGestures();
       if(map || typeof L === "undefined") return;
       try{
-        map = L.map("map", { zoomControl: false, maxZoom: 21 }).setView(offCenter, offZoom);
+        map = L.map("map", { zoomControl: false }).setView(offCenter, offZoom);
         setBaseTile();
         overlayGroup = L.layerGroup().addTo(map);
         circleGroup = L.layerGroup().addTo(map);
@@ -3059,6 +3240,7 @@
       return `${sign}${fmtNum(m)} مڻ + ${fmtNum(k)} ڪلو (${sign}${fmtNum(absKg)} ڪلو)`;
     }
 
+    /* Instant Weight & Rate Calculator (No Acres - Only Mann & Kilo + Trader Cut 0-15 + Chundai/Lai 0-20) */
     function runQuickWeightCalc(){
       const box = document.getElementById("quickWeightResult");
       if(!box) return;
@@ -3258,12 +3440,13 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDummyKeyReplaceWithYourFirebaseProjectKey",
-      authDomain: "madina-agriculture-farm.firebaseapp.com",
-      projectId: "madina-agriculture-farm",
-      storageBucket: "madina-agriculture-farm.appspot.com",
-      messagingSenderId: "102938475610",
-      appId: "1:102938475610:web:abcdef1234567890"
+      apiKey: "AIzaSyAZ-PMjlYeuZ0gOIkPGi4_6PgqAYxLnUyw",
+      authDomain: "madina-farm-app.firebaseapp.com",
+      projectId: "madina-farm-app",
+      storageBucket: "madina-farm-app.firebasestorage.app",
+      messagingSenderId: "275802002029",
+      appId: "1:275802002029:web:69e72d6e5d26882d7fe564",
+      measurementId: "G-EQN3P1WEWN"
     };
 
     let app, auth, db;
@@ -3299,16 +3482,20 @@
 
       if (user) {
         if (hdrBtn) hdrBtn.textContent = "✅ " + user.email.split("@")[0];
-        if (cardTitle) cardTitle.textContent = "☁️ لاگ ان ٿيل: " + user.email;
-        if (cardDesc) cardDesc.textContent = "توهان جو سمورو زرعي ريڪارڊ خودڪار طريقي سان توهان جي اڪائونٽ ۾ محفوظ ٿي رهيو آهي.";
+        if (cardTitle) cardTitle.textContent = "☁️ اڪائونٽ لاگ ان آهي: " + user.email;
+        if (cardDesc) cardDesc.textContent = "توهان جو سمورو زرعي ڊيٽا محفوظ طريقي سان آن لائن ڪلائوڊ سان جڙيل آهي.";
         if (btnLogin) btnLogin.classList.add("hidden");
         if (btnSync) btnSync.classList.remove("hidden");
         if (btnLogout) btnLogout.classList.remove("hidden");
-        if (syncStatus) syncStatus.classList.remove("hidden");
+        if (syncStatus) {
+          syncStatus.classList.remove("hidden");
+          syncStatus.textContent = "✅ ڪلائوڊ سنڪ تيار آهي (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")";
+        }
       } else {
-        if (hdrBtn) hdrBtn.textContent = "👤 لاگ ان";
-        if (cardTitle) cardTitle.textContent = "☁️ آن لائن اڪائونٽ (اي ميل لاگ ان)";
-        if (cardDesc) cardDesc.textContent = "لاگ ان ٿيو ته توهان جو سمورو ريڪارڊ ڪلائوڊ ۾ محفوظ رهي؛ ايپ ٻيهر انسٽال ڪرڻ تي به پاڻمرادو واپس ايندو!";
+        const dict = I18N[currentLang] || I18N.sd;
+        if (hdrBtn) hdrBtn.textContent = dict.loginBtn;
+        if (cardTitle) cardTitle.textContent = dict.cloudTitle;
+        if (cardDesc) cardDesc.textContent = dict.cloudDesc;
         if (btnLogin) btnLogin.classList.remove("hidden");
         if (btnSync) btnSync.classList.add("hidden");
         if (btnLogout) btnLogout.classList.add("hidden");
@@ -3316,87 +3503,82 @@
       }
     }
 
-    async function pullFromCloud(user) {
-      if (!user || !db || !navigator.onLine) return;
+    async function pullCloudToLocal(uid) {
+      if (!db || !navigator.onLine) return;
       const syncStatus = document.getElementById("cloudSyncStatus");
+      if (syncStatus) syncStatus.textContent = "⏳ ڪلائوڊ تان پراڻو ريڪارڊ چيڪ ٿي رهيو آهي...";
       try {
-        if (syncStatus) syncStatus.textContent = "⏳ ڪلائوڊ مان پراڻو ريڪارڊ چيڪ ٿي رهيو آهي...";
-        const docRef = doc(db, "farmers", user.uid);
-        const snap = await getDoc(docRef);
+        const ref = doc(db, "users", uid, "farmData", "backup");
+        const snap = await getDoc(ref);
         if (snap.exists()) {
           const cloudData = snap.data();
-          let updatedAny = false;
-          SYNC_KEYS.forEach(key => {
-            if (cloudData[key]) {
-              const localVal = localStorage.getItem(key);
-              if (!localVal || localVal === "[]" || localVal === "{}") {
-                localStorage.setItem(key, cloudData[key]);
-                updatedAny = true;
-              }
+          let updated = false;
+          SYNC_KEYS.forEach((k) => {
+            if (cloudData[k] !== undefined && cloudData[k] !== null) {
+              const strVal = typeof cloudData[k] === "string" ? cloudData[k] : JSON.stringify(cloudData[k]);
+              localStorage.setItem(k, strVal);
+              updated = true;
             }
           });
-          if (updatedAny) {
-            if (typeof renderPlots === "function") renderPlots();
-            if (typeof renderRecords === "function") renderRecords();
-            if (typeof renderFinance === "function") renderFinance();
-            if (typeof renderWater === "function") renderWater();
-            if (typeof renderCropShareHistory === "function") renderCropShareHistory();
-            if (typeof eaLoadData === "function") eaLoadData();
+          if (updated) {
+            boundaryCircles = readCircles();
+            renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCircles(); renderCropShareHistory();
+            eaLoadData(); eaScheduleDraw();
           }
-          await pushToCloud(user);
-          if (syncStatus) syncStatus.textContent = "✅ ڪلائوڊ سنڪ مڪمل! سمورو ريڪارڊ محفوظ آهي (" + new Date().toLocaleTimeString() + ")";
+          if (syncStatus) syncStatus.textContent = "✅ ڪلائوڊ تان سمورو ريڪارڊ بحال ۽ سنڪ ٿي ويو!";
         } else {
-          await pushToCloud(user);
+          await pushLocalToCloud(uid);
         }
       } catch (err) {
-        if (syncStatus) syncStatus.textContent = "⚠️ ڪلائوڊ سنڪ نوٽ: مقامي ڊيٽا محفوظ آهي.";
+        if (syncStatus) syncStatus.textContent = "⚠️ آف لائن يا ڪلائوڊ رابطي ۾ دير (مقامي ڊيٽا محفوظ آهي)";
       }
     }
 
-    async function pushToCloud(user = currentUser) {
-      if (!user || !db || !navigator.onLine) return;
+    async function pushLocalToCloud(uid) {
+      if (!db || !uid || !navigator.onLine) return;
       const syncStatus = document.getElementById("cloudSyncStatus");
+      if (syncStatus) syncStatus.textContent = "🔄 ڪلائوڊ ڏانهن محفوظ ٿي رهيو آهي...";
       try {
-        const payload = {
-          email: user.email,
-          updatedAt: new Date().toISOString()
-        };
-        SYNC_KEYS.forEach(key => {
-          payload[key] = localStorage.getItem(key) || "[]";
+        const payload = { updatedAt: new Date().toISOString(), appVersion: APP_VERSION };
+        SYNC_KEYS.forEach((k) => {
+          const val = localStorage.getItem(k);
+          if (val !== null) payload[k] = val;
         });
-        await setDoc(doc(db, "farmers", user.uid), payload, { merge: true });
-        if (syncStatus) syncStatus.textContent = "✅ آن لائن محفوظ ٿي ويو (" + new Date().toLocaleTimeString() + ")";
+        const ref = doc(db, "users", uid, "farmData", "backup");
+        await setDoc(ref, payload, { merge: true });
+        if (syncStatus) syncStatus.textContent = "✅ آن لائن محفوظ ٿي ويو (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")";
       } catch (err) {
-        console.warn("Cloud push error:", err);
+        if (syncStatus) syncStatus.textContent = "⚠️ ڪلائوڊ سنڪ نه ٿي سگهيو (مقامي ڊيٽا محفوظ آهي)";
       }
     }
 
     window.syncLocalToFirebase = function () {
-      if (!currentUser || !navigator.onLine) return;
+      if (!currentUser) return;
       clearTimeout(syncTimeout);
       syncTimeout = setTimeout(() => {
-        pushToCloud(currentUser);
+        pushLocalToCloud(currentUser.uid);
       }, 1000);
     };
 
     window.manualCloudSync = async function () {
       if (!currentUser) return openAuthModal();
-      if (!navigator.onLine) return alert("انٽرنيٽ بند آهي. آن لائن ٿيڻ تي پاڻمرادو سنڪ ٿي ويندو.");
-      await pullFromCloud(currentUser);
-      alert("✅ توهان جو سمورو ريڪارڊ ڪلائوڊ سان سنڪ ٿي ويو!");
+      await pushLocalToCloud(currentUser.uid);
+      alert("✅ توهان جو سمورو ريڪارڊ آن لائن ڪلائوڊ ۾ محفوظ ٿي ويو!");
     };
 
     window.handleEmailLogin = async function () {
       const email = (document.getElementById("authEmailInput")?.value || "").trim();
       const pass = document.getElementById("authPasswordInput")?.value || "";
       if (!email || !pass) return showAuthError("مهرباني ڪري اي ميل ۽ پاسورڊ ٻئي لکو.");
-      if (!auth) return showAuthError("آن لائن سروس لوڊ نه ٿي سگهي.");
+      const btn = document.getElementById("btnDoLogin");
+      if (btn) btn.disabled = true;
       try {
         await signInWithEmailAndPassword(auth, email, pass);
         closeAuthModal();
-        alert("✅ ڪاميابي سان لاگ ان ٿي ويا! توهان جو ريڪارڊ هاڻي ڪلائوڊ سان جڙيل آهي.");
-      } catch (err) {
-        showAuthError("لاگ ان ناڪام: " + (err.message || "اي ميل يا پاسورڊ چيڪ ڪريو."));
+      } catch (e) {
+        showAuthError("لاگ ان ناڪام: اي ميل يا پاسورڊ غلط آهي، يا نئون اڪائونٽ ٺاهيو.");
+      } finally {
+        if (btn) btn.disabled = false;
       }
     };
 
@@ -3404,13 +3586,17 @@
       const email = (document.getElementById("authEmailInput")?.value || "").trim();
       const pass = document.getElementById("authPasswordInput")?.value || "";
       if (!email || pass.length < 6) return showAuthError("صحيح اي ميل لکو ۽ پاسورڊ گهٽ ۾ گهٽ 6 اکرن جو رکو.");
-      if (!auth) return showAuthError("آن لائن سروس لوڊ نه ٿي سگهي.");
+      const btn = document.getElementById("btnDoSignup");
+      if (btn) btn.disabled = true;
       try {
-        await createUserWithEmailAndPassword(auth, email, pass);
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await pushLocalToCloud(cred.user.uid);
         closeAuthModal();
-        alert("🎉 نئون اڪائونٽ ٺهي ويو! توهان جو سمورو ريڪارڊ هاڻي آن لائن محفوظ رهندو.");
-      } catch (err) {
-        showAuthError("اڪائونٽ ٺاهڻ ۾ مسئلو: " + (err.message || "ٻيهر ڪوشش ڪريو."));
+        alert("🎉 مبارڪون! توهان جو نئون اڪائونٽ ٺهي ويو ۽ ريڪارڊ محفوظ ٿي ويو.");
+      } catch (e) {
+        showAuthError("اڪائونٽ ٺاهڻ ۾ مسئلو: " + (e.message || "ٻيهر ڪوشش ڪريو"));
+      } finally {
+        if (btn) btn.disabled = false;
       }
     };
 
@@ -3419,18 +3605,17 @@
       if (!email) return showAuthError("پهرين مٿي پنهنجو اي ميل ايڊريس لکو.");
       try {
         await sendPasswordResetEmail(auth, email);
-        alert("📩 پاسورڊ تبديل ڪرڻ جي لنڪ توهان جي اي ميل تي موڪلي وئي آهي!");
-      } catch (err) {
-        showAuthError("اي ميل موڪلڻ ۾ مسئلو: " + err.message);
+        alert("📩 پاسورڊ ري سيٽ لنڪ توهان جي اي ميل تي موڪليو ويو آهي!");
+      } catch (e) {
+        showAuthError("اي ميل موڪلڻ ۾ مسئلو: " + (e.message || "صحيح اي ميل لکو"));
       }
     };
 
     window.logoutCloudUser = async function () {
-      if (!auth) return;
-      if (confirm("ڇا توهان اڪائونٽ مان لاگ آئوٽ ٿيڻ چاهيو ٿا؟ (موبائيل تي محفوظ ڊيٽا محفوظ رهندو)")) {
+      if (!confirm("ڇا توهان اڪائونٽ مان لاگ آئوٽ ٿيڻ چاهيو ٿا؟ (موبائيل وارو ڊيٽا محفوظ رهندو)")) return;
+      try {
         await signOut(auth);
-        alert("توهان لاگ آئوٽ ٿي ويا آهيو.");
-      }
+      } catch (e) {}
     };
 
     if (auth) {
@@ -3438,7 +3623,7 @@
         currentUser = user;
         updateCloudUI(user);
         if (user) {
-          await pullFromCloud(user);
+          await pullCloudToLocal(user.uid);
         }
       });
     }
