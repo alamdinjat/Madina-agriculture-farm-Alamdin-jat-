@@ -490,6 +490,19 @@
         <button type="button" class="side-tool" onclick="zoomStep(-1)"><span>➖</span><span>زوم -</span></button>
       </div>
 
+      <div id="quickDehBar" class="hidden" style="position:fixed;bottom:146px;left:10px;right:10px;z-index:1001;background:rgba(15,23,42,0.92);border:1px solid #38bdf8;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;direction:rtl">
+        <span style="color:#fef08a;font-size:11px;font-weight:800">🗺️ ديهه نقشو:</span>
+        <input type="range" min="10" max="100" value="65" style="flex:1;min-width:65px;margin:0;accent-color:#38bdf8" oninput="document.getElementById('dehOpacity').value=this.value;setDehOpacity(this.value)" title="شفافيت">
+        <button type="button" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:11px;font-weight:800" onclick="rotateDehOverlay(-2)">↶</button>
+        <button type="button" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:11px;font-weight:800" onclick="rotateDehOverlay(2)">↷</button>
+        <button type="button" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:11px;font-weight:800" onclick="scaleDehOverlay(Math.max(0.1, Number(document.getElementById('dehScale').value) - 0.1))">➖</button>
+        <button type="button" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:11px;font-weight:800" onclick="scaleDehOverlay(Math.min(5, Number(document.getElementById('dehScale').value) + 0.1))">➕</button>
+        <button type="button" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 6px;font-size:11px" onclick="nudgeDehOverlay(0,-1)">◀</button>
+        <button type="button" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 6px;font-size:11px" onclick="nudgeDehOverlay(1,0)">▲</button>
+        <button type="button" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 6px;font-size:11px" onclick="nudgeDehOverlay(-1,0)">▼</button>
+        <button type="button" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 6px;font-size:11px" onclick="nudgeDehOverlay(0,1)">▶</button>
+      </div>
+
       <div class="gis-bottom-hud">
         <div class="gis-coords-strip" id="activeCoordText">Lat: 24.312300 | Lon: 68.168400 | Azimuth: --° | Angle: --°</div>
         <div class="gis-bottom-row">
@@ -536,21 +549,33 @@
           </div>
 
           <div class="panel" style="margin-top:10px">
-            <label>🗺️ ديهه جو نقشو / اوتارو مٿان رکڻ</label>
+            <label>🗺️ ديهه جو نقشو / اوتارو مٿان رکڻ (فوري + 3 پوائنٽ)</label>
             <input type="file" id="dehImage" accept="image/*" onchange="loadDehImage(event)" />
-            <div class="muted">نقشو بيهارڻ لاءِ 3 پوائنٽ چونڊيو: 1) مٿيون کاٻو (TL)، 2) مٿيون ساڄو (TR)، 3) هيٺيون کاٻو (BL).</div>
+            <div class="muted">تصوير چونڊڻ شرط سڌو نقشي جي وچ تي اچي ويندي! هيٺين بٽڻن سان زوم، گهمايو يا 3 پوائنٽ سان فٽ ڪريو.</div>
             <div class="row" style="margin-top:6px">
-              <button type="button" class="secondary" onclick="startGeoCalibrate()">3 پوائنٽ مقرر ڪريو</button>
-              <button type="button" class="danger" onclick="clearDehOverlay()">نقشو هٽايو</button>
+              <button type="button" class="primary" onclick="placeDehAtCenter()">📍 وچ تي رکو</button>
+              <button type="button" class="secondary" onclick="startGeoCalibrate()">🎯 3 پوائنٽ فٽ</button>
+              <button type="button" class="danger" onclick="clearDehOverlay()">✕ هٽايو</button>
             </div>
-            <label style="margin-top:8px">شفافيت: <span id="opacityLabel">65%</span></label>
+            <label style="margin-top:8px">سائيز / زوم (Scale): <span id="dehScaleLabel">1.00x</span></label>
+            <input id="dehScale" type="range" min="0.1" max="5.0" step="0.05" value="1.0" oninput="scaleDehOverlay(this.value)" />
+            <label>شفافيت (Opacity): <span id="opacityLabel">65%</span></label>
             <input id="dehOpacity" type="range" min="0" max="100" value="65" oninput="setDehOpacity(this.value)" />
-            <label>روشني: <span id="brightnessLabel">100%</span></label>
+            <label>روشني (Brightness): <span id="brightnessLabel">100%</span></label>
             <input id="dehBrightness" type="range" min="30" max="180" value="100" oninput="setDehBrightness(this.value)" />
             <div class="row">
-              <button type="button" class="secondary" onclick="rotateDehOverlay(-5)">↶ 5° کاٻي</button>
-              <button type="button" class="secondary" onclick="rotateDehOverlay(5)">5° ساڄي ↷</button>
+              <button type="button" class="secondary" onclick="rotateDehOverlay(-2)">↶ 2° کاٻي</button>
+              <button type="button" class="secondary" onclick="rotateDehOverlay(2)">2° ساڄي ↷</button>
               <button type="button" class="secondary" onclick="resetDehRotation()">اصل رخ</button>
+            </div>
+            <div style="margin-top:8px;text-align:center">
+              <div class="muted" style="margin-bottom:4px">نقشي کي ٿورو چوريو (Move):</div>
+              <div class="row" style="max-width:260px;margin:auto;gap:4px">
+                <button type="button" class="secondary" style="min-height:36px;padding:4px" onclick="nudgeDehOverlay(0,-1)">◀</button>
+                <button type="button" class="secondary" style="min-height:36px;padding:4px" onclick="nudgeDehOverlay(1,0)">▲</button>
+                <button type="button" class="secondary" style="min-height:36px;padding:4px" onclick="nudgeDehOverlay(-1,0)">▼</button>
+                <button type="button" class="secondary" style="min-height:36px;padding:4px" onclick="nudgeDehOverlay(0,1)">▶</button>
+              </div>
             </div>
             <div id="overlayStatus" class="muted" style="margin-top:6px">اڃا ديهه جو نقشو شامل ناهي.</div>
           </div>
@@ -2755,28 +2780,98 @@
       applyRotation();
     }
 
+    let dehAspectRatio = 1.0, dehCurrentScale = 1.0;
+
+    function updateQuickDehBar(){
+      const bar = document.getElementById("quickDehBar");
+      if(bar) bar.classList.toggle("hidden", !dehOverlay);
+    }
+
+    function applyDehOverlayFromBase(){
+      if(!dehUrl || geoBaseClicks.length !== 3) return;
+      initMap();
+      if(!map || !L.imageOverlay || !L.imageOverlay.rotated) return;
+      const lat0 = geoBaseClicks.reduce((s, p) => s + p.lat, 0) / 3;
+      const lon0 = geoBaseClicks.reduce((s, p) => s + p.lng, 0) / 3;
+      const cs = Math.cos(lat0 * Math.PI / 180);
+      const a = overlayRotation * Math.PI / 180;
+      const sc = dehCurrentScale || 1.0;
+      geoClicks = geoBaseClicks.map(p => {
+        const x = (p.lng - lon0) * cs * sc;
+        const y = (p.lat - lat0) * sc;
+        const xx = x * Math.cos(a) - y * Math.sin(a);
+        const yy = x * Math.sin(a) + y * Math.cos(a);
+        return L.latLng(lat0 + yy, lon0 + xx / cs);
+      });
+      if(dehOverlay && map) map.removeLayer(dehOverlay);
+      dehOverlay = L.imageOverlay.rotated(dehUrl, geoClicks[0], geoClicks[1], geoClicks[2], {
+        opacity: Number(document.getElementById("dehOpacity").value) / 100,
+        interactive: false
+      }).addTo(map);
+      setDehBrightness(document.getElementById("dehBrightness").value);
+      updateQuickDehBar();
+    }
+
+    function placeDehAtCenter(){
+      if(!dehUrl) return alert("پهريان ديهه جو نقشو تصوير طور چونڊيو.");
+      initMap();
+      const c = map ? map.getCenter() : L.latLng(offCenter[0], offCenter[1]);
+      const halfLat = 0.0028;
+      const halfLng = (halfLat * (dehAspectRatio || 1.0)) / Math.max(0.2, Math.cos(c.lat * Math.PI / 180));
+      geoBaseClicks = [
+        L.latLng(c.lat + halfLat, c.lng - halfLng),
+        L.latLng(c.lat + halfLat, c.lng + halfLng),
+        L.latLng(c.lat - halfLat, c.lng - halfLng)
+      ];
+      overlayRotation = 0;
+      dehCurrentScale = 1.0;
+      const scEl = document.getElementById("dehScale");
+      const scLbl = document.getElementById("dehScaleLabel");
+      if(scEl) scEl.value = "1.0";
+      if(scLbl) scLbl.textContent = "1.00x";
+      mapActionMode = "measure";
+      renderCalMarkers();
+      applyDehOverlayFromBase();
+      document.getElementById("overlayStatus").textContent = "ديهه جو نقشو سڌو نقشي مٿان بيهي ويو! هيٺين بٽڻن سان زوم، گهمايو ۽ چوريو.";
+    }
+
     function loadDehImage(ev){
       const f = ev.target.files && ev.target.files[0];
       if(!f) return;
       if(!f.type.startsWith("image/")) return alert("مهرباني ڪري JPG يا PNG تصوير چونڊيو.");
       if(dehUrl) URL.revokeObjectURL(dehUrl);
       if(dehOverlay && map){ map.removeLayer(dehOverlay); dehOverlay = null; }
-      geoClicks = []; geoBaseClicks = []; overlayRotation = 0;
+      geoClicks = []; geoBaseClicks = []; overlayRotation = 0; dehCurrentScale = 1.0;
       dehUrl = URL.createObjectURL(f);
-      document.getElementById("overlayStatus").textContent = "تصوير لوڊ ٿي وئي. هاڻي '3 پوائنٽ مقرر ڪريو' دٻايو.";
+      const probe = new Image();
+      probe.onload = () => {
+        dehAspectRatio = (probe.naturalWidth && probe.naturalHeight) ? (probe.naturalWidth / probe.naturalHeight) : 1.0;
+        placeDehAtCenter();
+        closeLandDrawer();
+      };
+      probe.onerror = () => {
+        dehAspectRatio = 1.0;
+        placeDehAtCenter();
+        closeLandDrawer();
+      };
+      probe.src = dehUrl;
     }
+
     function startGeoCalibrate(){
       if(!dehUrl) return alert("پهريان ديهه جو نقشو تصوير طور چونڊيو.");
       initMap();
       if(dehOverlay && map){ map.removeLayer(dehOverlay); dehOverlay = null; }
+      updateQuickDehBar();
       geoClicks = [];
       geoBaseClicks = [];
       overlayRotation = 0;
+      dehCurrentScale = 1.0;
       mapActionMode = "calibrate";
       renderCalMarkers();
       closeLandDrawer();
       alert("نقشي تي ٽي پوائنٽ ٽيپ ڪريو: 1) مٿيون کاٻو (TL)، 2) مٿيون ساڄو (TR)، 3) هيٺيون کاٻو (BL).");
     }
+
     function addGeoPoint(ll){
       if(!map) return alert("اوورلي نقشي لاءِ انٽرنيٽ / نقشو لوڊ هجڻ ضروري آهي.");
       geoClicks.push(L.latLng(ll.lat, ll.lng));
@@ -2786,7 +2881,6 @@
         document.getElementById("overlayStatus").textContent = `پوائنٽ ${geoClicks.length} محفوظ. هاڻي ${nextNames[geoClicks.length - 1] || "اڳيون پوائنٽ"} چونڊيو.`;
         return;
       }
-      if(dehOverlay && map) map.removeLayer(dehOverlay);
       if(!L.imageOverlay || !L.imageOverlay.rotated){
         mapActionMode = "measure";
         renderCalMarkers();
@@ -2795,17 +2889,32 @@
       }
       geoBaseClicks = geoClicks.map(p => L.latLng(p.lat, p.lng));
       overlayRotation = 0;
-      dehOverlay = L.imageOverlay.rotated(dehUrl, geoClicks[0], geoClicks[1], geoClicks[2], {
-        opacity: Number(document.getElementById("dehOpacity").value) / 100,
-        interactive: false
-      }).addTo(map);
-      setDehBrightness(document.getElementById("dehBrightness").value);
+      dehCurrentScale = 1.0;
       mapActionMode = "measure";
       renderCalMarkers();
-      const msg = "ديهه جو نقشو نقشي مٿان بيهاريو ويو! شفافيت يا رخ ٺيڪ ڪرڻ لاءِ 'تفصيل' (📋) کوليو.";
+      applyDehOverlayFromBase();
+      const msg = "ديهه جو نقشو 3 پوائنٽن سان بيهاريو ويو!";
       document.getElementById("overlayStatus").textContent = msg;
       alert(msg);
     }
+
+    function scaleDehOverlay(v){
+      if(!dehOverlay || geoBaseClicks.length !== 3) return;
+      dehCurrentScale = Math.max(0.1, Math.min(5.0, Number(v) || 1.0));
+      const scEl = document.getElementById("dehScale");
+      const scLbl = document.getElementById("dehScaleLabel");
+      if(scEl) scEl.value = String(dehCurrentScale);
+      if(scLbl) scLbl.textContent = dehCurrentScale.toFixed(2) + "x";
+      applyDehOverlayFromBase();
+    }
+
+    function nudgeDehOverlay(dLat, dLng){
+      if(!dehOverlay || geoBaseClicks.length !== 3) return;
+      const step = 0.00012;
+      geoBaseClicks = geoBaseClicks.map(p => L.latLng(p.lat + dLat * step, p.lng + dLng * step));
+      applyDehOverlayFromBase();
+    }
+
     function setDehOpacity(v){
       document.getElementById("opacityLabel").textContent = v + "%";
       if(dehOverlay) dehOverlay.setOpacity(Number(v) / 100);
@@ -2816,38 +2925,28 @@
         dehOverlay.getElement().style.filter = "brightness(" + (Number(v) / 100) + ")";
       }
     }
-    function rotatedGeoPoints(deg){
-      if(geoBaseClicks.length !== 3) return null;
-      const lat0 = geoBaseClicks.reduce((s, p) => s + p.lat, 0) / 3;
-      const lon0 = geoBaseClicks.reduce((s, p) => s + p.lng, 0) / 3;
-      const cs = Math.cos(lat0 * Math.PI / 180);
-      const a = deg * Math.PI / 180;
-      return geoBaseClicks.map(p => {
-        const x = (p.lng - lon0) * cs, y = p.lat - lat0;
-        const xx = x * Math.cos(a) - y * Math.sin(a);
-        const yy = x * Math.sin(a) + y * Math.cos(a);
-        return L.latLng(lat0 + yy, lon0 + xx / cs);
-      });
-    }
     function rotateDehOverlay(delta){
-      if(!dehOverlay || geoBaseClicks.length !== 3) return alert("پهريان ديهه جو نقشو 3 پوائنٽن سان سيٽ ڪريو.");
+      if(!dehOverlay || geoBaseClicks.length !== 3) return alert("پهريان ديهه جو نقشو لوڊ ڪريو.");
       overlayRotation = (overlayRotation + delta) % 360;
-      geoClicks = rotatedGeoPoints(overlayRotation);
-      dehOverlay.reposition(geoClicks[0], geoClicks[1], geoClicks[2]);
-      setDehBrightness(document.getElementById("dehBrightness").value);
+      applyDehOverlayFromBase();
       document.getElementById("overlayStatus").textContent = `نقشو ${overlayRotation}° گھمايو ويو. KMZ ۾ به ساڳيو رخ ايندو.`;
     }
     function resetDehRotation(){
       if(!dehOverlay || geoBaseClicks.length !== 3) return;
       overlayRotation = 0;
-      geoClicks = geoBaseClicks.map(p => L.latLng(p.lat, p.lng));
-      dehOverlay.reposition(geoClicks[0], geoClicks[1], geoClicks[2]);
-      document.getElementById("overlayStatus").textContent = "نقشي جو اصل رخ بحال ٿيو.";
+      dehCurrentScale = 1.0;
+      const scEl = document.getElementById("dehScale");
+      const scLbl = document.getElementById("dehScaleLabel");
+      if(scEl) scEl.value = "1.0";
+      if(scLbl) scLbl.textContent = "1.00x";
+      applyDehOverlayFromBase();
+      document.getElementById("overlayStatus").textContent = "نقشي جو اصل رخ ۽ سائيز بحال ٿي وئي.";
     }
     function clearDehOverlay(){
       if(dehOverlay && map) map.removeLayer(dehOverlay);
       if(dehUrl) URL.revokeObjectURL(dehUrl);
-      dehOverlay = null; geoClicks = []; geoBaseClicks = []; overlayRotation = 0; dehUrl = null;
+      dehOverlay = null; geoClicks = []; geoBaseClicks = []; overlayRotation = 0; dehCurrentScale = 1.0; dehUrl = null;
+      updateQuickDehBar();
       const inp = document.getElementById("dehImage"); if(inp) inp.value = "";
       mapActionMode = "measure";
       renderCalMarkers();
