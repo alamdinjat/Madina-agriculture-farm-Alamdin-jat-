@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="sd" dir="rtl">
-<head
+<head>
+  <meta charset="utf-8" />
   <meta name="google-site-verification" content="NXq91AzLTarNxF4Z6MfnmM6U2ylvC9rIkWrqgw1c9kg" />
 
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -3912,13 +3913,14 @@
       const email = (document.getElementById("authEmailInput")?.value || "").trim();
       const pass = document.getElementById("authPasswordInput")?.value || "";
       if (!email || !pass) return showAuthError("مهرباني ڪري اي ميل ۽ پاسورڊ ٻئي لکو.");
+      if (!auth) return showAuthError("لاگ ان سروس لوڊ نه ٿي آهي. مهرباني ڪري انٽرنيٽ چيڪ ڪريو.");
       const btn = document.getElementById("btnDoLogin");
       if (btn) btn.disabled = true;
       try {
         await signInWithEmailAndPassword(auth, email, pass);
         closeAuthModal();
       } catch (e) {
-        showAuthError("لاگ ان ناڪام: اي ميل يا پاسورڊ غلط آهي، يا نئون اڪائونٽ ٺاهيو.");
+        showAuthError("لاگ ان ناڪام: " + (e.message || "اي ميل يا پاسورڊ غلط آهي، يا نئون اڪائونٽ ٺاهيو."));
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -3928,6 +3930,7 @@
       const email = (document.getElementById("authEmailInput")?.value || "").trim();
       const pass = document.getElementById("authPasswordInput")?.value || "";
       if (!email || pass.length < 6) return showAuthError("صحيح اي ميل لکو ۽ پاسورڊ گهٽ ۾ گهٽ 6 اکرن جو رکو.");
+      if (!auth) return showAuthError("لاگ ان سروس لوڊ نه ٿي آهي. مهرباني ڪري انٽرنيٽ چيڪ ڪريو.");
       const btn = document.getElementById("btnDoSignup");
       if (btn) btn.disabled = true;
       try {
@@ -3945,6 +3948,7 @@
     window.handlePasswordReset = async function () {
       const email = (document.getElementById("authEmailInput")?.value || "").trim();
       if (!email) return showAuthError("پهرين مٿي پنهنجو اي ميل ايڊريس لکو.");
+      if (!auth) return showAuthError("لاگ ان سروس لوڊ نه ٿي آهي. مهرباني ڪري انٽرنيٽ چيڪ ڪريو.");
       try {
         await sendPasswordResetEmail(auth, email);
         alert("📩 پاسورڊ ري سيٽ لنڪ توهان جي اي ميل تي موڪليو ويو آهي!");
