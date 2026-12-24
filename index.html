@@ -70,21 +70,21 @@
     /* Madina Eazy Area Fullscreen Section */
     section#eazyAreaSec:not(.hidden){position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#0d131a;color:#fff;z-index:3500;overflow:hidden;touch-action:none;direction:ltr;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
     .ea-top-hud{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(13,19,26,.96);border-bottom:1px solid #263241;padding:calc(34px + env(safe-area-inset-top)) 8px 6px;display:flex;flex-direction:column;gap:4px}
-    .ea-hud-row1{display:flex;align-items:center;justify-content:space-between;gap:4px}
-    .ea-back-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
-    .ea-survey-pill{background:#17222f;border:1px solid #38bdf8;border-radius:8px;padding:4px 7px;font-size:12px;font-weight:800;color:#38bdf8;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
-    .ea-arrow-live{background:#1c1917;border:1px solid #f59e0b;border-radius:8px;padding:4px 6px;font-size:10px;font-weight:700;color:#fbbf24;white-space:nowrap}
-    .ea-top-actions{display:flex;gap:4px;align-items:center}
-    .ea-save-top-btn{background:#10b981;color:#052e16;border:none;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
-    .ea-search-btn{background:#0284c7;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:800;cursor:pointer}
-    .ea-opt-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .ea-hud-row1{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;width:100%;max-width:100%}
+    .ea-back-btn{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+    .ea-survey-pill{background:#17222f;border:1px solid #38bdf8;border-radius:8px;padding:4px 7px;font-size:11px;font-weight:800;color:#38bdf8;display:flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap;flex-shrink:0;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+    .ea-arrow-live{background:#1c1917;border:1px solid #f59e0b;border-radius:8px;padding:3px 6px;font-size:10px;font-weight:700;color:#fbbf24;white-space:nowrap;flex-shrink:0}
+    .ea-top-actions{display:flex;gap:4px;align-items:center;flex-shrink:0;margin-left:auto}
+    .ea-save-top-btn{background:#10b981;color:#052e16;border:none;border-radius:8px;padding:5px 7px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0}
+    .ea-search-btn{background:#0284c7;color:#fff;border:none;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:800;cursor:pointer;flex-shrink:0;min-width:32px}
+    .ea-opt-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:1.5px solid #fef08a;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:3px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
     .ea-units-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
     .ea-unit-box{background:#151e29;border:1px solid #253344;border-radius:6px;padding:2px}
     .ea-unit-lbl{font-size:9px;color:#94a3b8}
     .ea-unit-val{font-size:12px;font-weight:800;color:#34d399}
     .ea-total-strip{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#111b27;border:1px solid #1e3a5f;border-radius:6px;padding:3px 8px;font-size:11px;color:#93c5fd;cursor:pointer;direction:rtl;text-align:right;overflow:hidden;white-space:nowrap}
     .ea-total-strip span:last-child{overflow:hidden;text-overflow:ellipsis}
-    .ea-compass-box{position:fixed;top:calc(132px + env(safe-area-inset-top));left:10px;z-index:26;width:54px;height:54px;border-radius:50%;background:rgba(13,19,26,.92);border:2px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .ea-compass-box{position:fixed;top:calc(152px + env(safe-area-inset-top));left:10px;z-index:26;width:54px;height:54px;border-radius:50%;background:rgba(13,19,26,.92);border:2px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;cursor:pointer}
     .ea-compass-dial{position:relative;width:46px;height:46px;border-radius:50%;transition:transform .1s ease-out}
     .ea-c-dir{position:absolute;font-size:8px;font-weight:900}
     .ea-c-n{top:1px;left:50%;transform:translateX(-50%);color:#ef4444}
@@ -92,7 +92,7 @@
     .ea-c-e{right:2px;top:50%;transform:translateY(-50%);color:#cbd5e1}
     .ea-c-w{left:2px;top:50%;transform:translateY(-50%);color:#cbd5e1}
     .ea-compass-needle{position:absolute;top:10px;left:21px;width:4px;height:26px;background:linear-gradient(to bottom,#ef4444 50%,#38bdf8 50%);border-radius:2px}
-    .ea-compass-deg{position:fixed;top:calc(188px + env(safe-area-inset-top));left:10px;z-index:26;width:54px;text-align:center;background:rgba(13,19,26,.9);border:1px solid #334155;border-radius:6px;font-size:9px;font-weight:800;color:#fbbf24;padding:1px 0}
+    .ea-compass-deg{position:fixed;top:calc(208px + env(safe-area-inset-top));left:10px;z-index:26;width:54px;text-align:center;background:rgba(13,19,26,.9);border:1px solid #334155;border-radius:6px;font-size:9px;font-weight:800;color:#fbbf24;padding:1px 0}
     .ea-search-overlay{display:none;position:fixed;top:calc(130px + env(safe-area-inset-top));left:10px;right:10px;z-index:45;background:#111827;border:1.5px solid #38bdf8;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.9);flex-direction:column;gap:8px}
     .ea-search-overlay.open{display:flex}
     .ea-search-row{display:flex;gap:6px}
@@ -293,7 +293,7 @@
           <div class="ea-top-actions">
             <button type="button" class="ea-save-top-btn" onclick="eaSaveCurrentMeasurement()" data-i18n="eaSaveBtn">📥 سيو</button>
             <button type="button" class="ea-search-btn" onclick="eaToggleSearchBar()">🔍</button>
-            <button type="button" class="ea-opt-btn" onclick="eaToggleMenu()">⚙️</button>
+            <button type="button" class="ea-opt-btn" onclick="eaToggleMenu()" title="Options / آپشن">⚙️ آپشن</button>
           </div>
         </div>
         <div class="ea-units-grid">
@@ -2035,8 +2035,40 @@
       if (eaTileCache.size > 400) eaTileCache.delete(eaTileCache.keys().next().value);
       const img = new Image(); img.crossOrigin = 'anonymous';
       const sub = (wrappedX + y) % 4;
-      img.src = style === 'sat' ? `https://mt${sub}.google.com/vt/lyrs=y&x=${wrappedX}&y=${y}&z=${z}` : `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`;
+      const tileUrl = style === 'sat'
+        ? `https://mt${sub}.google.com/vt/lyrs=y&x=${wrappedX}&y=${y}&z=${z}`
+        : `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`;
       img.onload = () => eaScheduleDraw();
+      const loadFromCache = async () => {
+        if (!('caches' in window)) return false;
+        try {
+          const cache = await caches.open('madina-satellite-offline-v1');
+          const match = await cache.match(tileUrl);
+          if (match) {
+            const blob = await match.blob();
+            img.src = URL.createObjectURL(blob);
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      };
+      img.onerror = () => { loadFromCache(); };
+      if (!navigator.onLine) {
+        loadFromCache().then(hit => { if (!hit) img.src = tileUrl; });
+      } else {
+        img.src = tileUrl;
+        if ('caches' in window) {
+          caches.open('madina-satellite-offline-v1').then(cache => {
+            cache.match(tileUrl).then(m => {
+              if (!m) {
+                fetch(tileUrl, { mode: 'cors' }).then(r => {
+                  if (r && r.ok) cache.put(tileUrl, r.clone());
+                }).catch(() => {});
+              }
+            }).catch(() => {});
+          }).catch(() => {});
+        }
+      }
       eaTileCache.set(key, img);
       return img;
     }
@@ -2165,12 +2197,54 @@
       } else if (activePts.length > 0 && !eaCutMode) {
         const lastRaw = activePts[activePts.length - 1], lastSc = eaAppMode === 'map' ? eaLatLngToScreen(lastRaw.lat, lastRaw.lng) : eaWorldToScreen(lastRaw.x, lastRaw.y);
         const liveFt = eaAppMode === 'map' ? eaGeoDistFt(lastRaw, { lat: eaMapLat, lng: eaMapLng }) : eaUtaroDistFt(lastRaw, eaScreenToWorld(cx, cy));
-        eaCtx.beginPath(); eaCtx.moveTo(lastSc.x, lastSc.y); eaCtx.lineTo(cx, cy); eaCtx.strokeStyle = '#fbbf24'; eaCtx.setLineDash([7, 4]); eaCtx.lineWidth = 2.5; eaCtx.stroke(); eaCtx.setLineDash([]);
-        const midX = (lastSc.x + cx) / 2, midY = (lastSc.y + cy) / 2, badgeTxt = `${liveFt.toFixed(1)} ft`;
-        eaCtx.font = '900 13px sans-serif'; const bw = eaCtx.measureText(badgeTxt).width + 14;
-        eaCtx.fillStyle = '#f59e0b'; eaCtx.fillRect(midX - bw / 2, midY - 11, bw, 22);
-        eaCtx.strokeStyle = '#000'; eaCtx.lineWidth = 1.5; eaCtx.strokeRect(midX - bw / 2, midY - 11, bw, 22);
-        eaCtx.fillStyle = '#000'; eaCtx.textAlign = 'center'; eaCtx.textBaseline = 'middle'; eaCtx.fillText(badgeTxt, midX, midY);
+        const dx = cx - lastSc.x, dy = cy - lastSc.y, len = Math.hypot(dx, dy);
+        const liveDeg = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+        const liveCard = eaGetCardinal(liveDeg);
+
+        // Dashed compass arrow line
+        eaCtx.beginPath(); eaCtx.moveTo(lastSc.x, lastSc.y); eaCtx.lineTo(cx, cy);
+        eaCtx.strokeStyle = '#fbbf24'; eaCtx.setLineDash([7, 4]); eaCtx.lineWidth = 2.8; eaCtx.stroke(); eaCtx.setLineDash([]);
+
+        // Arrow head pointing toward crosshair
+        if (len > 18) {
+          const ux = dx / len, uy = dy / len, ah = 12;
+          eaCtx.beginPath();
+          eaCtx.moveTo(cx, cy);
+          eaCtx.lineTo(cx - ux * ah - uy * 6, cy - uy * ah + ux * 6);
+          eaCtx.lineTo(cx - ux * ah + uy * 6, cy - uy * ah - ux * 6);
+          eaCtx.closePath();
+          eaCtx.fillStyle = '#fbbf24'; eaCtx.fill();
+          eaCtx.strokeStyle = '#000'; eaCtx.lineWidth = 1.2; eaCtx.stroke();
+        }
+
+        // Perpendicular offset for opposite sides of the arrow line
+        const midX = (lastSc.x + cx) / 2, midY = (lastSc.y + cy) / 2;
+        const nx = len > 4 ? -dy / len : 0, ny = len > 4 ? dx / len : -1;
+        const offsetDist = 26;
+
+        // Side 1: Feet badge
+        const ftX = midX + nx * offsetDist, ftY = midY + ny * offsetDist;
+        const ftTxt = `${liveFt.toFixed(1)} ft`;
+        eaCtx.font = '900 12px sans-serif';
+        const fw = eaCtx.measureText(ftTxt).width + 14;
+        eaCtx.fillStyle = '#f59e0b';
+        eaCtx.fillRect(ftX - fw / 2, ftY - 11, fw, 22);
+        eaCtx.strokeStyle = '#000'; eaCtx.lineWidth = 1.5;
+        eaCtx.strokeRect(ftX - fw / 2, ftY - 11, fw, 22);
+        eaCtx.fillStyle = '#000'; eaCtx.textAlign = 'center'; eaCtx.textBaseline = 'middle';
+        eaCtx.fillText(ftTxt, ftX, ftY);
+
+        // Side 2: Compass Degree badge (opposite side)
+        const degX = midX - nx * offsetDist, degY = midY - ny * offsetDist;
+        const degTxt = `🧭 ${Math.round(liveDeg)}° ${liveCard}`;
+        eaCtx.font = '900 12px sans-serif';
+        const dw = eaCtx.measureText(degTxt).width + 14;
+        eaCtx.fillStyle = '#0284c7';
+        eaCtx.fillRect(degX - dw / 2, degY - 11, dw, 22);
+        eaCtx.strokeStyle = '#fff'; eaCtx.lineWidth = 1.5;
+        eaCtx.strokeRect(degX - dw / 2, degY - 11, dw, 22);
+        eaCtx.fillStyle = '#fff'; eaCtx.textAlign = 'center'; eaCtx.textBaseline = 'middle';
+        eaCtx.fillText(degTxt, degX, degY);
       }
       eaUpdateHUD();
     }
@@ -2433,10 +2507,36 @@
       const coordMatch = q.match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);
       if (coordMatch) {
         eaSwitchMode('map'); eaMapLat = parseFloat(coordMatch[1]); eaMapLng = parseFloat(coordMatch[2]); eaMapZoom = 17;
+        saveOfflineLocation(`${eaMapLat.toFixed(4)}, ${eaMapLng.toFixed(4)}`, eaMapLat, eaMapLng, 17);
         eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast(`لوڪيشن تي پهچي ويا: ${eaMapLat.toFixed(4)}, ${eaMapLng.toFixed(4)}`);
         return;
       }
-      list.innerHTML = '<div class="ea-sr-item">⏳ ڳولا جاري آهي...</div>';
+      const ql = q.toLowerCase();
+      const offlineMatches = readOfflineLocations().filter(p => p.name.toLowerCase().includes(ql));
+      const sindhMatches = EA_SINDH_PLACES.filter(p => p.name.toLowerCase().includes(ql));
+      list.innerHTML = '';
+      const appendLocalMatches = () => {
+        offlineMatches.forEach(place => {
+          const div = document.createElement('div'); div.className = 'ea-sr-item'; div.style.borderColor = '#10b981';
+          div.textContent = '💾 [آف لائن] ' + place.name;
+          div.onclick = () => { eaSwitchMode('map'); eaMapLat = place.lat; eaMapLng = place.lng; eaMapZoom = place.zoom || 16; eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast('آف لائن محفوظ لوڪيشن کلي وئي!'); };
+          list.appendChild(div);
+        });
+        sindhMatches.forEach(place => {
+          const div = document.createElement('div'); div.className = 'ea-sr-item'; div.textContent = '📍 ' + place.name;
+          div.onclick = () => { eaSwitchMode('map'); eaMapLat = place.lat; eaMapLng = place.lng; eaMapZoom = 16; eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast('نقشو چونڊيل جاءِ تي پهچي ويو!'); };
+          list.appendChild(div);
+        });
+      };
+      appendLocalMatches();
+      if (!navigator.onLine) {
+        if (!offlineMatches.length && !sindhMatches.length) {
+          list.innerHTML = '<div class="ea-sr-item">⚠️ آف لائن لسٽ ۾ هي جاءِ نه ملي. انٽرنيٽ آن ڪريو يا ڪوآرڊينيٽس لکو (مثال: 24.3139, 68.1702).</div>';
+        }
+        return;
+      }
+      const loadingDiv = document.createElement('div'); loadingDiv.className = 'ea-sr-item'; loadingDiv.textContent = '⏳ آن لائن ڳولا جاري آهي...';
+      list.appendChild(loadingDiv);
       try {
         const queries = [q, q + ' Sindh Pakistan'];
         let found = [];
@@ -2445,18 +2545,21 @@
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) { found = data; break; }
         }
-        list.innerHTML = '';
+        loadingDiv.remove();
         if (found.length > 0) {
           found.forEach(item => {
             const div = document.createElement('div'); div.className = 'ea-sr-item'; div.textContent = '🌍 ' + item.display_name;
             div.onclick = () => { eaSwitchMode('map'); eaMapLat = parseFloat(item.lat); eaMapLng = parseFloat(item.lon); eaMapZoom = 16; saveOfflineLocation(item.display_name.split(',')[0], eaMapLat, eaMapLng, 16); eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast('لوڪيشن ملي وئي ۽ آف لائن لسٽ ۾ محفوظ ٿي!'); };
             list.appendChild(div);
           });
-        } else {
+        } else if (!offlineMatches.length && !sindhMatches.length) {
           list.innerHTML = '<div class="ea-sr-item">⚠️ هي جاءِ نه ملي — مهرباني ڪري شهر/تعلقي جو نالو يا Google Maps جا ڪوآرڊينيٽس لکو.</div>';
         }
       } catch (e) {
-        list.innerHTML = '<div class="ea-sr-item">⚠️ انٽرنيٽ رابطي ۾ مسئلو آهي.</div>';
+        loadingDiv.remove();
+        if (!offlineMatches.length && !sindhMatches.length) {
+          list.innerHTML = '<div class="ea-sr-item">⚠️ انٽرنيٽ رابطي ۾ مسئلو آهي — آف لائن لسٽ يا ڪوآرڊينيٽس استعمال ڪريو.</div>';
+        }
       }
     }
     function eaManualPinBlueDot() {
@@ -2473,7 +2576,17 @@
         document.getElementById('eaGpsBtn').classList.add('gps-on');
         if (centerMap) { eaSwitchMode('map'); eaMapLat = eaUserGps.lat; eaMapLng = eaUserGps.lng; eaMapZoom = 17; centerMap = false; eaSaveData(); eaShowToast('📍 توهان جي لائيو لوڪيشن آن ٿي وئي!'); }
         eaScheduleDraw();
-      }, () => { if (centerMap) eaShowToast('موبائيل جي Location آن ڪريو، يا آپشن مان "هتي نيرو نقطو رکو" چونڊيو'); },
+      }, () => {
+        if (centerMap) {
+          if (eaUserGps && typeof eaUserGps.lat === 'number') {
+            eaSwitchMode('map'); eaMapLat = eaUserGps.lat; eaMapLng = eaUserGps.lng; eaMapZoom = 17;
+            eaScheduleDraw();
+            eaShowToast('📍 آخري محفوظ لوڪيشن (Offline GPS) کلي وئي!');
+          } else {
+            eaShowToast('موبائيل جي Location آن ڪريو، يا آپشن مان "هتي نيرو نقطو رکو" چونڊيو');
+          }
+        }
+      },
       { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 });
     }
     function eaSwitchMode(mode) {
