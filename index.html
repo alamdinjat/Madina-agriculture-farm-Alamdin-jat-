@@ -182,7 +182,7 @@
 <body>
   <header>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-      <div class="brand"><span data-i18n="appName">🌱 مدينه زرعي فارم</span> <span id="netStatusBadge" class="net-badge net-on" data-i18n="online">آن لائن</span> <span class="ver-badge">v6.0</span></div>
+      <div class="brand"><span data-i18n="appName">🌱 مدينه زرعي فارم</span> <span id="netStatusBadge" class="net-badge net-on" data-i18n="online">آن لائن</span> <span class="ver-badge">v6.1</span></div>
       <div style="display:flex;align-items:center;gap:6px">
         <select id="appLangSelect" class="lang-select-hdr" onchange="changeAppLanguage(this.value)" aria-label="Language">
           <option value="sd">🌐 سنڌي</option>
@@ -262,10 +262,10 @@
           <strong data-i18n="tileWeather">موسم</strong>
           <small data-i18n="tileWeatherSub">آٽو لوڪيشن، برسات ۽ ريڊار</small>
         </button>
-        <button type="button" class="tile" onclick="show('water')">
-          <span class="ico">💧</span>
-          <strong data-i18n="tileWater">پاڻي جو وارو</strong>
-          <small data-i18n="tileWaterSub">شاخ/واهه ۽ شيڊول</small>
+        <button type="button" class="tile" onclick="show('hari')">
+          <span class="ico">🌾</span>
+          <strong data-i18n="tileHari">هاري جو کاتو</strong>
+          <small data-i18n="tileHariSub">هاري جي کڻت ۽ واپسي جو حساب</small>
         </button>
         <button type="button" class="tile" style="grid-column:span 2" onclick="show('calc')">
           <span class="ico">🧮</span>
@@ -380,6 +380,9 @@
             </div>
             <div class="ea-m-row">
               <button type="button" class="ea-m-btn" onclick="eaToggleMenu();eaManualPinBlueDot()">📍 هتي نيرو نقطو رکو</button>
+              <button type="button" class="ea-m-btn primary" onclick="eaSaveAreaForOffline()">💾 آف لائن نقشو سيو</button>
+            </div>
+            <div class="ea-m-row">
               <button type="button" class="ea-m-btn green" onclick="eaToggleMenu();show('home')">🏠 مدينه فارم واپس</button>
             </div>
           </div>
@@ -708,23 +711,46 @@
       </div>
     </section>
 
-    <!-- WATER TURN SECTION -->
-    <section id="water" class="hidden">
+    <!-- HARI KHATA SECTION -->
+    <section id="hari" class="hidden">
       <div class="panel">
-        <h2 data-i18n="watHead">💧 پاڻي جو وارو</h2>
-        <div class="formgrid">
-          <div><label>شاخ / واهه / نالو</label><input type="text" id="waterCanal" placeholder="مثال: وارائي شاخ" /></div>
-          <div><label>ڏينهن / تاريخ</label><input type="text" id="waterDay" placeholder="مثال: سومر / 14 تاريخ" /></div>
-          <div><label>وقت / ڪلاڪ</label><input type="text" id="waterTime" placeholder="مثال: صبح 6:00 کان 10:00" /></div>
-          <div><label>زمين / پلاٽ</label><input type="text" id="waterPlot" placeholder="مثال: اتر وارو ٽڪر" /></div>
+        <h2 data-i18n="hariHead">🌾 هاري جو کاتو (کڻت جو حساب)</h2>
+        <div class="row" style="margin-bottom:8px">
+          <input type="text" id="newHariName" placeholder="نئين هاري جو نالو لکو..." style="margin:0;flex:2" />
+          <button type="button" class="primary" style="flex:1;min-width:120px" onclick="addHari()">+ هاري شامل ڪريو</button>
         </div>
-        <label>نوٽ</label>
-        <input type="text" id="waterNote" placeholder="مثال: موري صاف ڪرڻ آهي" />
-        <button type="button" class="primary" onclick="addWaterTurn()">وارو محفوظ ڪريو</button>
+        <div class="formgrid">
+          <div>
+            <label>هاري چونڊيو</label>
+            <select id="hariSelect"><option value="">-- هاري چونڊيو --</option></select>
+          </div>
+          <div>
+            <label>قسم</label>
+            <select id="hariTxType">
+              <option value="debit">کڻت (هاري ورتا)</option>
+              <option value="credit">واپسي (هاري جمع ڪرايا)</option>
+            </select>
+          </div>
+          <div>
+            <label>رقم (رپيا)</label>
+            <input type="number" id="hariAmount" placeholder="0" min="0" step="any" />
+          </div>
+          <div>
+            <label>تاريخ</label>
+            <input type="date" id="hariDate" />
+          </div>
+        </div>
+        <label>تفصيل</label>
+        <input type="text" id="hariNote" placeholder="مثال: راشن، نقد، ڀاڻ، ٻج، دوا..." />
+        <button type="button" class="primary" style="width:100%" onclick="addHariEntry()">📥 انٽري محفوظ ڪريو</button>
       </div>
       <div class="panel">
-        <label>محفوظ ٿيل وارا</label>
-        <div id="waterList">اڃا ڪو وارو محفوظ ناهي.</div>
+        <label>هر هاري جو خلاصو (کڻت / واپسي / باقي بقايا)</label>
+        <div id="hariSummary">اڃا ڪو هاري شامل ناهي.</div>
+      </div>
+      <div class="panel">
+        <label>تفصيلي کاتي جو رڪارڊ</label>
+        <div id="hariLedgerList">اڃا ڪا انٽري محفوظ ناهي.</div>
       </div>
     </section>
 
@@ -972,7 +998,7 @@
         <div class="grid">
           <button type="button" class="tile" onclick="openAuthModal()"><span class="ico">🔐</span><strong data-i18n="moreAcc">اي ميل اڪائونٽ</strong><small data-i18n="moreAccSub">لاگ ان، رجسٽر ۽ ڪلائوڊ سنڪ</small></button>
           <button type="button" class="tile" onclick="show('weather')"><span class="ico">⛅</span><strong data-i18n="tileWeather">موسم</strong><small data-i18n="tileWeatherSub">آٽو لوڪيشن، برسات ۽ ريڊار</small></button>
-          <button type="button" class="tile" onclick="show('water')"><span class="ico">💧</span><strong data-i18n="tileWater">پاڻي جو وارو</strong><small data-i18n="tileWaterSub">وارن جو شيڊول</small></button>
+          <button type="button" class="tile" onclick="show('hari')"><span class="ico">🌾</span><strong data-i18n="tileHari">هاري جو کاتو</strong><small data-i18n="tileHariSub">هاري جي کڻت ۽ واپسي جو حساب</small></button>
           <button type="button" class="tile" onclick="show('calc')"><span class="ico">🧮</span><strong data-i18n="moreCalc">ڪيلڪيوليٽر ۽ ورهاست</strong><small data-i18n="moreCalcSub">وزن، ريٽ، ڪٽوتي ۽ فصل ورهاست</small></button>
           <button type="button" class="tile" onclick="checkAndUpdateApp()"><span class="ico">🔄</span><strong data-i18n="moreUpdate">ايپ اپڊيٽ</strong><small>تازو ورزن چيڪ ڪريو (v6.0)</small></button>
           <a href="https://github.com/alamdinjat/Madina-agriculture-farm-Alamdin-jat-/releases/latest/download/madina-farm.apk" class="tile" style="text-decoration:none"><span class="ico">📥</span><strong data-i18n="moreApk">ايپ ڊائونلوڊ (APK)</strong><small data-i18n="moreApkSub">اینڊرائيڊ فائل ڊائونلوڊ ڪريو</small></a>
@@ -1019,9 +1045,9 @@
 
   <script>
     "use strict";
-    const APP_VERSION = "v6.0";
+    const APP_VERSION = "v6.1";
     const LANG_STORAGE_KEY = "mf_app_lang";
-    const SYNC_KEYS = ["mf_plots","mf_records","mf_finance","mf_water","mf_crop_shares","mf_deh_circles","madina_eazy_area_v6_data"];
+    const SYNC_KEYS = ["mf_plots","mf_records","mf_finance","mf_haris","mf_hari_tx","mf_crop_shares","mf_deh_circles","madina_eazy_area_v6_data","madina_offline_locs"];
 
     const I18N = {
       sd: {
@@ -1051,8 +1077,8 @@
         tileFinanceSub: "فصل ۽ حساب ڪتاب",
         tileWeather: "موسم",
         tileWeatherSub: "آٽو لوڪيشن، برسات ۽ ريڊار",
-        tileWater: "پاڻي جو وارو",
-        tileWaterSub: "شاخ/واهه ۽ شيڊول",
+        tileHari: "هاري جو کاتو",
+        tileHariSub: "هاري جي کڻت ۽ واپسي جو حساب",
         tileCalc: "فصل ورهاست ۽ فوري وزن ڪيلڪيوليٽر",
         tileCalcSub: "هاري/زميندار ورهاست، مڻ ۽ ڪلو ريٽ، واپاري ڪٽوتي (0-15) ۽ چونڊائي/لائي (0-20)",
         apkTitle: "📱 اینڊرائيڊ ايپ ڊائونلوڊ ڪريو",
@@ -1072,7 +1098,7 @@
         noteLbl: "تفصيل",
         addFinBtn: "حساب شامل ڪريو",
         weaHead: "⛅ موسم جو حال",
-        watHead: "💧 پاڻي جو وارو",
+        hariHead: "🌾 هاري جو کاتو (کڻت جو حساب)",
         quickCalcHead: "🧮 فوري وزن ۽ ريٽ ڪيلڪيوليٽر",
         qcMann: "وزن: مڻ (1 مڻ = 40 ڪلو)",
         qcKilo: "اضافي ڪلو (Kg)",
@@ -1122,8 +1148,8 @@
         tileFinanceSub: "Crop Accounts & Ledger",
         tileWeather: "Weather",
         tileWeatherSub: "Auto Location, Rain & Radar",
-        tileWater: "Water Turn",
-        tileWaterSub: "Canal & Irrigation Schedule",
+        tileHari: "Hari Ledger",
+        tileHariSub: "Advance, Credit & Balance",
         tileCalc: "Crop Share & Instant Weight Calculator",
         tileCalcSub: "Hari/Zamindar Share, Mann/Kg Rate, Trader Cut (0-15) & Chundai/Lai (0-20)",
         apkTitle: "📱 Download Android App",
@@ -1143,7 +1169,7 @@
         noteLbl: "Details",
         addFinBtn: "Add Entry",
         weaHead: "⛅ Weather Forecast",
-        watHead: "💧 Water Irrigation Turn",
+        hariHead: "🌾 Hari Ledger (Advance & Credit)",
         quickCalcHead: "🧮 Instant Weight & Rate Calculator",
         qcMann: "Weight: Mann (1 Mann = 40 Kg)",
         qcKilo: "Extra Kilos (Kg)",
@@ -1193,8 +1219,8 @@
         tileFinanceSub: "فصل اور حساب کتاب",
         tileWeather: "موسم",
         tileWeatherSub: "آٹو لوکیشن، بارش اور ریڈار",
-        tileWater: "پانی کی باری",
-        tileWaterSub: "شاخ/نہر اور شیڈول",
+        tileHari: "ہاری کا کھاتہ",
+        tileHariSub: "قرض، واپسی اور بقایا حساب",
         tileCalc: "فصل تقسیم اور فوری وزن کیلکولیٹر",
         tileCalcSub: "ہاری/زمیندار حصہ، من اور کلو ریٹ، واپاری کٹوتی (0-15) اور چنائی/لائی (0-20)",
         apkTitle: "📱 اینڈرائیڈ ایپ ڈاؤن لوڈ کریں",
@@ -1214,7 +1240,7 @@
         noteLbl: "تفصیل",
         addFinBtn: "حساب شامل کریں",
         weaHead: "⛅ موسم کا حال",
-        watHead: "💧 پانی کی باری",
+        hariHead: "🌾 ہاری کا کھاتہ (لین دین حساب)",
         quickCalcHead: "🧮 فوری وزن اور ریٹ کیلکولیٹر",
         qcMann: "وزن: من (1 من = 40 کلو)",
         qcKilo: "اضافی کلو (Kg)",
@@ -1829,7 +1855,7 @@
       const now = new Date();
       const todayEl = document.getElementById("today");
       if(todayEl) todayEl.textContent = now.toISOString().slice(0, 10);
-      renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCircles(); runQuickWeightCalc();
+      renderPlots(); renderRecords(); renderFinance(); renderHariUI(); renderCircles(); runQuickWeightCalc();
       toggleCustomHariPct(); updateRateBasisLabel(); runCropShareCalc(); renderCropShareHistory();
       eaLoadData(); eaStartOrientationListener();
     });
@@ -1855,7 +1881,7 @@
       }else{
         stopRadarTimer();
       }
-      if(id === "water") renderWater();
+      if(id === "hari") renderHariUI();
       if(id === "calc"){ runQuickWeightCalc(); updateRateBasisLabel(); runCropShareCalc(); renderCropShareHistory(); }
       window.scrollTo(0, 0);
     }
@@ -2388,6 +2414,13 @@
     function eaFilterQuickPlaces() {
       const q = document.getElementById('eaLocSearchInput').value.trim().toLowerCase();
       const list = document.getElementById('eaSearchResultsList'); list.innerHTML = '';
+      const offlineSaved = readOfflineLocations().filter(p => !q || p.name.toLowerCase().includes(q));
+      offlineSaved.forEach(place => {
+        const div = document.createElement('div'); div.className = 'ea-sr-item'; div.style.borderColor = '#10b981';
+        div.textContent = '💾 [آف لائن] ' + place.name;
+        div.onclick = () => { eaSwitchMode('map'); eaMapLat = place.lat; eaMapLng = place.lng; eaMapZoom = place.zoom || 16; eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast('محفوظ لوڪيشن کلي وئي!'); };
+        list.appendChild(div);
+      });
       EA_SINDH_PLACES.filter(p => !q || p.name.toLowerCase().includes(q)).forEach(place => {
         const div = document.createElement('div'); div.className = 'ea-sr-item'; div.textContent = '📍 ' + place.name;
         div.onclick = () => { eaSwitchMode('map'); eaMapLat = place.lat; eaMapLng = place.lng; eaMapZoom = 16; eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast('نقشو چونڊيل جاءِ تي پهچي ويو!'); };
@@ -2416,7 +2449,7 @@
         if (found.length > 0) {
           found.forEach(item => {
             const div = document.createElement('div'); div.className = 'ea-sr-item'; div.textContent = '🌍 ' + item.display_name;
-            div.onclick = () => { eaSwitchMode('map'); eaMapLat = parseFloat(item.lat); eaMapLng = parseFloat(item.lon); eaMapZoom = 16; eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast('لوڪيشن ملي وئي!'); };
+            div.onclick = () => { eaSwitchMode('map'); eaMapLat = parseFloat(item.lat); eaMapLng = parseFloat(item.lon); eaMapZoom = 16; saveOfflineLocation(item.display_name.split(',')[0], eaMapLat, eaMapLng, 16); eaSaveData(); eaScheduleDraw(); eaToggleSearchBar(); eaShowToast('لوڪيشن ملي وئي ۽ آف لائن لسٽ ۾ محفوظ ٿي!'); };
             list.appendChild(div);
           });
         } else {
@@ -3542,33 +3575,165 @@
       }
     }
 
-    function addWaterTurn(){
-      const l = JSON.parse(localStorage.getItem("mf_water") || "[]");
-      l.unshift({
-        canal: document.getElementById("waterCanal").value.trim() || "شاخ / واهه",
-        day: document.getElementById("waterDay").value.trim() || "-",
-        time: document.getElementById("waterTime").value.trim() || "-",
-        plot: document.getElementById("waterPlot").value.trim() || "-",
-        note: document.getElementById("waterNote").value.trim()
-      });
-      localStorage.setItem("mf_water", JSON.stringify(l));
-      triggerCloudSave();
-      ["waterCanal","waterDay","waterTime","waterPlot","waterNote"].forEach(id => document.getElementById(id).value = "");
-      renderWater(); alert("پاڻي جو وارو محفوظ ٿي ويو");
+    /* ================= HARI KHATA (کڻت جو حساب) ================= */
+    function readHaris(){
+      try{ return JSON.parse(localStorage.getItem("mf_haris") || "[]"); }catch(_){ return []; }
     }
-    function delWaterTurn(i){
-      const l = JSON.parse(localStorage.getItem("mf_water") || "[]");
-      l.splice(i, 1); localStorage.setItem("mf_water", JSON.stringify(l));
-      triggerCloudSave();
-      renderWater();
+    function readHariTx(){
+      try{ return JSON.parse(localStorage.getItem("mf_hari_tx") || "[]"); }catch(_){ return []; }
     }
-    function renderWater(){
-      const box = document.getElementById("waterList");
-      if(!box) return;
-      const l = JSON.parse(localStorage.getItem("mf_water") || "[]");
-      box.innerHTML = l.length
-        ? l.map((w, i) => `<div class="record"><b>${esc(w.canal)}</b> • ${esc(w.day)}<br><small class="muted">وقت: ${esc(w.time)} | زمين: ${esc(w.plot)}${w.note ? " | " + esc(w.note) : ""}</small><div style="margin-top:6px"><button type="button" class="danger" onclick="delWaterTurn(${i})">ڊليٽ</button></div></div>`).join("")
-        : "اڃا ڪو وارو محفوظ ناهي.";
+    function saveHariData(haris, txs){
+      localStorage.setItem("mf_haris", JSON.stringify(haris));
+      localStorage.setItem("mf_hari_tx", JSON.stringify(txs));
+      triggerCloudSave();
+    }
+    function addHari(){
+      const inp = document.getElementById("newHariName");
+      const name = (inp?.value || "").trim();
+      if(!name) return alert("مهرباني ڪري هاري جو نالو لکو!");
+      const haris = readHaris();
+      if(!haris.includes(name)){
+        haris.push(name);
+        saveHariData(haris, readHariTx());
+      }
+      if(inp) inp.value = "";
+      renderHariUI();
+      const sel = document.getElementById("hariSelect");
+      if(sel) sel.value = name;
+    }
+    function deleteHari(name){
+      if(!confirm(`ڇا "${name}" ۽ ان جون سڀ انٽريون ڊليٽ ڪرڻيون آهن؟`)) return;
+      const haris = readHaris().filter(h => h !== name);
+      const txs = readHariTx().filter(t => t.hari !== name);
+      saveHariData(haris, txs);
+      renderHariUI();
+    }
+    function addHariEntry(){
+      const hari = document.getElementById("hariSelect")?.value || "";
+      const type = document.getElementById("hariTxType")?.value || "debit";
+      const amount = parseFloat(document.getElementById("hariAmount")?.value || "0");
+      const date = document.getElementById("hariDate")?.value || new Date().toISOString().slice(0, 10);
+      const note = (document.getElementById("hariNote")?.value || "").trim();
+      if(!hari) return alert("پهريان هاري چونڊيو (يا نئون هاري شامل ڪريو)!");
+      if(!amount || amount <= 0) return alert("صحيح رقم لکو!");
+      const txs = readHariTx();
+      txs.unshift({ id: Date.now(), hari, type, amount, date, note });
+      saveHariData(readHaris(), txs);
+      document.getElementById("hariAmount").value = "";
+      document.getElementById("hariNote").value = "";
+      renderHariUI();
+      alert("✅ هاري جي کاتي ۾ انٽري محفوظ ٿي وئي!");
+    }
+    function deleteHariTx(id){
+      if(!confirm("ڇا هي انٽري ڊليٽ ڪرڻي آهي؟")) return;
+      const txs = readHariTx().filter(t => t.id !== id);
+      saveHariData(readHaris(), txs);
+      renderHariUI();
+    }
+    function renderHariUI(){
+      const sel = document.getElementById("hariSelect");
+      const sumBox = document.getElementById("hariSummary");
+      const listBox = document.getElementById("hariLedgerList");
+      const dateEl = document.getElementById("hariDate");
+      if(dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+      const haris = readHaris();
+      const txs = readHariTx();
+      if(sel){
+        const cur = sel.value;
+        sel.innerHTML = `<option value="">-- هاري چونڊيو --</option>` +
+          haris.map(h => `<option value="${esc(h)}">${esc(h)}</option>`).join("");
+        if(haris.includes(cur)) sel.value = cur;
+      }
+      if(sumBox){
+        if(!haris.length){
+          sumBox.innerHTML = "اڃا ڪو هاري شامل ناهي.";
+        }else{
+          sumBox.innerHTML = haris.map(h => {
+            const hTx = txs.filter(t => t.hari === h);
+            const debit = hTx.filter(t => t.type === "debit").reduce((s, t) => s + Number(t.amount || 0), 0);
+            const credit = hTx.filter(t => t.type === "credit").reduce((s, t) => s + Number(t.amount || 0), 0);
+            const bal = debit - credit;
+            return `<div class="record" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div>
+                <b>${esc(h)}</b><br>
+                <small class="muted">ڪل کڻت: <b>${debit.toLocaleString()}</b> | واپسي: <b>${credit.toLocaleString()}</b> | باقي بقايا: <b style="color:${bal > 0 ? '#b91c1c' : '#15803d'}">${bal.toLocaleString()} رپيا</b></small>
+              </div>
+              <button type="button" class="danger" style="min-height:34px;padding:4px 10px;font-size:12px" onclick="deleteHari('${esc(h).replace(/'/g,"\'")}')">ڊليٽ</button>
+            </div>`;
+          }).join("");
+        }
+      }
+      if(listBox){
+        if(!txs.length){
+          listBox.innerHTML = "اڃا ڪا انٽري محفوظ ناهي.";
+        }else{
+          listBox.innerHTML = txs.map(t => `<div class="record" style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-inline-start:4px solid ${t.type === 'debit' ? '#dc2626' : '#16a34a'};padding-inline-start:10px">
+            <div>
+              <b>${esc(t.hari)}</b> — <small class="muted">${esc(t.date)}</small><br>
+              <small>${esc(t.note || (t.type === 'debit' ? 'کڻت' : 'واپسي'))}</small>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <b style="color:${t.type === 'debit' ? '#dc2626' : '#16a34a'}">${t.type === 'debit' ? '-' : '+'} ${Number(t.amount || 0).toLocaleString()}</b>
+              <button type="button" class="danger" style="min-height:32px;padding:4px 8px;font-size:12px" onclick="deleteHariTx(${t.id})">✕</button>
+            </div>
+          </div>`).join("");
+        }
+      }
+    }
+
+    /* ================= OFFLINE SATELLITE LOCATIONS ================= */
+    function readOfflineLocations(){
+      try{ return JSON.parse(localStorage.getItem("madina_offline_locs") || "[]"); }catch(_){ return []; }
+    }
+    function saveOfflineLocation(name, lat, lng, zoom){
+      if(!name || isNaN(lat) || isNaN(lng)) return;
+      const list = readOfflineLocations().filter(item => item.name !== name);
+      list.unshift({ name, lat: Number(lat), lng: Number(lng), zoom: Number(zoom) || 16, savedAt: new Date().toISOString().slice(0,10) });
+      localStorage.setItem("madina_offline_locs", JSON.stringify(list.slice(0, 30)));
+      triggerCloudSave();
+    }
+    async function eaSaveAreaForOffline(){
+      eaToggleMenu();
+      const name = prompt("هن لوڪيشن جو نالو لکو (آف لائن لسٽ لاءِ):", `زمين ${eaMapLat.toFixed(3)}, ${eaMapLng.toFixed(3)}`);
+      if(name === null) return;
+      const cleanName = name.trim() || `زمين ${eaMapLat.toFixed(3)}, ${eaMapLng.toFixed(3)}`;
+      saveOfflineLocation(cleanName, eaMapLat, eaMapLng, Math.round(eaMapZoom));
+      if(!navigator.onLine){
+        eaShowToast("📍 لوڪيشن محفوظ ٿي وئي (تصويرون انٽرنيٽ آن ٿيڻ تي ڪيش ٿينديون)");
+        return;
+      }
+      eaShowToast("⏳ آف لائن نقشي لاءِ ٽائلز محفوظ ٿي رهيا آهن...");
+      let savedCount = 0;
+      const zoomLevels = [...new Set([Math.max(14, Math.round(eaMapZoom) - 1), Math.round(eaMapZoom), Math.min(18, Math.round(eaMapZoom) + 1)])];
+      const urls = [];
+      for(const z of zoomLevels){
+        const cPx = eaLatLngToWorldPx(eaMapLat, eaMapLng, z);
+        const cx = Math.floor(cPx.x / 256), cy = Math.floor(cPx.y / 256);
+        for(let dx = -1; dx <= 1; dx++){
+          for(let dy = -1; dy <= 1; dy++){
+            const tx = cx + dx, ty = cy + dy;
+            const sub = Math.abs(tx + ty) % 4;
+            urls.push(eaMapStyle === "sat"
+              ? `https://mt${sub}.google.com/vt/lyrs=y&x=${tx}&y=${ty}&z=${z}`
+              : `https://tile.openstreetmap.org/${z}/${tx}/${ty}.png`);
+          }
+        }
+      }
+      try{
+        const cache = ("caches" in window) ? await caches.open("madina-satellite-offline-v1") : null;
+        await Promise.all(urls.map(async u => {
+          try{
+            const resp = await fetch(u, { mode: "cors" });
+            if(resp && resp.ok){
+              if(cache) await cache.put(u, resp.clone());
+              savedCount++;
+            }
+          }catch(_){}
+        }));
+        eaShowToast(`✅ "${cleanName}" ۽ ${savedCount} سيٽلائيٽ ٽائل آف لائن لاءِ محفوظ ٿي ويا!`);
+      }catch(_){
+        eaShowToast("✅ لوڪيشن محفوظ ٿي وئي!");
+      }
     }
 
     function fmtNum(n){
@@ -3865,7 +4030,7 @@
           });
           if (updated) {
             boundaryCircles = readCircles();
-            renderPlots(); renderRecords(); renderFinance(); renderWater(); renderCircles(); renderCropShareHistory();
+            renderPlots(); renderRecords(); renderFinance(); renderHariUI(); renderCircles(); renderCropShareHistory();
             eaLoadData(); eaScheduleDraw();
           }
           if (syncStatus) syncStatus.textContent = "✅ ڪلائوڊ تان سمورو ريڪارڊ بحال ۽ سنڪ ٿي ويو!";
