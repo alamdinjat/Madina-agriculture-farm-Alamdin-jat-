@@ -1,69 +1,67 @@
-const CACHE_NAME = "madina-farm-v13";
+const APP_CACHE = 'madina-farm-app-v6.1';
+const MAP_CACHE = 'madina-satellite-offline-v1';
 
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
-];
-
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      Promise.all(
-        ASSETS.map(url =>
-          fetch(new Request(url, { cache: "reload" }))
-            .then(res => {
-              if (res.ok) return cache.put(url, res);
-            })
-            .catch(() => {})
-        )
-      )
-    )
-  );
+self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-self.addEventListener("activate", event => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(keys =>
+    caches.keys().then((keys) =>
       Promise.all(
-        keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+        keys
+          .filter((k) => k !== APP_CACHE && k !== MAP_CACHE)
+          .map((k) => caches.delete(k))
       )
     ).then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  const reqUrl = new URL(event.request.url);
-  if (reqUrl.origin !== self.location.origin) return;
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = req.url;
 
-  if (event.request.mode === "navigate") {
+  // سيٽلائيٽ ۽ روڊ نقشي جا ٽائلز (Google / Esri / OSM) آف لائن لاءِ محفوظ ڪرڻ
+  if (
+    url.includes('mt0.google.com') ||
+    url.includes('mt1.google.com') ||
+    url.includes('mt2.google.com') ||
+    url.includes('mt3.google.com') ||
+    url.includes('arcgisonline.com') ||
+    url.includes('tile.openstreetmap.org')
+  ) {
     event.respondWith(
-      fetch(event.request)
-        .then(res => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => {
-              c.put(event.request, copy.clone()).catch(() => {});
-              c.put("./index.html", copy.clone()).catch(() => {});
-              c.put("./", copy).catch(() => {});
-            });
+      caches.open(MAP_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        try {
+          const networkResp = await fetch(req);
+          if (networkResp && networkResp.status === 200) {
+            cache.put(req, networkResp.clone());
           }
-          return res;
-        })
-        .catch(() =>
-          caches.match(event.request).then(r =>
-            r || caches.match("./index.html").then(r2 => r2 || caches.match("./"))
-          )
-        )
+          return networkResp;
+        } catch (err) {
+          return cached || Response.error();
+        }
+      })
     );
     return;
   }
 
+  // ايپ جا بنيادي اسڪرپٽ ۽ صفحو آف لائن لاءِ محفوظ ڪرڻ
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request))
+    caches.open(APP_CACHE).then(async (cache) => {
+      try {
+        const networkResp = await fetch(req);
+        if (networkResp && networkResp.status === 200 && (req.url.startsWith(self.location.origin) || url.includes('unpkg.com') || url.includes('cdnjs.cloudflare.com'))) {
+          cache.put(req, networkResp.clone());
+        }
+        return networkResp;
+      } catch (err) {
+        const cached = await cache.match(req);
+        return cached || Response.error();
+      }
+    })
   );
 });
