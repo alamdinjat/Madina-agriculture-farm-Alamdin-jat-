@@ -30,21 +30,7 @@ jobs:
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Ensure Permanent Keystore Exists
-        run: |
-          if [ ! -f "madina-release.keystore" ]; then
-            keytool -genkey -v -keystore madina-release.keystore \
-              -alias madina -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass madina123 -keypass madina123 \
-              -dname "CN=Alamdin Jat, OU=Madina Farm, O=Madina Agriculture Farm, L=Jati, S=Sindh, C=PK"
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add madina-release.keystore
-            git commit -m "Add permanent release keystore [skip ci]"
-            git push
-          fi
-
-      - name: Build Signed Android APK with Custom Icon & Location
+      - name: Build Signed Android Debug APK with Custom Icon & Location
         run: |
           mkdir -p www
           cp index.html www/
@@ -95,25 +81,9 @@ jobs:
           sed -i "s/versionCode [0-9]*/versionCode $((100 + GITHUB_RUN_NUMBER))/" android/app/build.gradle
           sed -i "s/versionName \".*\"/versionName \"5.9.${GITHUB_RUN_NUMBER}\"/" android/app/build.gradle
 
-          cd android && chmod +x gradlew && ./gradlew assembleRelease --max-workers=2
-
-          BUILD_TOOLS=$(ls $ANDROID_HOME/build-tools | sort -V | tail -n 1)
-          $ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign -f -p 4 \
-            app/build/outputs/apk/release/app-release-unsigned.apk \
-            app-release-aligned.apk
-
-          $ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner sign \
-            --ks ../madina-release.keystore \
-            --ks-key-alias madina \
-            --ks-pass pass:madina123 \
-            --key-pass pass:madina123 \
-            --v1-signing-enabled true \
-            --v2-signing-enabled true \
-            --v3-signing-enabled true \
-            --out ../madina-farm.apk \
-            app-release-aligned.apk
-
-          $ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner verify --verbose ../madina-farm.apk
+          # Build debug APK (auto-aligned & properly signed by Android SDK)
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --max-workers=2
+          cp app/build/outputs/apk/debug/app-debug.apk ../madina-farm.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
@@ -126,7 +96,7 @@ jobs:
         with:
           tag_name: v5.9.${{ github.run_number }}
           name: Madina Farm v5.9.${{ github.run_number }}
-          body: "Madina Agriculture Farm Signed Release APK (HD Icon, GPS Location & Cloud Sync)"
+          body: "Madina Agriculture Farm Android APK (HD Icon, GPS Location & Cloud Sync)"
           files: madina-farm.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
