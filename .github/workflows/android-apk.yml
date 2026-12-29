@@ -30,7 +30,15 @@ jobs:
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Build Signed Android Debug APK with Custom Icon & Location
+      - name: Decode Keystore
+        run: |
+          if [ -z "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "ERROR: KEYSTORE_BASE64 secret is missing!"
+            exit 1
+          fi
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > madina-farm.jks
+
+      - name: Build Signed Release APK with Custom Icon & Location
         run: |
           mkdir -p www
           cp index.html www/
@@ -81,9 +89,26 @@ jobs:
           sed -i "s/versionCode [0-9]*/versionCode $((100 + GITHUB_RUN_NUMBER))/" android/app/build.gradle
           sed -i "s/versionName \".*\"/versionName \"5.9.${GITHUB_RUN_NUMBER}\"/" android/app/build.gradle
 
-          # Build debug APK (auto-aligned & properly signed by Android SDK)
-          cd android && chmod +x gradlew && ./gradlew assembleDebug --max-workers=2
-          cp app/build/outputs/apk/debug/app-debug.apk ../madina-farm.apk
+          # Build unsigned Release APK
+          cd android && chmod +x gradlew && ./gradlew assembleRelease --max-workers=2
+          cd ..
+
+          # Align and Sign APK with permanent keystore
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          $BUILD_TOOLS/zipalign -v -p 4 \
+            android/app/build/outputs/apk/release/app-release-unsigned.apk \
+            madina-farm-aligned.apk
+
+          $BUILD_TOOLS/apksigner sign \
+            --ks madina-farm.jks \
+            --ks-key-alias "${{ secrets.KEY_ALIAS }}" \
+            --ks-pass "pass:${{ secrets.KEYSTORE_PASSWORD }}" \
+            --key-pass "pass:${{ secrets.KEY_PASSWORD }}" \
+            --out madina-farm.apk \
+            madina-farm-aligned.apk
+
+          # Verify signature
+          $BUILD_TOOLS/apksigner verify madina-farm.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
@@ -96,7 +121,7 @@ jobs:
         with:
           tag_name: v5.9.${{ github.run_number }}
           name: Madina Farm v5.9.${{ github.run_number }}
-          body: "Madina Agriculture Farm Android APK (HD Icon, GPS Location & Cloud Sync)"
+          body: "Madina Agriculture Farm Android APK (Permanently Signed Release, HD Icon, GPS Location & Cloud Sync)"
           files: madina-farm.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
