@@ -59,17 +59,20 @@ jobs:
           [ ! -d "android" ] && npx cap add android
           npx cap sync android
 
-          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" />|' android/app/src/main/AndroidManifest.xml
+          # Add permissions safely (with required="false" for GPS hardware)
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />|' android/app/src/main/AndroidManifest.xml
 
+          # Ensure mavenCentral uses Google mirror
           find android -name "*.gradle" -exec sed -i "s|mavenCentral()|maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }|g" {} +
 
+          # Replace app icons cleanly
           ICON_SRC=""
           for f in icon-512.png icon.png icon-192.png logo.png; do
             if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
           done
 
           if [ -n "$ICON_SRC" ]; then
-            rm -f android/app/src/main/res/mipmap-anydpi-v26/*.xml
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
             rm -f android/app/src/main/res/mipmap-*/*.webp
 
             convert "$ICON_SRC" -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher.png
@@ -87,6 +90,10 @@ jobs:
             convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
             convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
           fi
+
+          # Update versionCode so new installs don't conflict
+          sed -i "s/versionCode [0-9]*/versionCode $((100 + GITHUB_RUN_NUMBER))/" android/app/build.gradle
+          sed -i "s/versionName \".*\"/versionName \"5.9.${GITHUB_RUN_NUMBER}\"/" android/app/build.gradle
 
           cd android && chmod +x gradlew && ./gradlew assembleRelease --max-workers=2
 
