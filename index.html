@@ -373,6 +373,9 @@
             <div class="ea-m-row">
               <button type="button" class="ea-m-btn blue" onclick="eaToggleMenu();eaAutoSquarePlot()">📐 90° سڌو چوڪنڊو (0 فرق)</button>
             </div>
+            <div class="ea-m-row">
+              <button type="button" class="ea-m-btn green" onclick="eaToggleMenu();eaPlace16AcreBlock()">🟩 سڌو 16 ايڪڙ بلاڪ (660×1056)</button>
+            </div>
           </div>
 
           <div class="ea-m-section">
@@ -2270,65 +2273,88 @@
     }
 
     /* Auto-Square / Perfect 90°/180°/270°/360° Rectangle (Zero Closing Error) */
-    function eaAutoSquarePlot() {
+    function eaAutoSquarePlot(fixedWidthFt = null, fixedHeightFt = null) {
       const plot = eaGetActivePlot();
       const rawPts = eaGetActivePoints(plot);
-      if (rawPts.length < 2) {
-        eaShowToast('⚠️ سڌو چوڪنڊو (90°) ٺاهڻ لاءِ پهرين گهٽ ۾ گهٽ 2 پوائنٽون هڻو، يا پهرين ڪنڊ رکي ماپ لکو.');
+      if (rawPts.length < 1 && !fixedWidthFt) {
+        eaShowToast('⚠️ سڌو چوڪنڊو (90°) ٺاهڻ لاءِ پهرين گهٽ ۾ گهٽ 1 يا 2 پوائنٽون هڻو.');
         return;
       }
 
       if (eaAppMode === 'map') {
-        const start = rawPts[0];
-        const lats = rawPts.map(p => p.lat);
-        const lngs = rawPts.map(p => p.lng);
-        const minLat = Math.min(...lats), maxLat = Math.max(...lats);
-        const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+        // نقشي کي بلڪل سڌو اتر (0° / 360° N) تي بيهاريو
+        eaMapRotationDeg = 0;
+        eaUpdateCompassUI(0);
 
-        const defWidth = Math.round(eaGeoDistFt({ lat: start.lat, lng: minLng }, { lat: start.lat, lng: maxLng }));
-        const defHeight = Math.round(eaGeoDistFt({ lat: minLat, lng: start.lng }, { lat: maxLat, lng: start.lng }));
+        const start = rawPts.length > 0 ? rawPts[0] : { lat: eaMapLat, lng: eaMapLng };
+        let widthFt = fixedWidthFt;
+        let heightFt = fixedHeightFt;
 
-        const wInput = prompt('اوڀر-اولهه ويڪر (Width) فوٽن ۾ لکو:', defWidth > 0 ? defWidth : 660);
-        if (wInput === null) return;
-        const hInput = prompt('اتر-ڏکڻ ڊيگهه (Height) فوٽن ۾ لکو:', defHeight > 0 ? defHeight : 1056);
-        if (hInput === null) return;
+        if (!widthFt || !heightFt) {
+          const lats = rawPts.map(p => p.lat);
+          const lngs = rawPts.map(p => p.lng);
+          const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+          const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
 
-        const widthFt = parseFloat(wInput);
-        const heightFt = parseFloat(hInput);
+          const defWidth = rawPts.length >= 2 ? Math.round(eaGeoDistFt({ lat: start.lat, lng: minLng }, { lat: start.lat, lng: maxLng })) : 660;
+          const defHeight = rawPts.length >= 2 ? Math.round(eaGeoDistFt({ lat: minLat, lng: start.lng }, { lat: maxLat, lng: start.lng })) : 1056;
+
+          const wInput = prompt('اوڀر-اولهه ويڪر (Width) فوٽن ۾ لکو:', defWidth > 0 ? defWidth : 660);
+          if (wInput === null) return;
+          const hInput = prompt('اتر-ڏکڻ ڊيگهه (Height) فوٽن ۾ لکو:', defHeight > 0 ? defHeight : 1056);
+          if (hInput === null) return;
+
+          widthFt = parseFloat(wInput);
+          heightFt = parseFloat(hInput);
+        }
+
         if (isNaN(widthFt) || isNaN(heightFt) || widthFt <= 0 || heightFt <= 0) {
           eaShowToast('⚠️ مهرباني ڪري صحيح فوٽ لکو!');
           return;
         }
 
+        // EA_EARTH_R (6378137) سان بلڪل درست حساب (0 فرق)
         const ftToMeters = 0.3048;
-        const metersPerDegLat = 111320;
-        const metersPerDegLng = 111320 * Math.cos(start.lat * Math.PI / 180);
+        const radToDeg = 180 / Math.PI;
+        const widthMeters = widthFt * ftToMeters;
+        const heightMeters = heightFt * ftToMeters;
 
-        const dLat = (heightFt * ftToMeters) / metersPerDegLat;
-        const dLng = (widthFt * ftToMeters) / metersPerDegLng;
+        const dLat = (heightMeters / EA_EARTH_R) * radToDeg;
+        const dLngTop = (widthMeters / (EA_EARTH_R * Math.cos(start.lat * Math.PI / 180))) * radToDeg;
+        const bottomLat = start.lat - dLat;
+        const dLngBottom = (widthMeters / (EA_EARTH_R * Math.cos(bottomLat * Math.PI / 180))) * radToDeg;
 
         plot.mapPoints = [
-          { lat: start.lat, lng: start.lng },
-          { lat: start.lat, lng: start.lng + dLng },
-          { lat: start.lat - dLat, lng: start.lng + dLng },
-          { lat: start.lat - dLat, lng: start.lng }
+          { lat: start.lat, lng: start.lng },                  // اتر-اولهه (NW)
+          { lat: start.lat, lng: start.lng + dLngTop },        // اتر-اوڀر (NE) - پورو 660.0'
+          { lat: bottomLat, lng: start.lng + dLngBottom },     // ڏکڻ-اوڀر (SE) - پورو 1056.0'
+          { lat: bottomLat, lng: start.lng }                   // ڏکڻ-اولهه (SW) - پورو 660.0'
         ];
+
         eaSaveData();
         eaScheduleDraw();
-        eaShowToast(`✅ پڪو 90° چوڪنڊو تيار: ${widthFt}' × ${heightFt}' (0 فرق)`);
+        eaShowToast(`✅ پڪو 90°/360° چوڪنڊو تيار: ${widthFt}.0' × ${heightFt}.0' (0 فرق)`);
       } else {
-        const start = rawPts[0];
-        const xs = rawPts.map(p => p.x), ys = rawPts.map(p => p.y);
-        const defW = Math.round((Math.max(...xs) - Math.min(...xs)) * eaScaleFtPerPx);
-        const defH = Math.round((Math.max(...ys) - Math.min(...ys)) * eaScaleFtPerPx);
+        const start = rawPts.length > 0 ? rawPts[0] : eaScreenToWorld(eaCanvas.width / 2, eaCanvas.height / 2);
+        let widthFt = fixedWidthFt;
+        let heightFt = fixedHeightFt;
 
-        const wInput = prompt('ويڪر (Width) فوٽن ۾ لکو:', defW > 0 ? defW : 100);
-        if (wInput === null) return;
-        const hInput = prompt('ڊيگهه (Height) فوٽن ۾ لکو:', defH > 0 ? defH : 100);
-        if (hInput === null) return;
+        if (!widthFt || !heightFt) {
+          const xs = rawPts.map(p => p.x), ys = rawPts.map(p => p.y);
+          const defW = rawPts.length >= 2 ? Math.round((Math.max(...xs) - Math.min(...xs)) * eaScaleFtPerPx) : 660;
+          const defH = rawPts.length >= 2 ? Math.round((Math.max(...ys) - Math.min(...ys)) * eaScaleFtPerPx) : 1056;
 
-        const wPx = parseFloat(wInput) / eaScaleFtPerPx;
-        const hPx = parseFloat(hInput) / eaScaleFtPerPx;
+          const wInput = prompt('ويڪر (Width) فوٽن ۾ لکو:', defW > 0 ? defW : 660);
+          if (wInput === null) return;
+          const hInput = prompt('ڊيگهه (Height) فوٽن ۾ لکو:', defH > 0 ? defH : 1056);
+          if (hInput === null) return;
+
+          widthFt = parseFloat(wInput);
+          heightFt = parseFloat(hInput);
+        }
+
+        const wPx = widthFt / eaScaleFtPerPx;
+        const hPx = heightFt / eaScaleFtPerPx;
         if (isNaN(wPx) || isNaN(hPx) || wPx <= 0 || hPx <= 0) return;
 
         plot.utaroPoints = [
@@ -2339,8 +2365,13 @@
         ];
         eaSaveData();
         eaScheduleDraw();
-        eaShowToast(`✅ اوتاري تي پڪو 90° چوڪنڊو تيار: ${wInput}' × ${hInput}'`);
+        eaShowToast(`✅ اوتاري تي پڪو 90° چوڪنڊو تيار: ${widthFt}' × ${heightFt}'`);
       }
+    }
+
+    /* هڪ ڪلڪ تي سڌو 16 ايڪڙ بلاڪ (660 × 1056 فوٽ) بيهارڻ */
+    function eaPlace16AcreBlock() {
+      eaAutoSquarePlot(660, 1056);
     }
 
     /* Save Measured Land directly into Farm Land Records & Saved Plots */
