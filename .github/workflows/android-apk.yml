@@ -30,6 +30,24 @@ jobs:
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
+      - name: Generate Permanent Keystore (Only Once)
+        run: |
+          if [ ! -f madina-release-v2.keystore ]; then
+            keytool -genkey -v \
+              -keystore madina-release-v2.keystore \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias "${{ secrets.KEY_ALIAS }}" \
+              -storepass "${{ secrets.KEYSTORE_PASSWORD }}" \
+              -keypass "${{ secrets.KEY_PASSWORD }}" \
+              -dname "CN=Madina Farm, O=Alamdin, L=Sujawal, S=Sindh, C=PK"
+
+            git config --global user.name "github-actions[bot]"
+            git config --global user.email "github-actions[bot]@users.noreply.github.com"
+            git add madina-release-v2.keystore
+            git commit -m "Add new permanent release keystore [skip ci]"
+            git push
+          fi
+
       - name: Build Signed Release APK with Custom Icon & Location
         run: |
           mkdir -p www
@@ -94,7 +112,7 @@ jobs:
             madina-farm-aligned.apk
 
           $BUILD_TOOLS/apksigner sign \
-            --ks madina-release.keystore \
+            --ks madina-release-v2.keystore \
             --ks-key-alias "${{ secrets.KEY_ALIAS }}" \
             --ks-pass "pass:${{ secrets.KEYSTORE_PASSWORD }}" \
             --key-pass "pass:${{ secrets.KEY_PASSWORD }}" \
