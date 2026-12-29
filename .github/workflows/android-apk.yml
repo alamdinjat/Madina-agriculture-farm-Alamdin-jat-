@@ -30,19 +30,13 @@ jobs:
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Decode Keystore
-        run: |
-          if [ -z "${{ secrets.KEYSTORE_BASE64 }}" ]; then
-            echo "ERROR: KEYSTORE_BASE64 secret is missing!"
-            exit 1
-          fi
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > madina-farm.jks
-
       - name: Build Signed Release APK with Custom Icon & Location
         run: |
           mkdir -p www
           cp index.html www/
           [ -f manifest.json ] && cp manifest.json www/ || true
+          [ -f manifest.webmanifest ] && cp manifest.webmanifest www/ || true
+          [ -f service-worker.js ] && cp service-worker.js www/ || true
           [ -f sw.js ] && cp sw.js www/ || true
           [ -f icon.png ] && cp icon.png www/ || true
           [ -f icon-192.png ] && cp icon-192.png www/ || true
@@ -100,7 +94,7 @@ jobs:
             madina-farm-aligned.apk
 
           $BUILD_TOOLS/apksigner sign \
-            --ks madina-farm.jks \
+            --ks madina-release.keystore \
             --ks-key-alias "${{ secrets.KEY_ALIAS }}" \
             --ks-pass "pass:${{ secrets.KEYSTORE_PASSWORD }}" \
             --key-pass "pass:${{ secrets.KEY_PASSWORD }}" \
