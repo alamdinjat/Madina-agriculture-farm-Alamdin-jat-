@@ -366,8 +366,12 @@
               <button type="button" class="ea-m-btn" id="eaBtnModeUtaro" onclick="eaSwitchMode('utaro')">📄 اوتارو فوٽو</button>
             </div>
             <div class="ea-m-row" id="eaMapLayerRow">
-              <button type="button" class="ea-m-btn" onclick="eaSetMapStyle('sat')">🛰 سيٽلائيٽ (Satellite)</button>
-              <button type="button" class="ea-m-btn" onclick="eaSetMapStyle('street')">روڊ نقشو (Street)</button>
+              <button type="button" class="ea-m-btn primary" id="eaStyleSatBtn" onclick="eaSetMapStyle('sat')">🛰 سيٽلائيٽ</button>
+              <button type="button" class="ea-m-btn" id="eaStyleHybBtn" onclick="eaSetMapStyle('hybrid')">🌐 هائبرڊ</button>
+              <button type="button" class="ea-m-btn" id="eaStyleStrBtn" onclick="eaSetMapStyle('street')">روڊ نقشو</button>
+            </div>
+            <div class="ea-m-row">
+              <button type="button" class="ea-m-btn blue" onclick="eaToggleMenu();eaAutoSquarePlot()">📐 90° سڌو چوڪنڊو (0 فرق)</button>
             </div>
           </div>
 
@@ -2026,23 +2030,38 @@
       }
       return Math.abs(total * EA_EARTH_R * EA_EARTH_R / 2) * 10.7639104167;
     }
+    function eaBuildTileUrl(z, wrappedX, y, style) {
+      const sub = (wrappedX + y) % 4;
+      if (style === 'sat') {
+        return `https://mt${sub}.google.com/vt/lyrs=s&x=${wrappedX}&y=${y}&z=${z}`;
+      }
+      if (style === 'hybrid') {
+        return `https://mt${sub}.google.com/vt/lyrs=y&x=${wrappedX}&y=${y}&z=${z}`;
+      }
+      return `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`;
+    }
+
     function eaGetTileImage(z, x, y, style) {
       const maxTile = Math.pow(2, z), wrappedX = ((x % maxTile) + maxTile) % maxTile;
       if (y < 0 || y >= maxTile) return null;
       const key = `${style}_${z}_${wrappedX}_${y}`;
       if (eaTileCache.has(key)) return eaTileCache.get(key);
-      if (eaTileCache.size > 400) eaTileCache.delete(eaTileCache.keys().next().value);
-      const img = new Image(); img.crossOrigin = 'anonymous';
-      const sub = (wrappedX + y) % 4;
-      const tileUrl = style === 'sat'
-        ? `https://mt${sub}.google.com/vt/lyrs=y&x=${wrappedX}&y=${y}&z=${z}`
-        : `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`;
+      if (eaTileCache.size > 800) eaTileCache.delete(eaTileCache.keys().next().value);
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      const tileUrl = eaBuildTileUrl(z, wrappedX, y, style);
       img.onload = () => eaScheduleDraw();
+
       const loadFromCache = async () => {
         if (!('caches' in window)) return false;
         try {
           const cache = await caches.open('madina-satellite-offline-v1');
-          const match = await cache.match(tileUrl);
+          let match = await cache.match(tileUrl);
+          if (!match && (style === 'sat' || style === 'hybrid')) {
+            const altStyle = style === 'sat' ? 'hybrid' : 'sat';
+            match = await cache.match(eaBuildTileUrl(z, wrappedX, y, altStyle));
+          }
           if (match) {
             const blob = await match.blob();
             img.src = URL.createObjectURL(blob);
@@ -2051,7 +2070,9 @@
         } catch (_) {}
         return false;
       };
+
       img.onerror = () => { loadFromCache(); };
+
       if (!navigator.onLine) {
         loadFromCache().then(hit => { if (!hit) img.src = tileUrl; });
       } else {
@@ -2246,6 +2267,80 @@
         eaCtx.fillText(degTxt, degX, degY);
       }
       eaUpdateHUD();
+    }
+
+    /* Auto-Square / Perfect 90°/180°/270°/360° Rectangle (Zero Closing Error) */
+    function eaAutoSquarePlot() {
+      const plot = eaGetActivePlot();
+      const rawPts = eaGetActivePoints(plot);
+      if (rawPts.length < 2) {
+        eaShowToast('⚠️ سڌو چوڪنڊو (90°) ٺاهڻ لاءِ پهرين گهٽ ۾ گهٽ 2 پوائنٽون هڻو، يا پهرين ڪنڊ رکي ماپ لکو.');
+        return;
+      }
+
+      if (eaAppMode === 'map') {
+        const start = rawPts[0];
+        const lats = rawPts.map(p => p.lat);
+        const lngs = rawPts.map(p => p.lng);
+        const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+        const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+
+        const defWidth = Math.round(eaGeoDistFt({ lat: start.lat, lng: minLng }, { lat: start.lat, lng: maxLng }));
+        const defHeight = Math.round(eaGeoDistFt({ lat: minLat, lng: start.lng }, { lat: maxLat, lng: start.lng }));
+
+        const wInput = prompt('اوڀر-اولهه ويڪر (Width) فوٽن ۾ لکو:', defWidth > 0 ? defWidth : 660);
+        if (wInput === null) return;
+        const hInput = prompt('اتر-ڏکڻ ڊيگهه (Height) فوٽن ۾ لکو:', defHeight > 0 ? defHeight : 1056);
+        if (hInput === null) return;
+
+        const widthFt = parseFloat(wInput);
+        const heightFt = parseFloat(hInput);
+        if (isNaN(widthFt) || isNaN(heightFt) || widthFt <= 0 || heightFt <= 0) {
+          eaShowToast('⚠️ مهرباني ڪري صحيح فوٽ لکو!');
+          return;
+        }
+
+        const ftToMeters = 0.3048;
+        const metersPerDegLat = 111320;
+        const metersPerDegLng = 111320 * Math.cos(start.lat * Math.PI / 180);
+
+        const dLat = (heightFt * ftToMeters) / metersPerDegLat;
+        const dLng = (widthFt * ftToMeters) / metersPerDegLng;
+
+        plot.mapPoints = [
+          { lat: start.lat, lng: start.lng },
+          { lat: start.lat, lng: start.lng + dLng },
+          { lat: start.lat - dLat, lng: start.lng + dLng },
+          { lat: start.lat - dLat, lng: start.lng }
+        ];
+        eaSaveData();
+        eaScheduleDraw();
+        eaShowToast(`✅ پڪو 90° چوڪنڊو تيار: ${widthFt}' × ${heightFt}' (0 فرق)`);
+      } else {
+        const start = rawPts[0];
+        const xs = rawPts.map(p => p.x), ys = rawPts.map(p => p.y);
+        const defW = Math.round((Math.max(...xs) - Math.min(...xs)) * eaScaleFtPerPx);
+        const defH = Math.round((Math.max(...ys) - Math.min(...ys)) * eaScaleFtPerPx);
+
+        const wInput = prompt('ويڪر (Width) فوٽن ۾ لکو:', defW > 0 ? defW : 100);
+        if (wInput === null) return;
+        const hInput = prompt('ڊيگهه (Height) فوٽن ۾ لکو:', defH > 0 ? defH : 100);
+        if (hInput === null) return;
+
+        const wPx = parseFloat(wInput) / eaScaleFtPerPx;
+        const hPx = parseFloat(hInput) / eaScaleFtPerPx;
+        if (isNaN(wPx) || isNaN(hPx) || wPx <= 0 || hPx <= 0) return;
+
+        plot.utaroPoints = [
+          { x: start.x, y: start.y },
+          { x: start.x + wPx, y: start.y },
+          { x: start.x + wPx, y: start.y + hPx },
+          { x: start.x, y: start.y + hPx }
+        ];
+        eaSaveData();
+        eaScheduleDraw();
+        eaShowToast(`✅ اوتاري تي پڪو 90° چوڪنڊو تيار: ${wInput}' × ${hInput}'`);
+      }
     }
 
     /* Save Measured Land directly into Farm Land Records & Saved Plots */
@@ -2600,7 +2695,16 @@
       if (rLbl) rLbl.textContent = (mode === 'utaro' ? '5.' : '4.') + ' ڊبل چيڪ رپورٽ ۽ ڪيلڪيوليٽر';
       eaScheduleDraw();
     }
-    function eaSetMapStyle(st) { eaMapStyle = st; eaScheduleDraw(); }
+    function eaSetMapStyle(st) {
+      eaMapStyle = st;
+      const bSat = document.getElementById('eaStyleSatBtn');
+      const bHyb = document.getElementById('eaStyleHybBtn');
+      const bStr = document.getElementById('eaStyleStrBtn');
+      if (bSat) bSat.classList.toggle('primary', st === 'sat');
+      if (bHyb) bHyb.classList.toggle('primary', st === 'hybrid');
+      if (bStr) bStr.classList.toggle('primary', st === 'street');
+      eaScheduleDraw();
+    }
     function eaLoadUtaroImage(e) {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
@@ -3832,20 +3936,24 @@
         eaShowToast("📍 لوڪيشن محفوظ ٿي وئي (تصويرون انٽرنيٽ آن ٿيڻ تي ڪيش ٿينديون)");
         return;
       }
-      eaShowToast("⏳ آف لائن نقشي لاءِ ٽائلز محفوظ ٿي رهيا آهن...");
+      eaShowToast("⏳ آف لائن نقشي لاءِ زوم 14 کان 19 تائين ٽائلز محفوظ ٿي رهيا آهن...");
       let savedCount = 0;
-      const zoomLevels = [...new Set([Math.max(14, Math.round(eaMapZoom) - 1), Math.round(eaMapZoom), Math.min(18, Math.round(eaMapZoom) + 1)])];
+      const zoomLevels = [14, 15, 16, 17, 18, 19];
+      const stylesToSave = eaMapStyle === 'street' ? ['street'] : [eaMapStyle, eaMapStyle === 'sat' ? 'hybrid' : 'sat'];
       const urls = [];
       for(const z of zoomLevels){
         const cPx = eaLatLngToWorldPx(eaMapLat, eaMapLng, z);
         const cx = Math.floor(cPx.x / 256), cy = Math.floor(cPx.y / 256);
-        for(let dx = -1; dx <= 1; dx++){
-          for(let dy = -1; dy <= 1; dy++){
-            const tx = cx + dx, ty = cy + dy;
-            const sub = Math.abs(tx + ty) % 4;
-            urls.push(eaMapStyle === "sat"
-              ? `https://mt${sub}.google.com/vt/lyrs=y&x=${tx}&y=${ty}&z=${z}`
-              : `https://tile.openstreetmap.org/${z}/${tx}/${ty}.png`);
+        const span = z <= 16 ? 1 : 2;
+        for(let dx = -span; dx <= span; dx++){
+          for(let dy = -span; dy <= span; dy++){
+            const maxT = Math.pow(2, z);
+            const tx = ((cx + dx) % maxT + maxT) % maxT;
+            const ty = cy + dy;
+            if(ty < 0 || ty >= maxT) continue;
+            for(const st of stylesToSave){
+              urls.push(eaBuildTileUrl(z, tx, ty, st));
+            }
           }
         }
       }
@@ -3860,7 +3968,7 @@
             }
           }catch(_){}
         }));
-        eaShowToast(`✅ "${cleanName}" ۽ ${savedCount} سيٽلائيٽ ٽائل آف لائن لاءِ محفوظ ٿي ويا!`);
+        eaShowToast(`✅ "${cleanName}" ۽ ${savedCount} سيٽلائيٽ/هائبرڊ ٽائل (زوم 14-19) آف لائن محفوظ ٿي ويا!`);
       }catch(_){
         eaShowToast("✅ لوڪيشن محفوظ ٿي وئي!");
       }
