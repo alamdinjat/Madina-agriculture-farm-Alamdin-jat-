@@ -30,25 +30,7 @@ jobs:
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Generate Permanent Keystore (Only Once)
-        run: |
-          if [ ! -f madina-release-v2.keystore ]; then
-            keytool -genkey -v \
-              -keystore madina-release-v2.keystore \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -alias "${{ secrets.KEY_ALIAS }}" \
-              -storepass "${{ secrets.KEYSTORE_PASSWORD }}" \
-              -keypass "${{ secrets.KEY_PASSWORD }}" \
-              -dname "CN=Madina Farm, O=Alamdin, L=Sujawal, S=Sindh, C=PK"
-
-            git config --global user.name "github-actions[bot]"
-            git config --global user.email "github-actions[bot]@users.noreply.github.com"
-            git add madina-release-v2.keystore
-            git commit -m "Add new permanent release keystore [skip ci]"
-            git push
-          fi
-
-      - name: Build Signed Release APK with Custom Icon & Location
+      - name: Build Debug APK
         run: |
           mkdir -p www
           cp index.html www/
@@ -65,7 +47,7 @@ jobs:
           [ ! -d "android" ] && npx cap add android
           npx cap sync android
 
-          # Add permissions safely (with required="false" for GPS hardware)
+          # Add location permissions safely
           sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />|' android/app/src/main/AndroidManifest.xml
 
           # Ensure mavenCentral uses Google mirror
@@ -80,51 +62,26 @@ jobs:
           if [ -n "$ICON_SRC" ]; then
             rm -rf android/app/src/main/res/mipmap-anydpi-v26
             rm -f android/app/src/main/res/mipmap-*/*.webp
-
             convert "$ICON_SRC" -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher.png
             convert "$ICON_SRC" -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
-
             convert "$ICON_SRC" -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher.png
             convert "$ICON_SRC" -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
-
             convert "$ICON_SRC" -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
             convert "$ICON_SRC" -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
-
             convert "$ICON_SRC" -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
             convert "$ICON_SRC" -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
-
             convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
             convert "$ICON_SRC" -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
           fi
 
-          # Update versionCode so new installs don't conflict
+          # Update versionCode
           sed -i "s/versionCode [0-9]*/versionCode $((100 + GITHUB_RUN_NUMBER))/" android/app/build.gradle
           sed -i "s/versionName \".*\"/versionName \"5.9.${GITHUB_RUN_NUMBER}\"/" android/app/build.gradle
 
-          # Build unsigned Release APK
-          cd android && chmod +x gradlew && ./gradlew assembleRelease --max-workers=2
+          # Build auto-signed Debug APK
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --max-workers=2
           cd ..
-
-          # Align and Sign APK with permanent keystore (Full Compatibility)
-          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
-          $BUILD_TOOLS/zipalign -f -p 4 \
-            android/app/build/outputs/apk/release/app-release-unsigned.apk \
-            madina-farm-aligned.apk
-
-          $BUILD_TOOLS/apksigner sign \
-            --ks madina-release-v2.keystore \
-            --ks-key-alias "${{ secrets.KEY_ALIAS }}" \
-            --ks-pass "pass:${{ secrets.KEYSTORE_PASSWORD }}" \
-            --key-pass "pass:${{ secrets.KEY_PASSWORD }}" \
-            --v1-signing-enabled true \
-            --v2-signing-enabled true \
-            --v3-signing-enabled true \
-            --min-sdk-version 22 \
-            --out madina-farm.apk \
-            madina-farm-aligned.apk
-
-          # Verify signature
-          $BUILD_TOOLS/apksigner verify --verbose --print-certs madina-farm.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk madina-farm.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
@@ -137,7 +94,7 @@ jobs:
         with:
           tag_name: v5.9.${{ github.run_number }}
           name: Madina Farm v5.9.${{ github.run_number }}
-          body: "Madina Agriculture Farm Android APK (Permanently Signed Release, V1/V2/V3 Signing, Min SDK 22, HD Icon, GPS Location & Cloud Sync)"
+          body: "Madina Agriculture Farm Android APK (Clean Auto-Signed Build)"
           files: madina-farm.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
