@@ -272,6 +272,9 @@
           <strong data-i18n="tileCalc">فصل ورهاست ۽ فوري وزن ڪيلڪيوليٽر</strong>
           <small data-i18n="tileCalcSub">هاري/زميندار ورهاست، مڻ ۽ ڪلو ريٽ، واپاري ڪٽوتي (0-15) ۽ چونڊائي/لائي (0-20)</small>
         </button>
+        <button type="button" class="tile" style="grid-column:span 2" onclick="show('doctor')">
+          <span class="ico">🌿</span><strong>فصل ڊاڪٽر (Claude AI)</strong><small>فوٽو مان بيماري، دوا ۽ ڀاڻ بابت صلاح</small>
+        </button>
       </div>
 
       <div class="apk-banner">
@@ -673,6 +676,27 @@
     </section>
 
     <!-- WEATHER SECTION -->
+    <section id="doctor" class="hidden">
+      <div class="panel">
+        <h2>🌿 فصل ڊاڪٽر (Claude AI)</h2>
+        <div class="row">
+          <button type="button" class="primary" onclick="document.getElementById('cdCam').click()">📷 فوٽو ڪڍو</button>
+          <button type="button" class="secondary" onclick="document.getElementById('cdGal').click()">🖼 گيلري</button>
+        </div>
+        <input type="file" id="cdCam" accept="image/*" capture="environment" hidden onchange="cdPick(this)">
+        <input type="file" id="cdGal" accept="image/*" hidden onchange="cdPick(this)">
+        <img id="cdImg" alt="" style="max-width:100%;border-radius:12px;margin-top:10px;display:none">
+        <label style="display:block;margin-top:10px">فصل ۽ مسئلو (يا ڪو سوال)</label>
+        <textarea id="cdQ" rows="3" style="width:100%" placeholder="مثال: ساريون، پن پيلا ٿي رهيا آهن"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button type="button" class="primary" onclick="cdFree()">🆓 Claude ايپ ۾ مفت پڇو</button>
+          <button type="button" class="secondary" id="cdBtn" onclick="cdAsk()">🤖 هتي ئي جواب (API key)</button>
+        </div>
+        <div id="cdOut" style="white-space:pre-wrap;line-height:1.8;margin-top:10px"></div>
+        <p class="muted">⚠️ AI کان غلطي ٿي سگهي ٿي. دوا وجهڻ کان اڳ زرعي آفيسر کان پڪ ڪريو ۽ مقدار دوا جي ليبل مطابق رکو.</p>
+      </div>
+    </section>
+
     <section id="weather" class="hidden">
       <div class="panel">
         <h2 data-i18n="weaHead">⛅ موسم جو حال</h2>
@@ -2141,7 +2165,29 @@
         } else document.getElementById('eaLiveArrowTxt').textContent = `0.0 ft | 0° N`;
       }
     }
-    function eaDraw() {
+    function eaFindBestCachedTile(z, tx, ty, style) {
+      let tile = eaGetTileImage(z, tx, ty, style);
+      if (tile && tile.complete && tile.naturalWidth > 0) {
+        return { img: tile, sx: 0, sy: 0, sw: 256, sh: 256 };
+      }
+      for (let dz = 1; dz <= 4; dz++) {
+        const pz = z - dz;
+        if (pz < 4) break;
+        const scale = Math.pow(2, dz);
+        const ptx = Math.floor(tx / scale);
+        const pty = Math.floor(ty / scale);
+        const pTile = eaGetTileImage(pz, ptx, pty, style);
+        if (pTile && pTile.complete && pTile.naturalWidth > 0) {
+          const sw = 256 / scale;
+          const sx = (tx % scale) * sw;
+          const sy = (ty % scale) * sw;
+          return { img: pTile, sx, sy, sw, sh: sw };
+        }
+      }
+      return null;
+    }
+
+    function eaDraw()
       eaCtx.fillStyle = '#111827'; eaCtx.fillRect(0, 0, eaCanvas.width, eaCanvas.height);
       if (eaAppMode === 'map') {
         const z = Math.round(eaMapZoom), cPx = eaLatLngToWorldPx(eaMapLat, eaMapLng, z);
@@ -2154,8 +2200,8 @@
         for (let tx = startX; tx <= endX; tx++) {
           for (let ty = startY; ty <= endY; ty++) {
             const sx = Math.round(tx * 256 - cPx.x), sy = Math.round(ty * 256 - cPx.y);
-            const tile = eaGetTileImage(z, tx, ty, eaMapStyle);
-            if (tile && tile.complete && tile.naturalWidth > 0) eaCtx.drawImage(tile, sx, sy, 256, 256);
+            const best = eaFindBestCachedTile(z, tx, ty, eaMapStyle);
+            if (best) eaCtx.drawImage(best.img, best.sx, best.sy, best.sw, best.sh, sx, sy, 256, 256);
             else { eaCtx.fillStyle = '#16202e'; eaCtx.fillRect(sx, sy, 256, 256); eaCtx.strokeStyle = '#1f2d40'; eaCtx.strokeRect(sx, sy, 256, 256); }
           }
         }
@@ -2858,6 +2904,32 @@
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      // Offline Deh Map Image Overlay
+      if (window._dehImgObj && window._dehImgObj.complete && geoBaseClicks.length === 3) {
+        const lat0 = geoBaseClicks.reduce((s, p) => s + p.lat, 0) / 3;
+        const lon0 = geoBaseClicks.reduce((s, p) => s + p.lng, 0) / 3;
+        const [cx, cy] = latLonToCanvas(lat0, lon0);
+        const pTL = geoBaseClicks[0];
+        const pTR = geoBaseClicks[1];
+        const pBL = geoBaseClicks[2];
+        const [xTL, yTL] = latLonToCanvas(pTL.lat, pTL.lng);
+        const [xTR, yTR] = latLonToCanvas(pTR.lat, pTR.lng);
+        const [xBL, yBL] = latLonToCanvas(pBL.lat, pBL.lng);
+
+        const w = Math.hypot(xTR - xTL, yTR - yTL) * (dehCurrentScale || 1.0);
+        const h = Math.hypot(xBL - xTL, yBL - yTL) * (dehCurrentScale || 1.0);
+        const opacity = (Number(document.getElementById("dehOpacity")?.value || 65)) / 100;
+        const brightness = (Number(document.getElementById("dehBrightness")?.value || 100)) / 100;
+
+        ctx.save();
+        ctx.globalAlpha = opacity;
+        ctx.filter = `brightness(${brightness})`;
+        ctx.translate(cx, cy);
+        ctx.rotate((overlayRotation || 0) * Math.PI / 180);
+        ctx.drawImage(window._dehImgObj, -w / 2, -h / 2, w, h);
+        ctx.restore();
+      }
+
       if(mapActionMode === "calibrate" && geoClicks.length > 0 && geoClicks.length < 3){
         const labels = ["TL", "TR", "BL"];
         geoClicks.forEach((gp, idx) => {
@@ -3131,6 +3203,7 @@
       dehUrl = URL.createObjectURL(f);
       const probe = new Image();
       probe.onload = () => {
+        window._dehImgObj = probe;
         dehAspectRatio = (probe.naturalWidth && probe.naturalHeight) ? (probe.naturalWidth / probe.naturalHeight) : 1.0;
         placeDehAtCenter();
         closeLandDrawer();
@@ -3231,7 +3304,7 @@
     function clearDehOverlay(){
       if(dehOverlay && map) map.removeLayer(dehOverlay);
       if(dehUrl) URL.revokeObjectURL(dehUrl);
-      dehOverlay = null; geoClicks = []; geoBaseClicks = []; overlayRotation = 0; dehCurrentScale = 1.0; dehUrl = null;
+      dehOverlay = null; window._dehImgObj = null; geoClicks = []; geoBaseClicks = []; overlayRotation = 0; dehCurrentScale = 1.0; dehUrl = null;
       updateQuickDehBar();
       const inp = document.getElementById("dehImage"); if(inp) inp.value = "";
       mapActionMode = "measure";
@@ -3759,6 +3832,16 @@
       if(!isoStr || !isoStr.includes("T")) return "--";
       return isoStr.split("T")[1].slice(0, 5);
     }
+    function tenDayHtml(d){
+      const v=(k,i)=>d[k]?.[i] ?? "--";
+      const rows=(d.time||[]).map((t,i)=>{
+        const c=d.weather_code?.[i], g=d.wind_gusts_10m_max?.[i]||0;
+        const sky=c>=95?"⛈️ طوفان/گجگوڙ":c>=80?"🌦️ مينهن جا وسڪارا":c>=51?"🌧️ برسات":c>=45?"🌫️ ڌنڌ":c>=2?"⛅ ڪڪر":"☀️ صاف";
+        return `<div style="border-top:1px solid var(--line);padding:6px 0"><b>${t.split("-").reverse().join("-")}</b> ${sky}${g>=50?" ⚠️ تيز هوا":""}<br>🌡️ ${v("temperature_2m_max",i)}° / ${v("temperature_2m_min",i)}° • 🌧️ ${v("precipitation_sum",i)} mm (${v("precipitation_probability_max",i)}%) • 💨 ${v("wind_speed_10m_max",i)} (جهوٽو ${v("wind_gusts_10m_max",i)}) km/h</div>`;
+      }).join("");
+      return `<h3>📅 10 ڏينهن جي اڳڪٿي</h3><div style="font-size:13px">${rows}</div><div class="muted">اڳڪٿي اندازو آهي، پڪ ناهي. پري وارا ڏينهن بدلجي سگهن ٿا.</div>`;
+    }
+
     async function loadWeather(){
       const box = document.getElementById("weatherBox");
       const rainBanner = document.getElementById("liveRainBanner");
@@ -3780,7 +3863,7 @@
 
       box.innerHTML = `<h3>${esc(placeName)}</h3><div class="muted">موسم جي ڄاڻ حاصل ٿي رهي آهي...</div>`;
       try{
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,rain,precipitation,cloud_cover,wind_speed_10m&daily=sunrise,sunset,rain_sum,precipitation_sum&timezone=auto`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,rain,precipitation,cloud_cover,wind_speed_10m&daily=sunrise,sunset,rain_sum,precipitation_sum,weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max&forecast_days=10&timezone=auto`;
         const res = await fetch(url);
         const data = await res.json();
         const cur = data.current || {};
@@ -3810,6 +3893,7 @@
             ☁️ <b>ڪڪر:</b> ${cloud}%<br>
             🌅 <b>سج اڀرڻ:</b> ${sunrise}  |  🌇 <b>سج لهڻ:</b> ${sunset}
           </div>
+          ${tenDayHtml(daily)}
         `;
         const rainHtml = `🌧️ <b>لائيو برسات اسٽيٽس:</b> ${rainStatusText}`;
         savedCache[cacheKey] = { cardHtml, rainHtml };
@@ -4408,5 +4492,57 @@
       });
     }
   </script>
+<script>
+let cdData="", cdFile=null;
+const cdEl=id=>document.getElementById(id);
+function cdPrompt(){
+  return "تون سنڌ، پاڪستان جي هارين لاءِ زرعي ماهر آهين. سادي سنڌي ۾ جواب ڏي: 1) امڪاني بيماري يا جيت ۽ توهان کي ڪيتري پڪ آهي 2) علاج، دوا جو فعال جزو ۽ في ايڪڙ مقدار 3) ڀاڻ جي صلاح 4) احتياط. جيڪڏهن فوٽو يا ڄاڻ مان پڪ نه ٿئي ته صاف چئو ۽ وڌيڪ سوال پڇو. اندازي سان مقدار نه ٻڌاءِ.\nهاري جو سوال: "+(cdEl("cdQ").value.trim()||"فوٽو ۾ فصل جو مسئلو سڃاڻو");
+}
+function cdPick(input){
+  const f=input.files[0]; input.value=""; if(!f) return;
+  const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{
+    const k=Math.min(1,1280/Math.max(img.width,img.height)), c=document.createElement("canvas");
+    c.width=img.width*k; c.height=img.height*k; c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    const d=c.toDataURL("image/jpeg",.85); cdData=d.split(",")[1];
+    cdEl("cdImg").src=d; cdEl("cdImg").style.display="block"; URL.revokeObjectURL(url);
+    c.toBlob(b=>cdFile=new File([b],"fasal.jpg",{type:"image/jpeg"}),"image/jpeg",.85);
+  };
+  img.onerror=()=>cdEl("cdOut").textContent="هي فوٽو کلي نه سگهيو.";
+  img.src=url;
+}
+async function cdFree(){
+  const text=cdPrompt(), out=cdEl("cdOut");
+  if(cdFile && navigator.canShare?.({files:[cdFile]})){
+    navigator.clipboard?.writeText(text).catch(()=>{});
+    try{ await navigator.share({files:[cdFile],text}); out.textContent="Claude چونڊيو. سوال نه اچي ته Paste ڪريو."; return; }
+    catch(e){ if(e.name==="AbortError") return; }
+  }
+  window.open("https://claude.ai/new","_blank");
+  try{ await navigator.clipboard.writeText(text); out.textContent="سوال ڪاپي ٿي ويو. Claude ۾ Paste ڪريو ۽ فوٽو پاڻ لڳايو."; }
+  catch(_){ out.textContent="هي سوال ڪاپي ڪري Claude ۾ وجهو ۽ فوٽو لڳايو:\n\n"+text; }
+}
+async function cdAsk(){
+  const out=cdEl("cdOut"), btn=cdEl("cdBtn");
+  if(!cdData && !cdEl("cdQ").value.trim()){ out.textContent="پهرين فوٽو وجهو يا سوال لکو."; return; }
+  let key=localStorage.getItem("mf_claude_key");
+  if(!key){
+    key=(prompt("پنهنجي Claude API key وجهو (هي پئسن واري آهي):")||"").trim();
+    if(!key) return;
+    localStorage.setItem("mf_claude_key",key);
+  }
+  const content=[];
+  if(cdData) content.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:cdData}});
+  content.push({type:"text",text:cdPrompt()});
+  btn.disabled=true; out.textContent="جاچ ٿي رهي آهي...";
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-6",max_tokens:4000,messages:[{role:"user",content}]})});
+    const d=await r.json();
+    if(!r.ok){ if(r.status===401) localStorage.removeItem("mf_claude_key"); throw new Error(d.error?.message||r.status); }
+    out.textContent=d.content.filter(b=>b.type==="text").map(b=>b.text).join("\n")+(d.stop_reason==="max_tokens"?"\n\n(جواب اڌ ۾ ڪٽجي ويو)":"");
+  }catch(e){ out.textContent="جواب نه مليو: "+e.message; }
+  finally{ btn.disabled=false; }
+}
+</script>
 </body>
 </html>
