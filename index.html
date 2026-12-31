@@ -2187,7 +2187,7 @@
       return null;
     }
 
-    function eaDraw()
+    function eaDraw() {
       eaCtx.fillStyle = '#111827'; eaCtx.fillRect(0, 0, eaCanvas.width, eaCanvas.height);
       if (eaAppMode === 'map') {
         const z = Math.round(eaMapZoom), cPx = eaLatLngToWorldPx(eaMapLat, eaMapLng, z);
