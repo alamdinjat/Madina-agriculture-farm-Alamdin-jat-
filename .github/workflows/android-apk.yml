@@ -105,9 +105,9 @@ jobs:
           cd android && chmod +x gradlew && ./gradlew assembleRelease --max-workers=2
           cd ..
 
-          # Align and Sign APK with permanent keystore (V1, V2, V3 enabled)
+          # Align and Sign APK with permanent keystore (Full Compatibility)
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
-          $BUILD_TOOLS/zipalign -v -p 4 \
+          $BUILD_TOOLS/zipalign -f -p 4 \
             android/app/build/outputs/apk/release/app-release-unsigned.apk \
             madina-farm-aligned.apk
 
@@ -119,11 +119,12 @@ jobs:
             --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
+            --min-sdk-version 22 \
             --out madina-farm.apk \
             madina-farm-aligned.apk
 
           # Verify signature
-          $BUILD_TOOLS/apksigner verify --verbose madina-farm.apk
+          $BUILD_TOOLS/apksigner verify --verbose --print-certs madina-farm.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
@@ -136,7 +137,7 @@ jobs:
         with:
           tag_name: v5.9.${{ github.run_number }}
           name: Madina Farm v5.9.${{ github.run_number }}
-          body: "Madina Agriculture Farm Android APK (Permanently Signed Release, V1/V2/V3 Signing, HD Icon, GPS Location & Cloud Sync)"
+          body: "Madina Agriculture Farm Android APK (Permanently Signed Release, V1/V2/V3 Signing, Min SDK 22, HD Icon, GPS Location & Cloud Sync)"
           files: madina-farm.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
