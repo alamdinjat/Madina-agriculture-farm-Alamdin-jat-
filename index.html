@@ -174,9 +174,6 @@
     .geo-cal-badge{min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:#2563eb;color:#fff;border:2px solid #fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;white-space:nowrap;transform:translate(-50%,-50%)}
     @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
   </style>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
   <header>
@@ -3089,7 +3086,16 @@
       window.open("https://claude.ai/new", "_blank");
     }
 
-    /* ================= FIREBASE CLOUD AUTH & SYNC ================= */
+  </script>
+
+  <!-- Firebase SDKs (v10 Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    /* ================= FIREBASE CLOUD AUTH & SYNC (FIXED) ================= */
+    // هتي پنهنجي Firebase Console جي اصل Config پيسٽ ڪريو
     const firebaseConfig = {
       apiKey: "AIzaSyAZ-PMjlYeuZ0gOIkPGi4_6PgqAYxLnUyw",
       authDomain: "madina-farm-app.firebaseapp.com",
@@ -3100,164 +3106,189 @@
       measurementId: "G-EQN3P1WEWN"
     };
 
-    let fbApp = null, fbAuth = null, fbDb = null, currentCloudUser = null, syncTimeout = null;
+    let auth = null;
+    let db = null;
     try {
-      if (typeof firebase !== "undefined") {
-        fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
-        fbAuth = firebase.auth();
-        fbDb = firebase.firestore();
-        fbAuth.onAuthStateChanged(async (user) => {
-          currentCloudUser = user;
-          updateAuthUI(user);
-          if (user) {
-            await pullCloudToLocal(user.uid);
-          }
-        });
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
       }
-    } catch (err) {
-      console.error("Firebase init error:", err);
+      auth = firebase.auth();
+      db = firebase.firestore();
+    } catch (e) {
+      console.warn("Firebase init warning (add your config):", e);
     }
 
     function updateAuthUI(user) {
-      const btnHdr = document.getElementById("headerAuthBtn");
-      const btnOpen = document.getElementById("btnOpenLogin");
+      const title = document.getElementById("authCardTitle");
+      const desc = document.getElementById("authCardDesc");
+      const btnLogin = document.getElementById("btnOpenLogin");
       const btnSync = document.getElementById("btnSyncNow");
-      const btnOut = document.getElementById("btnLogout");
+      const btnLogout = document.getElementById("btnLogout");
+      const hdrBtn = document.getElementById("headerAuthBtn");
       const syncSt = document.getElementById("cloudSyncStatus");
-      const cardTitle = document.getElementById("authCardTitle");
-      const cardDesc = document.getElementById("authCardDesc");
+
       if (user) {
-        if (btnHdr) btnHdr.textContent = "☁️ " + (user.email ? user.email.split("@")[0] : "اڪائونٽ");
-        if (btnOpen) btnOpen.classList.add("hidden");
+        const shortName = (user.email || "").split("@")[0];
+        if (title) title.textContent = "☁️ آن لائن اڪائونٽ جڙيل آهي";
+        if (desc) desc.textContent = "توهان جو سمورو رڪارڊ پاڻمرادو ڪلائوڊ ۾ محفوظ ٿي رهيو آهي.";
+        if (btnLogin) btnLogin.classList.add("hidden");
         if (btnSync) btnSync.classList.remove("hidden");
-        if (btnOut) btnOut.classList.remove("hidden");
-        if (syncSt) { syncSt.classList.remove("hidden"); syncSt.textContent = "✅ لاگ ان: " + (user.email || ""); }
-        if (cardTitle) cardTitle.textContent = "☁️ آن لائن اڪائونٽ جڙيل آهي";
-        if (cardDesc) cardDesc.textContent = "توهان جو سمورو ريڪارڊ پاڻمرادو ڪلائوڊ ۾ محفوظ ٿي رهيو آهي.";
+        if (btnLogout) btnLogout.classList.remove("hidden");
+        if (hdrBtn) hdrBtn.textContent = "☁️ " + shortName;
+        if (syncSt) syncSt.classList.remove("hidden");
       } else {
-        if (btnHdr) btnHdr.textContent = (I18N[currentLang] && I18N[currentLang].loginBtn) || "👤 لاگ ان";
-        if (btnOpen) btnOpen.classList.remove("hidden");
+        if (title) title.textContent = "☁️ آن لائن اڪائونٽ (اي ميل لاگ ان)";
+        if (desc) desc.textContent = "لاگ ان ٿيو ته توهان جو سمورو رڪارڊ ڪلائوڊ ۾ محفوظ رهي؛ ايپ ٻيهر انسٽال ڪرڻ تي به پاڻمرادو واپس ايندو!";
+        if (btnLogin) btnLogin.classList.remove("hidden");
         if (btnSync) btnSync.classList.add("hidden");
-        if (btnOut) btnOut.classList.add("hidden");
+        if (btnLogout) btnLogout.classList.add("hidden");
+        if (hdrBtn) hdrBtn.textContent = "👤 لاگ ان";
         if (syncSt) syncSt.classList.add("hidden");
-        if (cardTitle) cardTitle.textContent = (I18N[currentLang] && I18N[currentLang].cloudTitle) || "☁️ آن لائن اڪائونٽ (اي ميل لاگ ان)";
-        if (cardDesc) cardDesc.textContent = (I18N[currentLang] && I18N[currentLang].cloudDesc) || "لاگ ان ٿيو ته توهان جو سمورو ريڪارڊ ڪلائوڊ ۾ محفوظ رهي.";
       }
+    }
+
+    if (auth) {
+      auth.onAuthStateChanged(async (user) => {
+        updateAuthUI(user);
+        if (user) {
+          await pullCloudToLocal(user.uid);
+        }
+      });
     }
 
     async function pullCloudToLocal(uid) {
-      if (!fbDb || !uid) return;
+      if (!db) return;
       try {
-        const doc = await fbDb.collection("users").doc(uid).get();
-        if (doc.exists) {
-          const data = doc.data() || {};
-          SYNC_KEYS.forEach(k => {
-            if (typeof data[k] === "string") localStorage.setItem(k, data[k]);
-          });
-          if (typeof renderPlots === "function") renderPlots();
-          if (typeof renderRecords === "function") renderRecords();
-          if (typeof renderFinance === "function") renderFinance();
-          if (typeof renderHariUI === "function") renderHariUI();
-          if (typeof renderCircles === "function") renderCircles();
-          if (typeof renderCropShareHistory === "function") renderCropShareHistory();
-          if (typeof eaLoadData === "function") { eaLoadData(); if (typeof eaUpdateHUD === "function") eaUpdateHUD(); }
-          const syncSt = document.getElementById("cloudSyncStatus");
-          if (syncSt) syncSt.textContent = "✅ ڪلائوڊ مان ريڪارڊ اپڊيٽ ٿي ويو (" + new Date().toLocaleTimeString() + ")";
-        } else {
-          await pushLocalToCloud(uid);
+        const snap = await db.collection("users").doc(uid).get();
+        if (!snap.exists) return;
+        const data = snap.data() || {};
+        const nested = data.recordsData || {};
+
+        SYNC_KEYS.forEach((key) => {
+          let val = data[key];
+          // جيڪڏهن ٻاهر واري فيلڊ خالي ("[]") هجي يا نه هجي ته recordsData مان کڻو
+          if ((!val || val === "[]" || val === "{}") && nested[key] && nested[key] !== "[]") {
+            val = nested[key];
+          }
+          if (val !== undefined && val !== null && val !== "") {
+            const strVal = typeof val === "string" ? val : JSON.stringify(val);
+            localStorage.setItem(key, strVal);
+          }
+        });
+
+        // اسڪرين جا سڀ سيڪشن فوري اپڊيٽ ڪريو
+        if (typeof renderPlots === "function") renderPlots();
+        if (typeof renderRecords === "function") renderRecords();
+        if (typeof renderFinance === "function") renderFinance();
+        if (typeof renderHariUI === "function") renderHariUI();
+        if (typeof renderCropShareHistory === "function") renderCropShareHistory();
+        if (typeof renderCircles === "function") renderCircles();
+        if (typeof eaLoadData === "function") { eaLoadData(); if (typeof eaScheduleDraw === "function") eaScheduleDraw(); }
+
+        const syncSt = document.getElementById("cloudSyncStatus");
+        if (syncSt) {
+          syncSt.textContent = "✅ ڪلائوڊ مان رڪارڊ اپڊيٽ ٿي ويو (" + new Date().toLocaleTimeString() + ")";
+          syncSt.classList.remove("hidden");
         }
       } catch (e) {
-        console.error("Pull error:", e);
+        console.error("Cloud Pull Error:", e);
       }
     }
 
-    async function pushLocalToCloud(uid) {
-      if (!fbDb || !uid) return;
+    window.syncLocalToFirebase = async function () {
+      if (!auth || !db) return;
+      const user = auth.currentUser;
+      if (!user || !navigator.onLine) return;
       try {
-        const payload = { updatedAt: new Date().toISOString() };
-        SYNC_KEYS.forEach(k => {
-          const val = localStorage.getItem(k);
-          if (val !== null) payload[k] = val;
+        const payload = { email: user.email, updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
+        const nested = {};
+        SYNC_KEYS.forEach((key) => {
+          const raw = localStorage.getItem(key) || "[]";
+          payload[key] = raw;
+          nested[key] = raw;
         });
-        await fbDb.collection("users").doc(uid).set(payload, { merge: true });
-        const syncSt = document.getElementById("cloudSyncStatus");
-        if (syncSt) syncSt.textContent = "✅ ڪلائوڊ ۾ محفوظ ٿي ويو (" + new Date().toLocaleTimeString() + ")";
+        payload.recordsData = nested;
+        await db.collection("users").doc(user.uid).set(payload, { merge: true });
       } catch (e) {
-        console.error("Push error:", e);
+        console.error("Cloud Push Error:", e);
       }
-    }
-
-    window.syncLocalToFirebase = function() {
-      if (!currentCloudUser || !fbDb) return;
-      clearTimeout(syncTimeout);
-      syncTimeout = setTimeout(() => { pushLocalToCloud(currentCloudUser.uid); }, 1200);
     };
-
-    function showAuthErr(msg, isOk) {
-      const err = document.getElementById("authErrorMsg");
-      if (!err) return;
-      err.textContent = msg;
-      err.style.background = isOk ? "#dcfce7" : "#fee2e2";
-      err.style.borderColor = isOk ? "#86efac" : "#fca5a5";
-      err.style.color = isOk ? "#166534" : "#991b1b";
-      err.classList.remove("hidden");
-    }
 
     async function handleEmailLogin() {
       const email = (document.getElementById("authEmailInput")?.value || "").trim();
       const pass = (document.getElementById("authPasswordInput")?.value || "").trim();
+      const err = document.getElementById("authErrorMsg");
+      if (err) err.classList.add("hidden");
       if (!email || pass.length < 6) {
-        return showAuthErr("مهرباني ڪري صحيح اي ميل ۽ گهٽ ۾ گهٽ 6 اکرن جو پاسورڊ لکو.", false);
+        if (err) { err.textContent = "مهرباني ڪري صحيح اي ميل ۽ گهٽ ۾ گهٽ 6 اکرن جو پاسورڊ لکو."; err.classList.remove("hidden"); }
+        return;
       }
-      if (!fbAuth) return showAuthErr("انٽرنيٽ آن ڪريو ته Firebase لوڊ ٿي سگهي.", false);
+      if (!auth) {
+        if (err) { err.textContent = "Firebase آن لائن ڪنيڪشن لاءِ پنهنجي Firebase config شامل ڪريو."; err.classList.remove("hidden"); }
+        return;
+      }
       try {
-        await fbAuth.signInWithEmailAndPassword(email, pass);
-        showAuthErr("✅ ڪاميابي سان لاگ ان ٿي ويو!", true);
-        setTimeout(() => closeAuthModal(), 800);
+        const cred = await auth.signInWithEmailAndPassword(email, pass);
+        await pullCloudToLocal(cred.user.uid);
+        closeAuthModal();
+        alert("✅ ڪلائوڊ سنڪ مڪمل ٿي ويو!");
       } catch (e) {
-        showAuthErr("لاگ ان ناڪام: " + (e.message || e.code), false);
+        if (err) { err.textContent = "لاگ ان نه ٿيو: " + e.message; err.classList.remove("hidden"); }
       }
     }
 
     async function handleEmailSignup() {
       const email = (document.getElementById("authEmailInput")?.value || "").trim();
       const pass = (document.getElementById("authPasswordInput")?.value || "").trim();
+      const err = document.getElementById("authErrorMsg");
+      if (err) err.classList.add("hidden");
       if (!email || pass.length < 6) {
-        return showAuthErr("مهرباني ڪري صحيح اي ميل ۽ گهٽ ۾ گهٽ 6 اکرن جو پاسورڊ لکو.", false);
+        if (err) { err.textContent = "مهرباني ڪري صحيح اي ميل ۽ گهٽ ۾ گهٽ 6 اکرن جو پاسورڊ لکو."; err.classList.remove("hidden"); }
+        return;
       }
-      if (!fbAuth) return showAuthErr("انٽرنيٽ آن ڪريو ته Firebase لوڊ ٿي سگهي.", false);
+      if (!auth) {
+        if (err) { err.textContent = "Firebase آن لائن ڪنيڪشن لاءِ پنهنجي Firebase config شامل ڪريو."; err.classList.remove("hidden"); }
+        return;
+      }
       try {
-        await fbAuth.createUserWithEmailAndPassword(email, pass);
-        showAuthErr("✅ نئون اڪائونٽ ٺهي ويو ۽ لاگ ان ٿي ويو!", true);
-        setTimeout(() => closeAuthModal(), 800);
+        await auth.createUserWithEmailAndPassword(email, pass);
+        await window.syncLocalToFirebase();
+        closeAuthModal();
+        alert("✅ نئون اڪائونٽ ٺهي ويو ۽ ڊيٽا محفوظ ٿي وئي!");
       } catch (e) {
-        showAuthErr("اڪائونٽ ٺاهڻ ۾ مسئلو: " + (e.message || e.code), false);
+        if (err) { err.textContent = "اڪائونٽ نه ٺهيو: " + e.message; err.classList.remove("hidden"); }
       }
     }
 
     async function handlePasswordReset() {
       const email = (document.getElementById("authEmailInput")?.value || "").trim();
-      if (!email) return showAuthErr("پهرين مٿي پنهنجو اي ميل ايڊريس لکو.", false);
-      if (!fbAuth) return showAuthErr("انٽرنيٽ آن ڪريو.", false);
+      const err = document.getElementById("authErrorMsg");
+      if (!email) {
+        if (err) { err.textContent = "پهرين پنهنجو اي ميل ايڊريس لکو."; err.classList.remove("hidden"); }
+        return;
+      }
+      if (!auth) {
+        if (err) { err.textContent = "پاسورڊ ري سيٽ لنڪ لاءِ Firebase Authentication فعال ڪريو."; err.classList.remove("hidden"); }
+        return;
+      }
       try {
-        await fbAuth.sendPasswordResetEmail(email);
-        showAuthErr("✅ پاسورڊ ري سيٽ لنڪ توهان جي اي ميل تي موڪلي وئي آهي.", true);
+        await auth.sendPasswordResetEmail(email);
+        alert("✅ پاسورڊ ري سيٽ لنڪ توهان جي اي ميل تي موڪليو ويو آهي.");
       } catch (e) {
-        showAuthErr("لنڪ موڪلڻ ۾ مسئلو: " + (e.message || e.code), false);
+        if (err) { err.textContent = "مسئلو: " + e.message; err.classList.remove("hidden"); }
       }
     }
 
     async function manualCloudSync() {
-      if (!currentCloudUser) return openAuthModal();
-      await pushLocalToCloud(currentCloudUser.uid);
-      await pullCloudToLocal(currentCloudUser.uid);
+      if (!auth || !auth.currentUser) return openAuthModal();
+      await pullCloudToLocal(auth.currentUser.uid);
       alert("✅ ڪلائوڊ سنڪ مڪمل ٿي ويو!");
     }
 
     async function logoutCloudUser() {
-      if (fbAuth) await fbAuth.signOut();
+      if (auth) await auth.signOut();
       closeAuthModal();
     }
   </script>
 </body>
-</html>is 
+</html>
