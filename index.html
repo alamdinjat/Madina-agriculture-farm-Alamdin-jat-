@@ -3081,8 +3081,7 @@
     }
     function cdFree(){
       const q = (document.getElementById("cdQ")?.value || "").trim();
-      const promptTxt = "مان سنڌ مان هاري آهيان. مهرباني ڪري سادي سنڌيءَ ۾ جواب ڏيو: فصل جي بيماري، سبب، بچاءُ ۽ سفارش ڪيل دوا يا ڀاڻ بابت صلاح ڏيو.
-سوال: " + (q || "منهنجي فصل جي فوٽو مان بيماري چيڪ ڪريو.");
+      const promptTxt = "مان سنڌ مان هاري آهيان. مهرباني ڪري سادي سنڌيءَ ۾ جواب ڏيو: فصل جي بيماري، سبب، بچاءُ ۽ سفارش ڪيل دوا يا ڀاڻ بابت صلاح ڏيو.\nسوال: " + (q || "منهنجي فصل جي فوٽو مان بيماري چيڪ ڪريو.");
       if(navigator.clipboard) navigator.clipboard.writeText(promptTxt).catch(() => {});
       window.open("https://claude.ai/new", "_blank");
     }
