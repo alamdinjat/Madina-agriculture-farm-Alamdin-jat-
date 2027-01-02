@@ -44,16 +44,12 @@ jobs:
           [ ! -f package.json ] && npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
 
-          # Auto-create capacitor.config.json with live GitHub Pages URL
+          # Auto-create capacitor.config.json for OFFLINE local loading
           cat << 'EOF' > capacitor.config.json
           {
             "appId": "com.alamdinjat.madinafarm",
             "appName": "Madina Farm",
             "webDir": "www",
-            "server": {
-              "url": "https://alamdinjat.github.io/Madina-agriculture-farm-Alamdin-jat-/",
-              "cleartext": false
-            },
             "android": {
               "allowMixedContent": false,
               "captureInput": true,
@@ -112,7 +108,7 @@ jobs:
         with:
           tag_name: v5.9.${{ github.run_number }}
           name: Madina Farm v5.9.${{ github.run_number }}
-          body: "Madina Agriculture Farm Android APK (Clean Auto-Signed Build)"
+          body: "Madina Agriculture Farm Android APK (Offline-Ready Clean Build)"
           files: madina-farm.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
