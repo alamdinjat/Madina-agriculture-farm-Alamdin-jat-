@@ -43,7 +43,25 @@ jobs:
           [ -f icon-512.png ] && cp icon-512.png www/ || true
           [ ! -f package.json ] && npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          [ ! -f capacitor.config.json ] && npx cap init "Madina Farm" "com.alamdinjat.madinafarm" --web-dir=www
+
+          # Auto-create capacitor.config.json with live GitHub Pages URL
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.alamdinjat.madinafarm",
+            "appName": "Madina Farm",
+            "webDir": "www",
+            "server": {
+              "url": "https://alamdinjat.github.io/Madina-agriculture-farm-Alamdin-jat/",
+              "cleartext": false
+            },
+            "android": {
+              "allowMixedContent": false,
+              "captureInput": true,
+              "webContentsDebuggingEnabled": false
+            }
+          }
+          EOF
+
           [ ! -d "android" ] && npx cap add android
           npx cap sync android
 
