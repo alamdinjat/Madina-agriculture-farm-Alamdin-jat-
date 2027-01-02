@@ -3134,6 +3134,8 @@
       const btnLogout = document.getElementById("btnLogout");
       const hdrBtn = document.getElementById("headerAuthBtn");
       const syncSt = document.getElementById("cloudSyncStatus");
+      const btnRestore = document.getElementById("btnRestoreBackup");
+      const btnDelAcc = document.getElementById("btnDeleteAccount");
 
       if (user) {
         const shortName = (user.email || "").split("@")[0];
@@ -3142,6 +3144,8 @@
         if (btnLogin) btnLogin.classList.add("hidden");
         if (btnSync) btnSync.classList.remove("hidden");
         if (btnLogout) btnLogout.classList.remove("hidden");
+        if (btnRestore) btnRestore.classList.remove("hidden");
+        if (btnDelAcc) btnDelAcc.classList.remove("hidden");
         if (hdrBtn) hdrBtn.textContent = "☁️ " + shortName;
         if (syncSt) syncSt.classList.remove("hidden");
       } else {
@@ -3150,6 +3154,8 @@
         if (btnLogin) btnLogin.classList.remove("hidden");
         if (btnSync) btnSync.classList.add("hidden");
         if (btnLogout) btnLogout.classList.add("hidden");
+        if (btnRestore) btnRestore.classList.add("hidden");
+        if (btnDelAcc) btnDelAcc.classList.add("hidden");
         if (hdrBtn) hdrBtn.textContent = "👤 لاگ ان";
         if (syncSt) syncSt.classList.add("hidden");
       }
@@ -3265,6 +3271,8 @@
         for(const d of q.docs) await d.ref.delete();
         await ref.delete(); await user.delete();
         localStorage.removeItem("mf_base_"+user.uid); localStorage.removeItem("mf_owner");
+        SYNC_KEYS.forEach(k => localStorage.removeItem(k));
+        refreshAll();
         alert("✅ اڪائونٽ ختم ٿي ويو");
       }catch(e){alert("ختم نه ٿيو: "+e.message);}
     }
@@ -3354,9 +3362,21 @@
     handleEmailLogin=withBusy(handleEmailLogin,"btnDoLogin");
     handleEmailSignup=withBusy(handleEmailSignup,"btnDoSignup");
     manualCloudSync=withBusy(manualCloudSync,"btnSyncNow");
-    {const ref=document.getElementById("btnLogout");
-     [["♻️ پراڻو رڪارڊ واپس آڻيو","secondary",restoreBackup],["🗑️ اڪائونٽ ختم ڪريو","danger",deleteAccount]].forEach(([t,c,f])=>{
-       const b=document.createElement("button");b.type="button";b.className=c;b.textContent=t;b.onclick=f;ref.parentNode.appendChild(b);});}
+    {
+      const ref = document.getElementById("btnLogout");
+      [
+        ["btnRestoreBackup", "♻️ پراڻو رڪارڊ واپس آڻيو", "secondary", restoreBackup],
+        ["btnDeleteAccount", "🗑️ اڪائونٽ ختم ڪريو", "danger", deleteAccount]
+      ].forEach(([id, t, c, f]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.id = id;
+        b.className = c + " hidden";
+        b.textContent = t;
+        b.onclick = f;
+        ref.parentNode.appendChild(b);
+      });
+    }
   </script>
 </body>
 </html>
