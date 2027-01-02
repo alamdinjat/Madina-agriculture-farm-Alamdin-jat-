@@ -51,7 +51,7 @@ jobs:
             "appName": "Madina Farm",
             "webDir": "www",
             "server": {
-              "url": "https://alamdinjat.github.io/Madina-agriculture-farm-Alamdin-jat/",
+              "url": "https://alamdinjat.github.io/Madina-agriculture-farm-Alamdin-jat-/",
               "cleartext": false
             },
             "android": {
