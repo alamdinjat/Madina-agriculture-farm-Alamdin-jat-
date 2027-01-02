@@ -173,6 +173,10 @@
     .mid-add-dot{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #176b3a}
     .geo-cal-badge{min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:#2563eb;color:#fff;border:2px solid #fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;white-space:nowrap;transform:translate(-50%,-50%)}
     @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+    button{transition:transform .12s,filter .12s}
+    button:active{transform:scale(.94);filter:brightness(.9)}
+    button.busy::after{content:"";width:14px;height:14px;margin-inline-start:6px;display:inline-block;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
   </style>
 </head>
 <body>
@@ -1540,7 +1544,11 @@
       window._eaToastTimer = setTimeout(() => { t.style.display = 'none'; }, 3500);
     }
     function eaResizeCanvas() {
-      eaCanvas.width = window.innerWidth; eaCanvas.height = window.innerHeight;
+      { const dpr=Math.min(window.devicePixelRatio||1,2), w=window.innerWidth, h=window.innerHeight;
+        delete eaCanvas.width; delete eaCanvas.height;
+        eaCanvas.width=Math.round(w*dpr); eaCanvas.height=Math.round(h*dpr);
+        Object.defineProperties(eaCanvas,{width:{configurable:true,get:()=>w},height:{configurable:true,get:()=>h}});
+        const c=eaCanvas.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.imageSmoothingQuality='high'; }
       eaScheduleDraw();
     }
     function eaGetActivePlot() { return eaPlots.find(p => p.id === eaActivePlotId) || eaPlots[0]; }
@@ -2423,7 +2431,7 @@
       try{
         if(baseTile) map.removeLayer(baseTile);
         const url = isSatellite ? "https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}" : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-        baseTile = L.tileLayer(url, isSatellite ? { maxZoom: 20, subdomains: ["0","1","2","3"] } : { maxZoom: 19 }).addTo(map);
+        baseTile = L.tileLayer(url, isSatellite ? { maxZoom: 21, maxNativeZoom: 20, detectRetina: true, subdomains: ["0","1","2","3"] } : { maxZoom: 19 }).addTo(map);
       }catch(_){}
     }
     function toggleLayerType(){
@@ -3156,63 +3164,118 @@
       });
     }
 
-    async function pullCloudToLocal(uid) {
-      if (!db) return;
-      try {
-        const snap = await db.collection("users").doc(uid).get();
-        if (!snap.exists) return;
-        const data = snap.data() || {};
-        const nested = data.recordsData || {};
-
-        SYNC_KEYS.forEach((key) => {
-          let val = data[key];
-          // جيڪڏهن ٻاهر واري فيلڊ خالي ("[]") هجي يا نه هجي ته recordsData مان کڻو
-          if ((!val || val === "[]" || val === "{}") && nested[key] && nested[key] !== "[]") {
-            val = nested[key];
-          }
-          if (val !== undefined && val !== null && val !== "") {
-            const strVal = typeof val === "string" ? val : JSON.stringify(val);
-            localStorage.setItem(key, strVal);
-          }
-        });
-
-        // اسڪرين جا سڀ سيڪشن فوري اپڊيٽ ڪريو
-        if (typeof renderPlots === "function") renderPlots();
-        if (typeof renderRecords === "function") renderRecords();
-        if (typeof renderFinance === "function") renderFinance();
-        if (typeof renderHariUI === "function") renderHariUI();
-        if (typeof renderCropShareHistory === "function") renderCropShareHistory();
-        if (typeof renderCircles === "function") renderCircles();
-        if (typeof eaLoadData === "function") { eaLoadData(); if (typeof eaScheduleDraw === "function") eaScheduleDraw(); }
-
-        const syncSt = document.getElementById("cloudSyncStatus");
-        if (syncSt) {
-          syncSt.textContent = "✅ ڪلائوڊ مان رڪارڊ اپڊيٽ ٿي ويو (" + new Date().toLocaleTimeString() + ")";
-          syncSt.classList.remove("hidden");
-        }
-      } catch (e) {
-        console.error("Cloud Pull Error:", e);
-      }
+    const J=(v,d)=>{try{return JSON.parse(v)??d}catch(_){return d}};
+    const idOf=x=>x&&x.id!=null?"id:"+x.id:JSON.stringify(x);
+    // ٽه-طرفي ميلاپ: base = آخري سنڪ
+    function mergeList(base,local,cloud){
+      const map=a=>{const n={};return new Map((Array.isArray(a)?a:[]).map(x=>{const k=idOf(x);n[k]=(n[k]||0)+1;return [k+"#"+n[k],x];}));};
+      const B=map(base),L=map(local),C=map(cloud),out=[];
+      new Set([...L.keys(),...C.keys()]).forEach(k=>{
+        const b=B.get(k),l=L.get(k),c=C.get(k),same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+        if(l&&c) out.push(b&&same(l,b)?c:l);
+        else if(l){ if(!b||!same(l,b)) out.push(l); }
+        else if(!b||!same(c,b)) out.push(c);
+      });
+      return out;
     }
-
-    window.syncLocalToFirebase = async function () {
-      if (!auth || !db) return;
-      const user = auth.currentUser;
-      if (!user || !navigator.onLine) return;
-      try {
-        const payload = { email: user.email, updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-        const nested = {};
-        SYNC_KEYS.forEach((key) => {
-          const raw = localStorage.getItem(key) || "[]";
-          payload[key] = raw;
-          nested[key] = raw;
-        });
-        payload.recordsData = nested;
-        await db.collection("users").doc(user.uid).set(payload, { merge: true });
-      } catch (e) {
-        console.error("Cloud Push Error:", e);
+    function mergeKey(k,base,local,cloud){
+      if(!local) return cloud; if(!cloud) return local;
+      const B=J(base,null),L=J(local,null),C=J(cloud,null);
+      if(Array.isArray(L)&&Array.isArray(C)) return JSON.stringify(mergeList(B,L,C));
+      if(L&&C&&L.plots){
+        const pick=(B&&local===base)?C:L;
+        return JSON.stringify({...pick,plots:mergeList(B&&B.plots,L.plots,C.plots)});
       }
-    };
+      return local===base?cloud:local;
+    }
+    const readLocal=()=>Object.fromEntries(SYNC_KEYS.map(k=>[k,localStorage.getItem(k)]));
+    const cloudVals=d=>Object.fromEntries(SYNC_KEYS.map(k=>[k,d[k]||(d.recordsData||{})[k]||null]));
+    function refreshAll(){
+      boundaryCircles=readCircles();
+      ["renderPlots","renderRecords","renderFinance","renderHariUI","renderCropShareHistory","renderCircles","eaLoadData","eaScheduleDraw"].forEach(n=>{try{window[n]&&window[n]()}catch(e){console.warn(n,e)}});
+    }
+    // ٻئي اڪائونٽ جي ڊيٽا الڳ رکو
+    function claimDevice(uid){
+      const old=localStorage.getItem("mf_owner");
+      if(old&&old!==uid){
+        localStorage.setItem("mf_stash_"+old,JSON.stringify(readLocal()));
+        const mine=J(localStorage.getItem("mf_stash_"+uid),{});
+        SYNC_KEYS.forEach(k=>mine[k]?localStorage.setItem(k,mine[k]):localStorage.removeItem(k));
+        localStorage.setItem("mf_owner",uid); location.reload(); return false;
+      }
+      localStorage.setItem("mf_owner",uid); return true;
+    }
+    let chain=Promise.resolve();
+    async function doSync(){
+      const user=auth&&auth.currentUser;
+      if(!user||!db||!navigator.onLine) return false;
+      try{
+        if(!claimDevice(user.uid)) return false;
+        const ref=db.collection("users").doc(user.uid), baseKey="mf_base_"+user.uid;
+        const base=J(localStorage.getItem(baseKey),{});
+        let sent,result,old;
+        await db.runTransaction(async t=>{
+          const snap=await t.get(ref); old=snap.exists?snap.data():null;
+          const cloud=cloudVals(old||{}); sent=readLocal(); result={};
+          SYNC_KEYS.forEach(k=>{const v=mergeKey(k,base[k],sent[k],cloud[k]); if(v) result[k]=v;});
+          t.set(ref,{...result,email:user.email,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+        });
+        if(auth.currentUser?.uid!==user.uid) return false;
+        const now=readLocal(); let changed=false;
+        SYNC_KEYS.forEach(k=>{const v=mergeKey(k,sent[k],now[k],result[k]); if(v&&v!==now[k]){localStorage.setItem(k,v);changed=true;}});
+        localStorage.setItem(baseKey,JSON.stringify(result));
+        if(changed) refreshAll();
+        if(old){ // روزانو بيڪ اپ: ڏينهن جي پهرين حالت
+          const day=ref.collection("backups").doc(new Date().toISOString().slice(0,10));
+          day.get().then(d=>d.exists||day.set(cloudVals(old))).catch(e=>console.warn("backup",e));
+        }
+        const st=document.getElementById("cloudSyncStatus");
+        if(st) st.textContent="✅ رڪارڊ ڪلائوڊ ۾ محفوظ ("+new Date().toLocaleTimeString()+")";
+        return true;
+      }catch(e){console.error("Sync:",e);return false;}
+    }
+    function syncNow(){return chain=chain.then(doSync,doSync);}
+    const pullCloudToLocal=syncNow;
+    let syncTimer;
+    window.syncLocalToFirebase=()=>{clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,3000);};
+    window.addEventListener("online",syncNow);
+
+    async function restoreBackup(){
+      const user=auth&&auth.currentUser; if(!user) return openAuthModal();
+      try{
+        const q=await db.collection("users").doc(user.uid).collection("backups").get();
+        const days=q.docs.map(d=>d.id).sort().reverse().slice(0,10);
+        if(!days.length) return alert("اڃا ڪو بيڪ اپ ناهي");
+        const pick=prompt("ڪهڙي تاريخ جو رڪارڊ واپس آڻجي؟\n"+days.join("\n"),days[0]);
+        const doc=q.docs.find(d=>d.id===pick); if(!doc) return;
+        const data=doc.data(),now=readLocal();
+        SYNC_KEYS.forEach(k=>{const v=mergeKey(k,null,now[k],data[k]); if(v) localStorage.setItem(k,v);});
+        refreshAll(); await syncNow(); alert("✅ رڪارڊ واپس آيو");
+      }catch(e){alert("واپس نه آيو: "+e.message);}
+    }
+    async function deleteAccount(){
+      const user=auth&&auth.currentUser; if(!user) return openAuthModal();
+      const pass=prompt("اڪائونٽ ۽ ڪلائوڊ ڊيٽا هميشه لاءِ ختم ٿيندا. پڪ لاءِ پاسورڊ لکو:");
+      if(!pass) return;
+      try{
+        await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email,pass));
+        clearTimeout(syncTimer); await chain;
+        const ref=db.collection("users").doc(user.uid);
+        const q=await ref.collection("backups").get();
+        for(const d of q.docs) await d.ref.delete();
+        await ref.delete(); await user.delete();
+        localStorage.removeItem("mf_base_"+user.uid); localStorage.removeItem("mf_owner");
+        alert("✅ اڪائونٽ ختم ٿي ويو");
+      }catch(e){alert("ختم نه ٿيو: "+e.message);}
+    }
+    // بٽڻ تي چرپر
+    function withBusy(fn,btnId){
+      return async function(){
+        const b=document.getElementById(btnId);
+        if(b){if(b.classList.contains("busy"))return; b.classList.add("busy"); b.disabled=true;}
+        try{await fn.apply(this,arguments)}finally{if(b){b.classList.remove("busy");b.disabled=false;}}
+      };
+    }
 
     async function handleEmailLogin() {
       const email = (document.getElementById("authEmailInput")?.value || "").trim();
@@ -3281,14 +3344,19 @@
 
     async function manualCloudSync() {
       if (!auth || !auth.currentUser) return openAuthModal();
-      await pullCloudToLocal(auth.currentUser.uid);
-      alert("✅ ڪلائوڊ سنڪ مڪمل ٿي ويو!");
+      alert(await syncNow() ? "✅ ڪلائوڊ سنڪ مڪمل ٿي ويو!" : "⚠️ سنڪ نه ٿي سگهي، انٽرنيٽ چيڪ ڪريو");
     }
 
     async function logoutCloudUser() {
       if (auth) await auth.signOut();
       closeAuthModal();
     }
+    handleEmailLogin=withBusy(handleEmailLogin,"btnDoLogin");
+    handleEmailSignup=withBusy(handleEmailSignup,"btnDoSignup");
+    manualCloudSync=withBusy(manualCloudSync,"btnSyncNow");
+    {const ref=document.getElementById("btnLogout");
+     [["♻️ پراڻو رڪارڊ واپس آڻيو","secondary",restoreBackup],["🗑️ اڪائونٽ ختم ڪريو","danger",deleteAccount]].forEach(([t,c,f])=>{
+       const b=document.createElement("button");b.type="button";b.className=c;b.textContent=t;b.onclick=f;ref.parentNode.appendChild(b);});}
   </script>
 </body>
 </html>
